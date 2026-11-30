@@ -36,6 +36,9 @@ FIXTURE = ROOT / "tests" / "fixtures" / "auto_intake" / "cascaded-recovery-virgi
 FID = "cascaded-recovery-virgin-share"
 STATEMENT = "P3.CascadedRecovery"
 NOW = "2026-11-17T22:00:00Z"
+_UNPROVEN_IN_FIXTURE = frozenset(
+    k for k, v in json.loads((FIXTURE / "certified_index.json").read_text(encoding="utf-8"))["statements"].items()
+    if v.get("status") != "PROVEN")
 
 
 def _digest(root: Path, rels) -> str:
@@ -71,7 +74,11 @@ class Workspace:
         shutil.rmtree(self.package, ignore_errors=True)
         (self.root / AI.conformance_test_path(FID)).unlink(missing_ok=True)
         edits = {
-            AI.LEDGER_PATH: lambda d: d.update(entries=[e for e in d["entries"] if e["statement"] != STATEMENT]),
+            # The fixture index is a frozen snapshot: drop decisions about the fixture statement and about
+            # statements that are not PROVEN in it, so a kernel the engine is drafting tonight (a draft of
+            # P3.CyclicSymbiosis, say) cannot change what these tests expect of the snapshot.
+            AI.LEDGER_PATH: lambda d: d.update(entries=[e for e in d["entries"]
+                                                        if e["statement"] != STATEMENT and e["statement"] not in _UNPROVEN_IN_FIXTURE]),
             AI.CORE_PATH: lambda d: d.update(function_order=[f for f in d["function_order"] if f != FID]),
             AI.ADMISSIONS_PATH: lambda d: d.update(admitted=[a for a in d["admitted"] if a["id"] != FID]),
             AI.INTAKE_PATH: lambda d: d.update(records=[r for r in d["records"] if r.get("abbreviation") != STATEMENT]),

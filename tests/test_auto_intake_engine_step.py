@@ -51,6 +51,10 @@ case "$1 $2" in
     if [[ "$args" == *"number,createdAt"* ]]; then printf '%s\n' "${FAKE_PRS:-}" | sed '/^$/d'; fi;;
   "pr checks") printf '%s' "${FAKE_CHECKS:-}";;
   "pr merge") echo "merged $3" >> "$FAKE_LOG";;
+  "pr view") echo "${FAKE_HEAD:-abc123}";;
+  "api "*)
+    if [ -n "${FAKE_API_DENIED:-}" ]; then echo "gh: Resource not accessible by personal access token (HTTP 403)" >&2; exit 1; fi
+    printf '%s' "${FAKE_API_STATES:-}";;
   "pr create")
     prev=""; for a in "$@"; do
       [ "$prev" = "--title" ] && echo "title: $a" >> "$FAKE_LOG"
@@ -192,13 +196,13 @@ class Release(Base):
 
 
 class Sweep(Base):
-    def run_sweep(self, checks, hours_old):
+    def run_sweep(self, checks, hours_old, **extra):
         created = "2026-11-17T00:00:00Z"
         now = int(datetime.datetime(2026, 11, 17, tzinfo=datetime.timezone.utc).timestamp()) + hours_old * 3600
         if not hasattr(self, "canon_dir"):
             _, self.canon_dir = self.origin("jdhart81/viridis-canon", {"README.md": "x\n"})
         return self.run_step("fetch", "A", CANON=str(self.canon_dir), FAKE_PRS=f"7 {created}", FAKE_CHECKS=checks,
-                             NOW_EPOCH=str(now))
+                             NOW_EPOCH=str(now), **extra)
 
     def test_green_pr_is_merged(self):
         out = self.run_sweep("SUCCESS", 1)
@@ -216,6 +220,24 @@ class Sweep(Base):
         self.assertEqual(self.alert_text(), "", "young PR without checks should only wait")
         self.run_sweep("", 13)
         self.assertIn("no checks have run", self.alert_text())
+
+    def test_checks_the_token_cannot_read_are_named_at_once(self):  # AI-12 (site PR #82, 2026-11-27..30)
+        self.run_sweep("", 1, FAKE_API_DENIED="1")
+        text = self.alert_text()
+        self.assertIn("cannot read the checks on jdhart81/viridis-canon#7", text)
+        self.assertIn("Resource not accessible by personal access token", text)
+        self.assertIn("Checks and Commit statuses", text)
+        self.assertNotIn("merged 7", self.log.read_text())
+
+    def test_green_rest_checks_merge_when_the_rollup_is_empty(self):  # AI-12
+        self.run_sweep("", 1, FAKE_API_STATES="SUCCESS")
+        self.assertIn("merged 7", self.log.read_text())
+        self.assertEqual(self.alert_text(), "")
+
+    def test_red_rest_checks_never_merge(self):  # AI-12
+        self.run_sweep("", 1, FAKE_API_STATES="FAILURE,SUCCESS")
+        self.assertNotIn("merged 7", self.log.read_text())
+        self.assertIn("failing checks", self.alert_text())
 
     def test_pending_checks_alert_once_stalled(self):
         self.run_sweep("PENDING", 30)

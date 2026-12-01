@@ -63,6 +63,19 @@ latest_canon_release() {  # "<tag> <publishedAt>" of the newest canon-v release,
     -q '[.[] | select(.tagName | startswith("canon-v"))] | sort_by(.publishedAt) | last | select(. != null) | "\(.tagName) \(.publishedAt)"'
 }
 has_digest() { gh release view "$1" -R "$CANON_REPO" --json assets -q '.assets[].name' | grep -q '\.DIGEST$'; }
+rest_check_states() {  # AI-12: "SUCCESS,PENDING,..." from the REST check runs of the PR head, "" when none, UNREADABLE:<why>
+  local repo="$1" pr="$2" head err out
+  err=$(mktemp)
+  head=$(gh pr view "$pr" -R "$repo" --json headRefOid -q .headRefOid 2>"$err") || { echo "UNREADABLE:$(head -c 200 "$err" | tr '\n' ' ')"; rm -f "$err"; return 0; }
+  if out=$(gh api "repos/$repo/commits/$head/check-runs?per_page=100" \
+             -q '[.check_runs[] | if .status != "completed" then "PENDING" elif .conclusion == "success" then "SUCCESS"
+                 elif (.conclusion == "skipped" or .conclusion == "neutral") then empty else "FAILURE" end] | unique | join(",")' 2>"$err"); then
+    echo "$out"
+  else
+    echo "UNREADABLE:$(head -c 200 "$err" | tr '\n' ' ')"
+  fi
+  rm -f "$err"
+}
 is_open() { [ -f "$AI_IN/open-heads" ] && grep -qxF "$1 $2" "$AI_IN/open-heads"; }
 
 # ============================================================================== fetch (token)
@@ -78,8 +91,13 @@ phase_fetch() {
       [ -n "$pr" ] || continue
       states=$(gh pr checks "$pr" -R "$repo" --json state \
                -q '[.[].state | select(. != "SKIPPED" and . != "NEUTRAL")] | unique | join(",")' 2>/dev/null || echo "NONE")
+      if [ -z "$states" ] || [ "$states" = "NONE" ]; then
+        states=$(rest_check_states "$repo" "$pr")    # AI-12: read the same checks another way, or say why we cannot
+      fi
       age=$(hours_since "$created")
-      if [ "$states" = "SUCCESS" ]; then
+      if [ "${states%%:*}" = "UNREADABLE" ]; then
+        alert "the auto-intake token cannot read the checks on $repo#$pr (${states#UNREADABLE:}); give AUTO_INTAKE_TOKEN read access to Checks and Commit statuses on $repo, or merge it by hand once its checks are green"
+      elif [ "$states" = "SUCCESS" ]; then
         if gh pr merge "$pr" -R "$repo" --squash --delete-branch; then log "merged $repo#$pr"
         else alert "$repo#$pr is green but would not merge"; fi
       elif echo "$states" | grep -qE 'FAILURE|ERROR|CANCELLED|TIMED_OUT|ACTION_REQUIRED|STARTUP_FAILURE'; then

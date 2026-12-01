@@ -71,6 +71,12 @@ rest_check_states() {  # AI-12: "SUCCESS,PENDING,..." from the REST check runs o
              -q '[.check_runs[] | if .status != "completed" then "PENDING" elif .conclusion == "success" then "SUCCESS"
                  elif (.conclusion == "skipped" or .conclusion == "neutral") then empty else "FAILURE" end] | unique | join(",")' 2>"$err"); then
     echo "$out"
+  # A fine-grained token cannot hold "Checks" at all; on a private repository it reads the same GitHub Actions
+  # results as workflow runs (Actions: Read) and any commit statuses (Commit statuses: Read).
+  elif out=$(gh api "repos/$repo/actions/runs?head_sha=$head&per_page=100" \
+               -q '[.workflow_runs[] | if .status != "completed" then "PENDING" elif .conclusion == "success" then "SUCCESS"
+                   elif (.conclusion == "skipped" or .conclusion == "neutral") then empty else "FAILURE" end] | unique | join(",")' 2>"$err"); then
+    echo "$out"
   else
     echo "UNREADABLE:$(head -c 200 "$err" | tr '\n' ' ')"
   fi
@@ -96,7 +102,7 @@ phase_fetch() {
       fi
       age=$(hours_since "$created")
       if [ "${states%%:*}" = "UNREADABLE" ]; then
-        alert "the auto-intake token cannot read the checks on $repo#$pr (${states#UNREADABLE:}); give AUTO_INTAKE_TOKEN read access to Checks and Commit statuses on $repo, or merge it by hand once its checks are green"
+        alert "the auto-intake token cannot read the checks on $repo#$pr (${states#UNREADABLE:}); give AUTO_INTAKE_TOKEN Actions: Read and Commit statuses: Read on $repo, or merge it by hand once its checks are green"
       elif [ "$states" = "SUCCESS" ]; then
         if gh pr merge "$pr" -R "$repo" --squash --delete-branch; then log "merged $repo#$pr"
         else alert "$repo#$pr is green but would not merge"; fi

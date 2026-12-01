@@ -53,7 +53,11 @@ case "$1 $2" in
   "pr merge") echo "merged $3" >> "$FAKE_LOG";;
   "pr view") echo "${FAKE_HEAD:-abc123}";;
   "api "*)
-    if [ -n "${FAKE_API_DENIED:-}" ]; then echo "gh: Resource not accessible by personal access token (HTTP 403)" >&2; exit 1; fi
+    if [[ "$2" == *"/check-runs"* && -n "${FAKE_CHECKRUNS_DENIED:-}${FAKE_API_DENIED:-}" ]]; then
+      echo "gh: Resource not accessible by personal access token (HTTP 403)" >&2; exit 1; fi
+    if [[ "$2" == *"/actions/runs"* ]]; then
+      if [ -n "${FAKE_API_DENIED:-}" ]; then echo "gh: Resource not accessible by personal access token (HTTP 403)" >&2; exit 1; fi
+      printf '%s' "${FAKE_RUN_STATES:-}"; exit 0; fi
     printf '%s' "${FAKE_API_STATES:-}";;
   "pr create")
     prev=""; for a in "$@"; do
@@ -226,13 +230,23 @@ class Sweep(Base):
         text = self.alert_text()
         self.assertIn("cannot read the checks on jdhart81/viridis-canon#7", text)
         self.assertIn("Resource not accessible by personal access token", text)
-        self.assertIn("Checks and Commit statuses", text)
+        self.assertIn("Actions: Read and Commit statuses: Read", text)
         self.assertNotIn("merged 7", self.log.read_text())
 
     def test_green_rest_checks_merge_when_the_rollup_is_empty(self):  # AI-12
         self.run_sweep("", 1, FAKE_API_STATES="SUCCESS")
         self.assertIn("merged 7", self.log.read_text())
         self.assertEqual(self.alert_text(), "")
+
+    def test_private_repo_checks_are_read_from_workflow_runs(self):  # AI-12: a fine-grained token has no "Checks"
+        self.run_sweep("", 1, FAKE_CHECKRUNS_DENIED="1", FAKE_RUN_STATES="SUCCESS")
+        self.assertIn("merged 7", self.log.read_text())
+        self.assertEqual(self.alert_text(), "")
+
+    def test_red_workflow_runs_never_merge(self):  # AI-12
+        self.run_sweep("", 1, FAKE_CHECKRUNS_DENIED="1", FAKE_RUN_STATES="FAILURE,SUCCESS")
+        self.assertNotIn("merged 7", self.log.read_text())
+        self.assertIn("failing checks", self.alert_text())
 
     def test_red_rest_checks_never_merge(self):  # AI-12
         self.run_sweep("", 1, FAKE_API_STATES="FAILURE,SUCCESS")

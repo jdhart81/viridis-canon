@@ -1,0 +1,379 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "cyclic-symbiosis-product-condition",
+  "kind": "decision_kernel",
+  "name": "Cyclic symbiosis: can a ring of partners all gain from passing flows around?",
+  "version": "0.1.0",
+  "summary": "For a ring of two or more partners, each shipping a by-product to the next at a cost and receiving one from the previous at a value, decides whether some positive set of flows leaves every partner strictly better off (exactly when the product of costs is below the product of values), gives one such flow, and checks a supplied flow partner by partner.",
+  "decision_family": "governance-coordination",
+  "line": "Symbiotic information exchange",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.24456121",
+  "lean": {
+    "module": "ViridisStatements.P3.CyclicSymbiosis",
+    "sources": [
+      {
+        "path": "research/cyclic-symbiosis-product-condition/lean/Statement.lean.txt",
+        "sha256": "a6825700fb4c21d12ba330c739d321dd105da3b21c394338cda11ef5a67667c4"
+      },
+      {
+        "path": "research/cyclic-symbiosis-product-condition/lean/Proof.lean.txt",
+        "sha256": "1ca1065a18f2125164357eee756b3c48626dd7188a58baf22606466da8f57903"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-11-18_P3 P3.CyclicSymbiosis (statement a6825700fb4c, candidate 1ca1065a18f2)"
+  },
+  "inputs": [
+    {
+      "name": "costs",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 64,
+      "unit": "cost per unit flow",
+      "help": "Cost to each partner of shipping one unit of its by-product to the next partner, in ring order (the last partner ships to the first)."
+    },
+    {
+      "name": "values",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 64,
+      "unit": "value per unit flow",
+      "help": "Value to each partner of one unit received from the previous partner, in the same ring order and the same units as costs."
+    },
+    {
+      "name": "flow",
+      "required": false,
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 64,
+      "unit": "flow per period",
+      "help": "Optional: the amount each partner ships to the next, to check whether it leaves every partner strictly better off."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "partner_count",
+      "unit": "partners"
+    },
+    {
+      "name": "cost_product",
+      "unit": "product of costs per unit flow"
+    },
+    {
+      "name": "value_product",
+      "unit": "product of values per unit flow"
+    },
+    {
+      "name": "product_condition"
+    },
+    {
+      "name": "beneficial_flow_exists"
+    },
+    {
+      "name": "witness_flow",
+      "unit": "flow per period"
+    },
+    {
+      "name": "witness_nets",
+      "unit": "value minus cost per period"
+    },
+    {
+      "name": "proposed_nets",
+      "unit": "value minus cost per period"
+    },
+    {
+      "name": "proposed_flow_beneficial"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "at_least_two_partners",
+      "statement": "There are N >= 2 partners, each with one cost and one value.",
+      "check": "len(costs) >= 2 and len(values) == len(costs)"
+    },
+    {
+      "id": "costs_positive",
+      "statement": "Every partner's cost per unit shipped is strictly positive.",
+      "check": "all(c > 0 for c in costs)"
+    },
+    {
+      "id": "values_positive",
+      "statement": "Every partner's value per unit received is strictly positive.",
+      "check": "all(v > 0 for v in values)"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "values": [
+        4,
+        0.5,
+        1
+      ],
+      "flow": [
+        1,
+        1,
+        1
+      ]
+    },
+    "expected_outputs": {
+      "partner_count": 3,
+      "cost_product": 1,
+      "value_product": 2,
+      "product_condition": true,
+      "beneficial_flow_exists": true,
+      "witness_flow": [
+        1,
+        0.4375,
+        0.3828125
+      ],
+      "witness_nets": [
+        0.53125,
+        0.0625,
+        0.0546875
+      ],
+      "proposed_nets": [
+        3,
+        -0.5,
+        0
+      ],
+      "proposed_flow_beneficial": false
+    }
+  },
+  "scope": "A ring of N >= 2 partners in one period, each shipping one by-product flow to the next at a constant cost per unit and receiving one from the previous at a constant value per unit; net benefit is linear and separable with no externalities.",
+  "boundary": "Exact arithmetic of the linear ring model only. It does not establish any real cost, value, partner, material or market; it does not account for capacity limits, transport losses, timing, non-linear payoffs, side payments or exchanges outside the ring; the witness flow is one feasible flow, not a fair, optimal or recommended one; it is not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P3.CyclicSymbiosis",
+    "research_run": "runs/2026-11-18_P3",
+    "statement_sha256": "a6825700fb4c21d12ba330c739d321dd105da3b21c394338cda11ef5a67667c4",
+    "candidate_sha256": "1ca1065a18f2125164357eee756b3c48626dd7188a58baf22606466da8f57903",
+    "statement_text": "For every N >= 2 and every c, v : Fin N -> R with c i > 0 and v i > 0, with prev i = (i + N - 1) mod N and net i = v i * x (prev i) - c i * x i: there exists x : Fin N -> R with x i > 0 and net i > 0 for every i if and only if prod c < prod v.",
+    "strengthens": "reciprocity-corridor",
+    "statement_conformance": [
+      {
+        "part": "iff",
+        "statement": "a strictly beneficial flow exists exactly when prod c < prod v (strict: equal products do not suffice)",
+        "check": "beneficial_flow_exists == product_condition and ((product_condition == (prod(costs) < prod(values))) if not approx_eq(prod(costs) / prod(values), 1) else True)"
+      },
+      {
+        "part": "sufficiency",
+        "statement": "if prod c < prod v, some x with every x i > 0 gives every partner net i = v i * x (prev i) - c i * x i > 0; otherwise none is offered",
+        "check": "(witness_flow is not None and len(witness_flow) == len(costs) and all(x > 0 for x in witness_flow) and all(e > 0 for e in witness_nets) and all(approx_eq(witness_nets[i], values[i] * witness_flow[i - 1] - costs[i] * witness_flow[i], values[i] * witness_flow[i - 1]) for i in range(len(costs)))) if product_condition else (witness_flow is None and witness_nets is None)"
+      },
+      {
+        "part": "necessity",
+        "statement": "any supplied flow with every x i > 0 and every net i > 0 forces prod c < prod v",
+        "check": "(all(approx_eq(proposed_nets[i], values[i] * flow[i - 1] - costs[i] * flow[i], values[i] * flow[i - 1]) for i in range(len(costs))) and proposed_flow_beneficial == (all(x > 0 for x in flow) and all(e > 0 for e in proposed_nets)) and (product_condition if proposed_flow_beneficial else True)) if flow is not None else (proposed_nets is None and proposed_flow_beneficial is None)"
+      },
+      {
+        "part": "definition",
+        "statement": "N is the number of partners; the products are prod c and prod v",
+        "check": "partner_count == len(costs) and approx_eq(cost_product, prod(costs)) and approx_eq(value_product, prod(values))"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "costs": [
+          1,
+          1,
+          1
+        ],
+        "values": [
+          4,
+          0.5,
+          1
+        ],
+        "flow": [
+          1,
+          0.45,
+          0.4
+        ]
+      },
+      {
+        "costs": [
+          1,
+          1,
+          1
+        ],
+        "values": [
+          4,
+          0.5,
+          1
+        ]
+      },
+      {
+        "costs": [
+          2,
+          2,
+          2
+        ],
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "flow": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "costs": [
+          1,
+          1
+        ],
+        "values": [
+          1,
+          1
+        ],
+        "flow": [
+          1,
+          1
+        ]
+      },
+      {
+        "costs": [
+          1,
+          1
+        ],
+        "values": [
+          4,
+          4
+        ],
+        "flow": [
+          5,
+          5
+        ]
+      },
+      {
+        "costs": [
+          3,
+          2
+        ],
+        "values": [
+          1,
+          5
+        ],
+        "flow": [
+          1,
+          1
+        ]
+      },
+      {
+        "costs": [
+          3,
+          0.2,
+          7,
+          1.5,
+          2
+        ],
+        "values": [
+          1,
+          0.5,
+          9,
+          2,
+          4
+        ],
+        "flow": [
+          1,
+          -1,
+          0,
+          2,
+          3
+        ]
+      }
+    ],
+    "negative_controls": [
+      {
+        "costs": [
+          1
+        ],
+        "values": [
+          2
+        ]
+      },
+      {
+        "costs": [
+          0,
+          1,
+          1
+        ],
+        "values": [
+          4,
+          0.5,
+          1
+        ]
+      },
+      {
+        "costs": [
+          1,
+          1,
+          1
+        ],
+        "values": [
+          4,
+          -0.5,
+          1
+        ]
+      },
+      {
+        "costs": [
+          1,
+          1,
+          1
+        ],
+        "values": [
+          4,
+          0.5
+        ]
+      },
+      {
+        "costs": [
+          1,
+          1,
+          1
+        ],
+        "values": [
+          4,
+          0.5,
+          1
+        ],
+        "flow": [
+          1,
+          1
+        ]
+      }
+    ],
+    "lean_witnesses": "c = (1,1,1), v = (4,1/2,1): prod c = 1 < 2 = prod v; the uniform flow (1,1,1) leaves partner 1 at 1/2 - 1 < 0 while (1, 9/20, 2/5) nets (3/5, 1/20, 1/20). Controls: c = (2,2,2), v = (1,1,1) fails (8 < 1 is false) and the uniform flow harms partner 0; c = v = (1,1) fails the strict condition. N = 2 is Run-128's ProductCondition cX * cY < vX * vY."
+  }
+}

@@ -85,6 +85,13 @@
       "warrant_verdict": "ADMITTED",
       "evidence": "Research statement P3.CyclicSymbiosis PROVEN in jdhart81/viridis-research runs/2026-11-18_P3 (statement sha256 a6825700fb4c, DOI 10.5281/zenodo.24456121); auto-intake gates, conformance tests, canon tests and the OS build passed.",
       "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function cyclic-symbiosis-product-condition"
+    },
+    {
+      "id": "recovery-work-floor",
+      "tier": "admitted",
+      "warrant_verdict": "ADMITTED",
+      "evidence": "Research statement P3.RecoveryWorkFloor PROVEN in jdhart81/viridis-research runs/2026-11-17_P3 (statement sha256 5f5a53efa574, DOI 10.5281/zenodo.24456116); auto-intake gates, conformance tests, canon tests and the OS build passed.",
+      "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function recovery-work-floor"
     }
   ]
 }

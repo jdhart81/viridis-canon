@@ -1,0 +1,12 @@
+{
+  "statement": "P3.RecoveryWorkFloor",
+  "function_id": "recovery-work-floor",
+  "class": "B",
+  "family": "governance-coordination",
+  "service": "Circular-material loop planning",
+  "strengthens": "loop-mass-balance",
+  "buyer_decision": "How much fresh supply a process must still buy to reach an output target once recovered supply is counted, and whether a planned fresh supply can possibly reach it.",
+  "proven": "With fresh and recovered supplies >= 0 and conversion efficiencies between 0 and a common cap emax > 0, reaching a target T needs fresh supply at least (T - emax*wr)/emax; when emax*wr <= T that amount is nonnegative and, run at the cap, gives exactly T, so the floor cannot be raised.",
+  "assumed": "Useful output is linear in each supply (efficiency times supply); both supplies share one efficiency cap; the cap, efficiencies and recovered supply are modeled numbers supplied by the user; no losses, quality limits or availability limits on the recovered supply beyond what the numbers say.",
+  "reason": "Extends the live loop-mass-balance service, which plans virgin input from a recovery fraction, with a proven minimum fresh supply when the two supplies convert at different, capped efficiencies (class B)."
+}

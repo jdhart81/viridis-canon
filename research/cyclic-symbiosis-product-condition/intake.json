@@ -1,0 +1,12 @@
+{
+  "statement": "P3.CyclicSymbiosis",
+  "function_id": "cyclic-symbiosis-product-condition",
+  "class": "B",
+  "family": "governance-coordination",
+  "service": "Reciprocal exchange and industrial symbiosis screening",
+  "strengthens": "reciprocity-corridor",
+  "buyer_decision": "Whether a ring of three or more partners, each passing a by-product to the next, can be set up so that every partner gains, and which flows do or do not achieve that.",
+  "proven": "For N >= 2 partners with positive costs and values, some strictly positive flow gives every partner a strictly positive net benefit if and only if the product of the costs is strictly below the product of the values; for N = 2 this is the two-partner reciprocity corridor's product condition.",
+  "assumed": "Each partner ships to the next in a fixed ring at a constant cost per unit and values what it receives at a constant value per unit; one period, linear separable payoffs, no capacity limits, losses, side payments or externalities; the costs and values supplied are the real ones.",
+  "reason": "Extends the live two-partner reciprocity-corridor service to rings of any size with a proven feasibility test (class B)."
+}

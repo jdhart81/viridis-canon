@@ -12,7 +12,7 @@
 schema: "viridis-formalization/1"
 toolchain: "leanprover/lean4:v4.28.0"
 mathlib_rev: "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-result_count: 46
+result_count: 47
 results:
   - id: "afforestation"
     title: "Afforestation — seeding efficiency and the 8× edge-hostility lever"
@@ -178,6 +178,27 @@ results:
       certificate: "certificates/Run-133"
       depth: "elementary"
       claim_inventory: "certificates/Run-133/SEALED_CLAIM_INVENTORY.json"
+  - id: "cyclic-symbiosis-product-condition"
+    title: "Cyclic symbiosis: can a ring of partners all gain from passing flows around?"
+    summary: "For a ring of two or more partners, each shipping a by-product to the next at a cost and receiving one from the previous at a value, decides whether some positive set of flows leaves every partner strictly better off (exactly when the product of costs is below the product of values), gives one such flow, and checks a supplied flow partner by partner."
+    kind: "decision_kernel"
+    tier: "admitted"
+    state: "READY"
+    paper: "https://doi.org/10.5281/zenodo.24456121"
+    manifest: "research/cyclic-symbiosis-product-condition/function.json"
+    empirical_validation: "NOT_VALIDATED"
+    lean:
+      module: "ViridisStatements.P3.CyclicSymbiosis"
+      theorems: ["main"]
+      sources:
+        - {path: "research/cyclic-symbiosis-product-condition/lean/Statement.lean.txt", sha256: "a6825700fb4c21d12ba330c739d321dd105da3b21c394338cda11ef5a67667c4"}
+        - {path: "research/cyclic-symbiosis-product-condition/lean/Proof.lean.txt", sha256: "1ca1065a18f2125164357eee756b3c48626dd7188a58baf22606466da8f57903"}
+    verification:
+      provider: "VIRIDIS_ENGINE_LEAN"
+      receipt: "jdhart81/viridis-research runs/2026-11-18_P3 P3.CyclicSymbiosis (statement a6825700fb4c, candidate 1ca1065a18f2)"
+      certificate: null
+      depth: null
+      claim_inventory: null
   - id: "decision-information-capacity"
     title: "Decision-information capacity audit"
     summary: "Checks whether the amount of information a decision process claims to use is physically consistent with the power spent maintaining it."

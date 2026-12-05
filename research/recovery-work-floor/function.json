@@ -1,0 +1,322 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "recovery-work-floor",
+  "kind": "decision_kernel",
+  "name": "Recovery work floor: minimum fresh supply to reach a target once recovered supply is counted",
+  "version": "0.1.0",
+  "summary": "Computes the least fresh supply that can reach a useful-output target when recovered supply also contributes and every conversion efficiency is capped, the same floor with no recovery, and whether a planned fresh supply and efficiencies reach the target.",
+  "decision_family": "governance-coordination",
+  "line": "Circular-material loop planning",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.24456116",
+  "lean": {
+    "module": "ViridisStatements.P3.RecoveryWorkFloor",
+    "sources": [
+      {
+        "path": "research/recovery-work-floor/lean/Statement.lean.txt",
+        "sha256": "5f5a53efa57459cfd1bd276db7c9ceb96886c8d3f54a66b87b907311f7a7252c"
+      },
+      {
+        "path": "research/recovery-work-floor/lean/Proof.lean.txt",
+        "sha256": "cc32f316cea84d47a13a8a80ca3d48534befd045436a9bebb97a74d626ee438d"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-11-17_P3 P3.RecoveryWorkFloor (statement 5f5a53efa574, candidate cc32f316cea8)"
+  },
+  "inputs": [
+    {
+      "name": "target",
+      "required": true,
+      "type": "number",
+      "unit": "useful-output units",
+      "help": "Useful output T the process must reach, in any consistent unit (for example MWh or tonnes of product)."
+    },
+    {
+      "name": "recovered_supply",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "unit": "supply units",
+      "help": "Recovered (secondary) supply wr available, in the same supply unit as fresh_supply."
+    },
+    {
+      "name": "efficiency_cap",
+      "required": true,
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "unit": "useful-output units per supply unit",
+      "help": "Modeled cap emax on how much useful output one unit of either supply can give; must be above 0."
+    },
+    {
+      "name": "fresh_supply",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "unit": "supply units",
+      "help": "Planned fresh (virgin) supply wf to test against the floor."
+    },
+    {
+      "name": "fresh_efficiency",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "unit": "useful-output units per supply unit",
+      "help": "Modeled efficiency ef of the fresh supply, from 0 up to efficiency_cap."
+    },
+    {
+      "name": "recovered_efficiency",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "unit": "useful-output units per supply unit",
+      "help": "Modeled efficiency er of the recovered supply, from 0 up to efficiency_cap."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "fresh_floor",
+      "unit": "supply units"
+    },
+    {
+      "name": "floor_without_recovery",
+      "unit": "supply units"
+    },
+    {
+      "name": "useful_work",
+      "unit": "useful-output units"
+    },
+    {
+      "name": "meets_target"
+    },
+    {
+      "name": "fresh_supply_at_or_above_floor"
+    },
+    {
+      "name": "floor_attainable"
+    },
+    {
+      "name": "useful_at_floor",
+      "unit": "useful-output units"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "fresh_nonnegative",
+      "statement": "The fresh supply is nonnegative.",
+      "check": "fresh_supply >= 0"
+    },
+    {
+      "id": "recovered_nonnegative",
+      "statement": "The recovered supply is nonnegative.",
+      "check": "recovered_supply >= 0"
+    },
+    {
+      "id": "fresh_efficiency_nonnegative",
+      "statement": "The fresh-supply efficiency is at least 0.",
+      "check": "fresh_efficiency >= 0"
+    },
+    {
+      "id": "fresh_efficiency_capped",
+      "statement": "The fresh-supply efficiency is at most the cap.",
+      "check": "fresh_efficiency <= efficiency_cap"
+    },
+    {
+      "id": "recovered_efficiency_nonnegative",
+      "statement": "The recovered-supply efficiency is at least 0.",
+      "check": "recovered_efficiency >= 0"
+    },
+    {
+      "id": "recovered_efficiency_capped",
+      "statement": "The recovered-supply efficiency is at most the cap.",
+      "check": "recovered_efficiency <= efficiency_cap"
+    },
+    {
+      "id": "cap_positive",
+      "statement": "The efficiency cap is strictly positive.",
+      "check": "efficiency_cap > 0"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "target": 8,
+      "recovered_supply": 4,
+      "efficiency_cap": 0.75,
+      "fresh_supply": 8,
+      "fresh_efficiency": 0.75,
+      "recovered_efficiency": 0.5
+    },
+    "expected_outputs": {
+      "fresh_floor": 6.666666666667,
+      "floor_without_recovery": 10.666666666667,
+      "useful_work": 8.0,
+      "meets_target": true,
+      "fresh_supply_at_or_above_floor": true,
+      "floor_attainable": true,
+      "useful_at_floor": 8.0
+    }
+  },
+  "scope": "One useful-output target met from a fresh and a recovered supply, each converted at a constant modeled efficiency, with both efficiencies under one common cap.",
+  "boundary": "Exact arithmetic of the capped linear supply model only. It does not establish any real efficiency, efficiency cap or recovered supply, that the recovered supply is available or of usable quality, or that a fresh supply at or above the floor reaches the target at efficiencies below the cap; it is not a Landauer bound, does not use the Intelligence Bound conjecture, and is not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P3.RecoveryWorkFloor",
+    "research_run": "runs/2026-11-17_P3",
+    "statement_sha256": "5f5a53efa57459cfd1bd276db7c9ceb96886c8d3f54a66b87b907311f7a7252c",
+    "candidate_sha256": "cc32f316cea84d47a13a8a80ca3d48534befd045436a9bebb97a74d626ee438d",
+    "statement_text": "With useful(wf, wr, ef, er) = ef wf + er wr and freshFloor(T, wr, emax) = (T - emax wr) / emax: (1) for all reals wf, wr, ef, er, emax, T with wf >= 0, wr >= 0, 0 <= ef <= emax, 0 <= er <= emax and emax > 0, if T <= useful(wf, wr, ef, er) then freshFloor(T, wr, emax) <= wf; (2) for all reals wr, emax, T with emax > 0, wr >= 0 and emax wr <= T, freshFloor(T, wr, emax) >= 0 and useful(freshFloor(T, wr, emax), wr, emax, emax) = T.",
+    "statement_conformance": [
+      {
+        "part": "1",
+        "statement": "if useful work reaches the target, the fresh supply is at least the floor (T - emax wr) / emax",
+        "check": "(approx_le(fresh_floor, fresh_supply, abs(target) / efficiency_cap + recovered_supply) and fresh_supply_at_or_above_floor) if meets_target else True"
+      },
+      {
+        "part": "2",
+        "statement": "when emax wr <= T the floor is nonnegative and, run at ef = er = emax, delivers exactly T",
+        "check": "(fresh_floor >= 0 and approx_eq(useful_at_floor, target, abs(target))) if floor_attainable else useful_at_floor == None"
+      },
+      {
+        "part": "definition",
+        "statement": "fresh floor = (T - emax wr) / emax; floor without recovery = T / emax (the floor at wr = 0); useful work = ef wf + er wr; meets target iff T <= useful work; attainable iff emax wr <= T",
+        "check": "approx_eq(fresh_floor, (target - efficiency_cap * recovered_supply) / efficiency_cap, abs(target) / efficiency_cap + recovered_supply) and approx_eq(floor_without_recovery, target / efficiency_cap, abs(target) / efficiency_cap) and approx_eq(useful_work, fresh_efficiency * fresh_supply + recovered_efficiency * recovered_supply, useful_work) and meets_target == (target <= fresh_efficiency * fresh_supply + recovered_efficiency * recovered_supply) and floor_attainable == (efficiency_cap * recovered_supply <= target) and fresh_supply_at_or_above_floor == (fresh_floor <= fresh_supply)"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "target": 8,
+        "recovered_supply": 4,
+        "efficiency_cap": 0.5,
+        "fresh_supply": 12,
+        "fresh_efficiency": 0.5,
+        "recovered_efficiency": 0.5
+      },
+      {
+        "target": 8,
+        "recovered_supply": 0,
+        "efficiency_cap": 0.5,
+        "fresh_supply": 16,
+        "fresh_efficiency": 0.5,
+        "recovered_efficiency": 0.5
+      },
+      {
+        "target": 8,
+        "recovered_supply": 4,
+        "efficiency_cap": 0.5,
+        "fresh_supply": 11,
+        "fresh_efficiency": 0.5,
+        "recovered_efficiency": 0.5
+      },
+      {
+        "target": 1,
+        "recovered_supply": 4,
+        "efficiency_cap": 0.5,
+        "fresh_supply": 0,
+        "fresh_efficiency": 0.5,
+        "recovered_efficiency": 0.5
+      },
+      {
+        "target": 0,
+        "recovered_supply": 0,
+        "efficiency_cap": 1,
+        "fresh_supply": 0,
+        "fresh_efficiency": 0,
+        "recovered_efficiency": 0
+      },
+      {
+        "target": 100,
+        "recovered_supply": 30,
+        "efficiency_cap": 0.8,
+        "fresh_supply": 95,
+        "fresh_efficiency": 0.6,
+        "recovered_efficiency": 0.8
+      },
+      {
+        "target": 50,
+        "recovered_supply": 10,
+        "efficiency_cap": 0.9,
+        "fresh_supply": 60,
+        "fresh_efficiency": 0.85,
+        "recovered_efficiency": 0.4
+      },
+      {
+        "target": -5,
+        "recovered_supply": 2,
+        "efficiency_cap": 1,
+        "fresh_supply": 0,
+        "fresh_efficiency": 0,
+        "recovered_efficiency": 0
+      }
+    ],
+    "negative_controls": [
+      {
+        "target": 8,
+        "recovered_supply": 4,
+        "efficiency_cap": 0.5,
+        "fresh_supply": 4,
+        "fresh_efficiency": 1,
+        "recovered_efficiency": 1
+      },
+      {
+        "target": 8,
+        "recovered_supply": 4,
+        "efficiency_cap": 0,
+        "fresh_supply": 8,
+        "fresh_efficiency": 0,
+        "recovered_efficiency": 0
+      },
+      {
+        "target": 8,
+        "recovered_supply": -1,
+        "efficiency_cap": 0.5,
+        "fresh_supply": 12,
+        "fresh_efficiency": 0.5,
+        "recovered_efficiency": 0.5
+      },
+      {
+        "target": 8,
+        "recovered_supply": 4,
+        "efficiency_cap": 0.5,
+        "fresh_supply": -1,
+        "fresh_efficiency": 0.5,
+        "recovered_efficiency": 0.5
+      },
+      {
+        "target": 8,
+        "recovered_supply": 4,
+        "efficiency_cap": 0.5,
+        "fresh_supply": 12,
+        "fresh_efficiency": -0.1,
+        "recovered_efficiency": 0.5
+      },
+      {
+        "target": 8,
+        "recovered_supply": 4,
+        "efficiency_cap": 0.5,
+        "fresh_supply": 12,
+        "fresh_efficiency": 0.5,
+        "recovered_efficiency": 0.6
+      },
+      {
+        "target": "x",
+        "recovered_supply": 4,
+        "efficiency_cap": 0.5,
+        "fresh_supply": 12,
+        "fresh_efficiency": 0.5,
+        "recovered_efficiency": 0.5
+      }
+    ],
+    "strengthens": "loop-mass-balance",
+    "lean_witnesses": "wf = 8, wr = 4, ef = 3/4, er = 1/2, emax = 3/4, T = 8: useful 8, floor 20/3 <= 8; emax = 1/2, wr = 4, T = 8: floor 12 and useful(12, 4, 1/2, 1/2) = 8; with wr = 0 the floor is 16; fresh 11 < 12 gives useful 15/2 < 8; efficiency 1 above the cap 1/2 is refused; T = 1, wr = 4, emax = 1/2 gives floor -2 < 0 and attainment does not apply."
+  }
+}

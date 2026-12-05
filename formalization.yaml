@@ -12,7 +12,7 @@
 schema: "viridis-formalization/1"
 toolchain: "leanprover/lean4:v4.28.0"
 mathlib_rev: "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-result_count: 47
+result_count: 48
 results:
   - id: "afforestation"
     title: "Afforestation — seeding efficiency and the 8× edge-hostility lever"
@@ -663,6 +663,27 @@ results:
       certificate: "certificates/Run-128"
       depth: "substantial"
       claim_inventory: "certificates/Run-128/SEALED_CLAIM_INVENTORY.json"
+  - id: "recovery-work-floor"
+    title: "Recovery work floor: minimum fresh supply to reach a target once recovered supply is counted"
+    summary: "Computes the least fresh supply that can reach a useful-output target when recovered supply also contributes and every conversion efficiency is capped, the same floor with no recovery, and whether a planned fresh supply and efficiencies reach the target."
+    kind: "decision_kernel"
+    tier: "admitted"
+    state: "READY"
+    paper: "https://doi.org/10.5281/zenodo.24456116"
+    manifest: "research/recovery-work-floor/function.json"
+    empirical_validation: "NOT_VALIDATED"
+    lean:
+      module: "ViridisStatements.P3.RecoveryWorkFloor"
+      theorems: ["main"]
+      sources:
+        - {path: "research/recovery-work-floor/lean/Statement.lean.txt", sha256: "5f5a53efa57459cfd1bd276db7c9ceb96886c8d3f54a66b87b907311f7a7252c"}
+        - {path: "research/recovery-work-floor/lean/Proof.lean.txt", sha256: "cc32f316cea84d47a13a8a80ca3d48534befd045436a9bebb97a74d626ee438d"}
+    verification:
+      provider: "VIRIDIS_ENGINE_LEAN"
+      receipt: "jdhart81/viridis-research runs/2026-11-17_P3 P3.RecoveryWorkFloor (statement 5f5a53efa574, candidate cc32f316cea8)"
+      certificate: null
+      depth: null
+      claim_inventory: null
   - id: "restoration"
     title: "Restoration — nucleation planting design (critical cluster size n* + go/no-go)"
     summary: "Gives the smallest planted cluster that the nucleation model says will grow rather than dissolve (n* = (2aσ/(3Δμ))³), the barrier height, and a go/no-go for a planned cluster size."

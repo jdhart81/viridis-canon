@@ -224,6 +224,26 @@
       "rollback": "python3 -m canon_core auto-intake rollback --function loop-mass-balance"
     },
     {
+      "statement": "P3.RecoveryWorkFloor",
+      "class": "B",
+      "status": "LIVE",
+      "function_id": "recovery-work-floor",
+      "strengthens": "loop-mass-balance",
+      "service": "Circular-material loop planning",
+      "buyer_decision": "How much fresh supply a process must still buy to reach an output target once recovered supply is counted, and whether a planned fresh supply can possibly reach it.",
+      "proven": "With fresh and recovered supplies >= 0 and conversion efficiencies between 0 and a common cap emax > 0, reaching a target T needs fresh supply at least (T - emax*wr)/emax; when emax*wr <= T that amount is nonnegative and, run at the cap, gives exactly T, so the floor cannot be raised.",
+      "assumed": "Useful output is linear in each supply (efficiency times supply); both supplies share one efficiency cap; the cap, efficiencies and recovered supply are modeled numbers supplied by the user; no losses, quality limits or availability limits on the recovered supply beyond what the numbers say.",
+      "reason": "Extends the live loop-mass-balance service, which plans virgin input from a recovery fraction, with a proven minimum fresh supply when the two supplies convert at different, capped efficiencies (class B).",
+      "run_dir": "runs/2026-11-17_P3",
+      "doi": "10.5281/zenodo.24456116",
+      "statement_sha256": "5f5a53efa57459cfd1bd276db7c9ceb96886c8d3f54a66b87b907311f7a7252c",
+      "decided_at": "2026-12-05T02:56:51Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-05T02:56:53Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function recovery-work-floor"
+    },
+    {
       "statement": "P5.UnrestrictedBoundFalse",
       "class": "C",
       "status": "DECLINED",

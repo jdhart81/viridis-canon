@@ -49,12 +49,15 @@ case "$1 $2" in
     mkdir -p "$dir"; for a in ${FAKE_ASSETS:-}; do echo "asset $a" > "$dir/$a"; done;;
   "pr list")
     if [[ "$args" == *"number,createdAt"* ]]; then printf '%s\n' "${FAKE_PRS:-}" | sed '/^$/d'; fi;;
-  "pr checks") printf '%s' "${FAKE_CHECKS:-}";;
+  "pr checks")
+    if [[ "$args" == *"state,link"* ]]; then printf '%s\n' "${FAKE_CHECK_LINKS:-}" | sed '/^$/d'; else printf '%s' "${FAKE_CHECKS:-}"; fi;;
+  "run rerun") echo "rerun $3" >> "$FAKE_LOG";;
   "pr merge") echo "merged $3" >> "$FAKE_LOG";;
   "pr view") echo "${FAKE_HEAD:-abc123}";;
   "api "*)
     if [[ "$2" == *"/check-runs"* && -n "${FAKE_CHECKRUNS_DENIED:-}${FAKE_API_DENIED:-}" ]]; then
       echo "gh: Resource not accessible by personal access token (HTTP 403)" >&2; exit 1; fi
+    if [[ "$2" =~ /actions/runs/[0-9]+$ ]]; then printf '%s' "${FAKE_RUN_ATTEMPT:-1}"; exit 0; fi
     if [[ "$2" == *"/actions/runs"* ]]; then
       if [ -n "${FAKE_API_DENIED:-}" ]; then echo "gh: Resource not accessible by personal access token (HTTP 403)" >&2; exit 1; fi
       printf '%s' "${FAKE_RUN_STATES:-}"; exit 0; fi
@@ -217,6 +220,26 @@ class Sweep(Base):
     def test_red_pr_raises_an_alert_and_is_not_merged(self):
         out = self.run_sweep("FAILURE,SUCCESS", 1)
         self.assertNotIn("merged 7", self.log.read_text())
+        self.assertIn("failing checks", self.alert_text())
+
+    LINK = "https://github.com/jdhart81/viridis-canon/actions/runs/4658/job/1424"
+
+    def test_cancelled_check_is_rerun_once_not_alerted(self):  # AI-13 (canon PR #224, 2026-12-01..04)
+        out = self.run_sweep("CANCELLED,SUCCESS", 30, FAKE_CHECK_LINKS=self.LINK, FAKE_RUN_ATTEMPT="1")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        log = self.log.read_text()
+        self.assertIn("rerun 4658", log)
+        self.assertNotIn("merged 7", log)
+        self.assertEqual(self.alert_text(), "")
+
+    def test_second_stall_after_a_rerun_alerts(self):  # AI-13
+        self.run_sweep("TIMED_OUT,SUCCESS", 30, FAKE_CHECK_LINKS=self.LINK, FAKE_RUN_ATTEMPT="2")
+        self.assertNotIn("rerun 4658", self.log.read_text())
+        self.assertIn("cancelled or timed out again after a re-run", self.alert_text())
+
+    def test_real_failure_beside_a_cancel_is_not_rerun(self):  # AI-13
+        self.run_sweep("CANCELLED,FAILURE,SUCCESS", 1, FAKE_CHECK_LINKS=self.LINK)
+        self.assertNotIn("rerun", self.log.read_text())
         self.assertIn("failing checks", self.alert_text())
 
     def test_pr_with_no_checks_alerts_once_stalled(self):

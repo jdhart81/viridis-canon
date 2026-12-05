@@ -83,6 +83,22 @@ rest_check_states() {  # AI-12: "SUCCESS,PENDING,..." from the REST check runs o
   rm -f "$err"
 }
 is_open() { [ -f "$AI_IN/open-heads" ] && grep -qxF "$1 $2" "$AI_IN/open-heads"; }
+rerun_stalled() {  # AI-13: a cancelled or timed-out check is re-run once per workflow run; a second stall alerts
+  local repo="$1" pr="$2" ids id attempt
+  ids=$(gh pr checks "$pr" -R "$repo" --json state,link \
+          -q '.[] | select(.state == "CANCELLED" or .state == "TIMED_OUT") | .link' 2>/dev/null \
+        | sed -nE 's#.*/actions/runs/([0-9]+).*#\1#p' | sort -u)
+  [ -n "$ids" ] || { alert "$repo#$pr has cancelled or timed-out checks ($3) but no run to re-run; left open"; return 0; }
+  for id in $ids; do
+    attempt=$(gh api "repos/$repo/actions/runs/$id" -q .run_attempt 2>/dev/null || echo "?")
+    if [ "$attempt" = "1" ]; then
+      if gh run rerun "$id" -R "$repo" --failed >/dev/null 2>&1; then log "re-ran stalled run $id on $repo#$pr (attempt 1 was cancelled or timed out)"
+      else alert "$repo#$pr: could not re-run stalled run $id; left open"; fi
+    else
+      alert "$repo#$pr: run $id was cancelled or timed out again after a re-run (attempt $attempt); left open"
+    fi
+  done
+}
 
 # ============================================================================== fetch (token)
 phase_fetch() {
@@ -106,6 +122,8 @@ phase_fetch() {
       elif [ "$states" = "SUCCESS" ]; then
         if gh pr merge "$pr" -R "$repo" --squash --delete-branch; then log "merged $repo#$pr"
         else alert "$repo#$pr is green but would not merge"; fi
+      elif echo "$states" | grep -qE 'CANCELLED|TIMED_OUT' && ! echo "$states" | grep -qE 'FAILURE|ERROR|ACTION_REQUIRED|STARTUP_FAILURE'; then
+        rerun_stalled "$repo" "$pr" "$states"
       elif echo "$states" | grep -qE 'FAILURE|ERROR|CANCELLED|TIMED_OUT|ACTION_REQUIRED|STARTUP_FAILURE'; then
         alert "$repo#$pr has failing checks ($states); left open"
       elif [ -z "$states" ] || [ "$states" = "NONE" ]; then

@@ -10,7 +10,10 @@ prod(c) < prod(v).
 Exact rational arithmetic throughout. When the condition holds the runner returns one explicit
 such flow (x_0 = 1, x_i = x_{i-1} * (v_i / c_i) * (1 - d) with d = (1 - prod(c)/prod(v)) /
 (2(N - 1)), so every partner nets a strictly positive amount); it is one flow among many, not a
-recommended or fair one. An optional supplied flow is evaluated partner by partner.
+recommended or fair one. The witness is reported only if it stays strictly beneficial after
+rounding to the returned numbers (its nets are computed from those numbers); otherwise
+witness_flow and witness_nets are null even though such a flow exists. An optional supplied flow
+is evaluated partner by partner.
 """
 from fractions import Fraction
 
@@ -76,8 +79,17 @@ def run(inputs):
         nets = _nets(c, v, x)
         if not (all(e > 0 for e in x) and all(e > 0 for e in nets)):  # pragma: no cover - by construction
             raise AssertionError("witness flow is not strictly beneficial")
-        witness = [_float(e, f"witness_flow[{i}]", True) for i, e in enumerate(x)]
-        witness_nets = [_float(e, f"witness_nets[{i}]", True) for i, e in enumerate(nets)]
+        # Report only a witness that is still strictly beneficial after it is rounded to the
+        # numbers actually returned, with nets computed from those returned numbers. Near
+        # equality (prod(c) just below prod(v)) rounding can erase a partner's benefit; then no
+        # witness is reported, though one exists exactly (beneficial_flow_exists stays true).
+        rounded = [_float(e, f"witness_flow[{i}]") for i, e in enumerate(x)]
+        exact_rounded = [Fraction(e) for e in rounded]
+        rounded_nets = _nets(c, v, exact_rounded)
+        reported_nets = [_float(e, f"witness_nets[{i}]") for i, e in enumerate(rounded_nets)]
+        if (all(e > 0 for e in exact_rounded) and all(e > 0 for e in rounded_nets)
+                and all(e > 0 for e in reported_nets)):
+            witness, witness_nets = rounded, reported_nets
 
     proposed_nets = proposed_ok = None
     if inputs.get("flow") is not None:

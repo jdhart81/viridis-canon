@@ -39,6 +39,29 @@ class CyclicSymbiosisConformance(unittest.TestCase):
         self.assertTrue(all(x > 0 for x in out["witness_flow"]))
         self.assertTrue(all(n > 0 for n in out["witness_nets"]))
 
+    def test_reported_witness_survives_rounding(self):
+        # Review finding on PR 224: near equality, rounding to floats could erase a partner's
+        # benefit while the reported nets still described the unrounded flow. A reported witness
+        # must be strictly beneficial when submitted back exactly as returned.
+        cases = [
+            ([1, 1], [1, 1.0000000000000002]),
+            ([1, 1, 1], [1, 1, 1.0000000000000002]),
+            (C3, V3),
+            ([2, 3, 5, 7], [3, 4, 6, 8]),
+            ([0.1, 0.2], [0.3, 0.7]),
+        ]
+        for costs, values in cases:
+            with self.subTest(costs=costs, values=values):
+                out = self.kernel({"costs": costs, "values": values})
+                self.assertTrue(out["beneficial_flow_exists"])
+                if out["witness_flow"] is None:
+                    self.assertIsNone(out["witness_nets"])
+                    continue
+                self.assertTrue(all(n > 0 for n in out["witness_nets"]))
+                back = self.kernel({"costs": costs, "values": values, "flow": out["witness_flow"]})
+                self.assertTrue(back["proposed_flow_beneficial"])
+                self.assertEqual(back["proposed_nets"], out["witness_nets"])
+
     def test_lean_flow_must_be_tuned(self):
         uniform = self.kernel({"costs": C3, "values": V3, "flow": [1, 1, 1]})
         self.assertEqual(uniform["proposed_nets"][1], -0.5)

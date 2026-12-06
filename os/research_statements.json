@@ -244,6 +244,26 @@
       "rollback": "python3 -m canon_core auto-intake rollback --function recovery-work-floor"
     },
     {
+      "statement": "P5.CompensationUnderCeiling",
+      "class": "C",
+      "status": "DECLINED",
+      "function_id": null,
+      "strengthens": null,
+      "service": null,
+      "buyer_decision": null,
+      "proven": null,
+      "assumed": null,
+      "reason": "Corrects the historical no_finite_compensation prose by separating four algebraic facts about the capacity P*D/C of the Intelligence Bound, which stays a conjecture; a correction with no standalone buyer decision.",
+      "run_dir": "runs/2026-11-19_P5",
+      "doi": "10.5281/zenodo.24456129",
+      "statement_sha256": "ff09ca9eb882869dcbff84346866ae7b501114797ce2a5f97865260552ab763b",
+      "decided_at": "2026-12-06T02:17:08Z",
+      "decided_by": "auto-intake",
+      "live_at": null,
+      "rolled_back_at": null,
+      "rollback": null
+    },
+    {
       "statement": "P5.UnrestrictedBoundFalse",
       "class": "C",
       "status": "DECLINED",

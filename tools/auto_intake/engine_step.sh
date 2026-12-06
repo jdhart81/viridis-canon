@@ -63,6 +63,33 @@ latest_canon_release() {  # "<tag> <publishedAt>" of the newest canon-v release,
     -q '[.[] | select(.tagName | startswith("canon-v"))] | sort_by(.publishedAt) | last | select(. != null) | "\(.tagName) \(.publishedAt)"'
 }
 has_digest() { gh release view "$1" -R "$CANON_REPO" --json assets -q '.assets[].name' | grep -q '\.DIGEST$'; }
+canon_releases_newest_first() {  # canon-v tags, newest first (at most 30)
+  gh release list -R "$CANON_REPO" --exclude-drafts --exclude-pre-releases --limit 30 \
+    --json tagName,publishedAt \
+    -q '[.[] | select(.tagName | startswith("canon-v"))] | sort_by(.publishedAt) | reverse | .[].tagName'
+}
+DIGEST_WAIT="${DIGEST_WAIT:-120}"   # S4: seconds to wait for the os-bundle workflow to attach a new DIGEST
+DIGEST_POLL="${DIGEST_POLL:-15}"
+bundle_release() {  # S4: the release the site may take: the newest with a DIGEST, waiting briefly for a fresh one
+  local latest="$1" waited=0 tag
+  [ -n "$latest" ] || return 0
+  while ! has_digest "$latest"; do
+    if [ "$waited" -ge "$DIGEST_WAIT" ]; then
+      for tag in $(canon_releases_newest_first || true); do
+        [ "$tag" = "$latest" ] && continue
+        if has_digest "$tag"; then
+          log "release $latest has no DIGEST after ${waited}s; using $tag, the newest release that has one" >&2
+          echo "$tag"; return 0
+        fi
+      done
+      log "no released canon bundle with a DIGEST yet; site stays pinned" >&2
+      return 0
+    fi
+    sleep "$DIGEST_POLL"; waited=$((waited + DIGEST_POLL))
+  done
+  [ "$waited" -eq 0 ] || log "release $latest got its DIGEST after ${waited}s" >&2
+  echo "$latest"
+}
 rest_check_states() {  # AI-12: "SUCCESS,PENDING,..." from the REST check runs of the PR head, "" when none, UNREADABLE:<why>
   local repo="$1" pr="$2" head err out
   err=$(mktemp)
@@ -173,7 +200,8 @@ phase_fetch() {
     if [ -n "$d" ]; then git -C "$d" fetch -q origin main || alert "git fetch failed in $d"; fi
   done
   read -r latest _ <<<"$(latest_canon_release || true)" || true
-  if [ -n "$latest" ] && has_digest "$latest"; then
+  latest=$(bundle_release "$latest")
+  if [ -n "$latest" ]; then
     rm -rf "${AI_IN:?}/assets/$latest" && mkdir -p "$AI_IN/assets/$latest"
     if gh release download "$latest" -R "$CANON_REPO" -p "os-bundle-$latest.*" -D "$AI_IN/assets/$latest"; then
       echo "$latest" > "$AI_IN/latest-release"

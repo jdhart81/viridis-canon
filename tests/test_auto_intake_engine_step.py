@@ -9,6 +9,8 @@ Invariants checked:
   S2 the site moves only through the app's own scripts/sync-canon-bundle.sh, on a branch with a PR,
      never on main
   S3 an up-to-date site, or one without a sync script that reads CANON_ASSETS_DIR, is left alone
+  S4 when the newest release has no DIGEST yet, fetch waits up to DIGEST_WAIT seconds for it, then
+     falls back to the newest release that has one; a release without a DIGEST is never taken
   AI-9 the build phase refuses to run with any credential in reach; the publish phase opens a PR
      only for a patch inside that change's allowed paths, and without PHASE nothing drafts
   AI-10 red, missing or stalled checks, and every refusal, are ALERT lines and lines in $AI_ALERTS
@@ -34,11 +36,20 @@ FAKE_GH = r"""#!/usr/bin/env bash
 echo "gh $*" >> "$FAKE_LOG"
 args=" $* "
 case "$1 $2" in
-  "release list") [ -n "${FAKE_LATEST:-}" ] && echo "$FAKE_LATEST ${FAKE_LATEST_AT:-2026-11-14T00:00:00Z}";;
+  "release list")
+    if [[ "$args" == *"reverse"* ]]; then for t in ${FAKE_RELEASES:-${FAKE_LATEST:-}}; do echo "$t"; done
+    else [ -n "${FAKE_LATEST:-}" ] && echo "$FAKE_LATEST ${FAKE_LATEST_AT:-2026-11-14T00:00:00Z}"; fi;;
   "release view")
     tag="$3"
     if [[ "$args" == *" --json assets "* ]]; then
-      for a in ${FAKE_ASSETS:-}; do echo "$a"; done
+      if [ -n "${FAKE_DIGEST_AFTER:-}" ]; then   # the DIGEST lands after N asset views (os-bundle timing)
+        n=$(( $(cat "$FAKE_LOG.views" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$FAKE_LOG.views"
+        [ "$n" -ge "$FAKE_DIGEST_AFTER" ] && echo "os-bundle-$tag.DIGEST"
+      elif [ -n "${FAKE_DIGESTED+set}" ]; then   # only these tags carry a DIGEST
+        [[ " $FAKE_DIGESTED " == *" $tag "* ]] && echo "os-bundle-$tag.DIGEST"
+      else
+        for a in ${FAKE_ASSETS:-}; do echo "$a"; done
+      fi
     else
       [[ " ${FAKE_EXISTING:-} ${FAKE_LATEST:-} " == *" $tag "* ]] || exit 1
     fi;;
@@ -46,7 +57,10 @@ case "$1 $2" in
   "release download")
     dir=""; prev=""
     for a in "$@"; do [ "$prev" = "-D" ] && dir="$a"; prev="$a"; done
-    mkdir -p "$dir"; for a in ${FAKE_ASSETS:-}; do echo "asset $a" > "$dir/$a"; done;;
+    mkdir -p "$dir"
+    if [ -n "${FAKE_DIGESTED+set}${FAKE_DIGEST_AFTER:-}" ]; then
+      for a in "os-bundle-$3.tar.gz" "os-bundle-$3.DIGEST"; do echo "asset $a" > "$dir/$a"; done
+    else for a in ${FAKE_ASSETS:-}; do echo "asset $a" > "$dir/$a"; done; fi;;
   "pr list")
     if [[ "$args" == *"number,createdAt"* ]]; then printf '%s\n' "${FAKE_PRS:-}" | sed '/^$/d'; fi;;
   "pr checks")
@@ -126,7 +140,8 @@ class Base(unittest.TestCase):
                 if not CRED.search(k) and not k.startswith(("GIT_CONFIG_", "GIT_ASKPASS", "SSH_"))}
         self.env = dict(base, GIT_CONFIG_GLOBAL=str(gitcfg), GIT_CONFIG_NOSYSTEM="1", HOME=str(home),
                         PATH=f"{bindir}:{os.environ['PATH']}", FAKE_LOG=str(self.log),
-                        GIT_REMOTE_BASE="file://" + str(self.tmp / "gh"), AI_ALERTS=str(self.alerts))
+                        GIT_REMOTE_BASE="file://" + str(self.tmp / "gh"), AI_ALERTS=str(self.alerts),
+                        DIGEST_WAIT="0", DIGEST_POLL="1")
         for k in ("PHASE", "STEPS", "SITE", "VIRIDISOS", "RESEARCH", "AI_IN", "AI_OUT"):
             self.env.pop(k, None)
 
@@ -366,6 +381,42 @@ class Site(Base):
         outs = self.three_phases(canon, site, f"os-bundle-{self.TAG}.tar.gz")
         self.assertNotIn("pr-created", self.log.read_text())
         self.assertIn("site stays pinned", outs[1].stdout)
+
+    # S4 (2026-12-06 brief): each night's new release was checked ~20 s before os-bundle attached its
+    # DIGEST, and the step never fell back, so the site sat on canon-v2026.11.26 for 10 days.
+    NEW, OLD, OLDER = "canon-v2026.12.06", "canon-v2026.12.05", "canon-v2026.11.26"
+
+    def s4(self, pinned, **fake):
+        canon, origin, site = self.setup_site(pinned)
+        common = dict(CANON=str(canon), SITE=str(site), AI_IN=str(self.tmp / "in"), AI_OUT=str(self.tmp / "out"),
+                      FAKE_LATEST=self.NEW, FAKE_RELEASES=f"{self.NEW} {self.OLD} {self.OLDER}", **fake)
+        outs = [self.run_step(p, "S", **common) for p in ("fetch", "build", "publish")]
+        for o in outs:
+            self.assertEqual(o.returncode, 0, o.stdout + o.stderr)
+        return origin, outs
+
+    def pinned_on_branch(self, origin, tag):
+        return sh("git", "show", f"auto-intake/site-{tag}:os-bundle/pin", cwd=origin, env=self.env).strip()
+
+    def test_s4_waits_for_a_digest_that_lands_shortly(self):
+        origin, outs = self.s4(self.OLDER, FAKE_DIGEST_AFTER="3", DIGEST_WAIT="5")
+        self.assertIn(f"release {self.NEW} got its DIGEST after", outs[0].stdout + outs[0].stderr)
+        self.assertEqual(self.pinned_on_branch(origin, self.NEW), self.NEW)
+
+    def test_s4_falls_back_to_the_newest_release_with_a_digest(self):
+        origin, outs = self.s4(self.OLDER, FAKE_DIGESTED=f"{self.OLD} {self.OLDER}")
+        self.assertIn(f"using {self.OLD}, the newest release that has one", outs[0].stdout + outs[0].stderr)
+        self.assertEqual(self.pinned_on_branch(origin, self.OLD), self.OLD)
+        self.assertIn(f"title: Auto-intake: take canon bundle {self.OLD}", self.log.read_text())
+
+    def test_s4_never_takes_a_release_without_a_digest(self):
+        _, outs = self.s4(self.OLDER, FAKE_DIGESTED="")
+        self.assertNotIn("pr-created", self.log.read_text())
+        self.assertIn("site stays pinned", "".join(o.stdout + o.stderr for o in outs))
+
+    def test_s4_fallback_already_live_is_left_alone(self):
+        _, outs = self.s4(self.OLD, FAKE_DIGESTED=f"{self.OLD} {self.OLDER}")
+        self.assertNotIn("pr-created", self.log.read_text())
 
     def test_up_to_date_site_is_left_alone(self):
         canon, _, site = self.setup_site(self.TAG)

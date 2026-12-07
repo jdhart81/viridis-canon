@@ -1,0 +1,331 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "minimal-corridor-network",
+  "kind": "decision_kernel",
+  "name": "Minimal corridor network: is a connected plan as lean as it can be, and which corridors are critical",
+  "version": "0.1.0",
+  "summary": "For habitat patches joined by corridors, reports whether the network is connected, the proven floor of n - 1 corridors for any connected network, how many corridors sit above that floor, whether the network is a tree (connected with exactly n - 1 corridors), and which corridors would disconnect it if lost alone.",
+  "decision_family": "restoration-design",
+  "line": "Corridor network planning",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.24728924",
+  "lean": {
+    "module": "ViridisStatements.P6.MinimalNetwork",
+    "sources": [
+      {
+        "path": "research/minimal-corridor-network/lean/Statement.lean.txt",
+        "sha256": "972f34a0c90aca5f0fe9574e5710692567582c77383ef8cc9ebf3c5fa5d7564b"
+      },
+      {
+        "path": "research/minimal-corridor-network/lean/Proof.lean.txt",
+        "sha256": "0abae9d216e36ed19f17cff01e65eabaa23aa06ff299b21b171e7b2d5a2ee5e9"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-11-24_P6 P6.MinimalNetwork (statement 972f34a0c90a, candidate 0abae9d216e3)"
+  },
+  "inputs": [
+    {
+      "name": "patch_count",
+      "required": true,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200,
+      "unit": "patches",
+      "help": "Number n of habitat patches; patches are numbered 0 to n - 1."
+    },
+    {
+      "name": "corridors",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "maxItems": 400,
+      "unit": "patch-index pairs",
+      "help": "Each corridor as a pair [a, b] of the two different patches it joins; at most one corridor per pair of patches, direction ignored."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "patch_count_n",
+      "unit": "patches"
+    },
+    {
+      "name": "corridor_count",
+      "unit": "corridors"
+    },
+    {
+      "name": "connected"
+    },
+    {
+      "name": "is_tree"
+    },
+    {
+      "name": "minimum_corridors",
+      "unit": "corridors"
+    },
+    {
+      "name": "corridors_above_minimum",
+      "unit": "corridors"
+    },
+    {
+      "name": "disconnecting_corridors",
+      "unit": "corridor indices"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "finite_patches",
+      "statement": "The patches form a finite set of n >= 0 numbered patches.",
+      "check": "patch_count >= 0"
+    },
+    {
+      "id": "endpoints_are_patches",
+      "statement": "Every corridor joins two of the listed patches.",
+      "check": "all(len(c) == 2 and 0 <= c[0] < patch_count and 0 <= c[1] < patch_count for c in corridors)"
+    },
+    {
+      "id": "loopless",
+      "statement": "No corridor joins a patch to itself (the network is a simple graph).",
+      "check": "all(c[0] != c[1] for c in corridors)"
+    },
+    {
+      "id": "one_corridor_per_pair",
+      "statement": "At most one corridor joins any pair of patches, in either direction (the network is a simple graph).",
+      "check": "all(all(p[i] != p[i + 1] for i in range(int(len(p) - 1))) for p in [sorted([[min(c[0], c[1]), max(c[0], c[1])] for c in corridors])])"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "patch_count": 3,
+      "corridors": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "expected_outputs": {
+      "patch_count_n": 3,
+      "corridor_count": 2,
+      "connected": true,
+      "is_tree": true,
+      "minimum_corridors": 2,
+      "corridors_above_minimum": 0,
+      "disconnecting_corridors": [
+        0,
+        1
+      ]
+    }
+  },
+  "scope": "A finite set of habitat patches and a list of corridors, each joining two different patches, treated purely as which patch connects to which.",
+  "boundary": "Graph connectivity of the listed patches and corridors only. It does not establish that any corridor is used by any species, that connectivity in this sense is enough for persistence, anything about corridor width, length, quality, cost or reliability, or which network is cheapest when corridors differ in cost; a tree has no spare corridor, so it is never robust to losing one. It is classical graph theory, not a new result, and not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P6.MinimalNetwork",
+    "research_run": "runs/2026-11-24_P6",
+    "statement_sha256": "972f34a0c90aca5f0fe9574e5710692567582c77383ef8cc9ebf3c5fa5d7564b",
+    "candidate_sha256": "0abae9d216e36ed19f17cff01e65eabaa23aa06ff299b21b171e7b2d5a2ee5e9",
+    "statement_text": "For every finite type V of patches with decidable equality and every simple graph G on V with decidable adjacency, with n = card V and m = the number of edges of G: (1) if G is connected then n <= m + 1; (2) G is connected and m + 1 = n if and only if G is a tree; (3) if G is a tree then for every edge e of G the graph G with e deleted is not connected.",
+    "statement_conformance": [
+      {
+        "part": "1",
+        "statement": "a connected network has n <= m + 1, i.e. at least n - 1 corridors",
+        "check": "(patch_count <= corridor_count + 1 and corridor_count >= minimum_corridors and corridors_above_minimum >= 0) if connected else corridors_above_minimum == None"
+      },
+      {
+        "part": "2",
+        "statement": "connected with m + 1 = n if and only if the network is a tree",
+        "check": "(connected and corridor_count + 1 == patch_count) == is_tree and ((corridors_above_minimum == 0) == is_tree if connected else not is_tree)"
+      },
+      {
+        "part": "3",
+        "statement": "in a tree, removing any single corridor disconnects the network",
+        "check": "(disconnecting_corridors == [k for k in range(corridor_count)]) if is_tree else True"
+      },
+      {
+        "part": "definition",
+        "statement": "n = number of patches; m = number of corridors; minimum = n - 1 (0 for no patches); corridors above minimum = m + 1 - n for a connected network; disconnecting corridors are reported only for a connected network",
+        "check": "patch_count_n == patch_count and corridor_count == len(corridors) and minimum_corridors == nat_sub(patch_count, 1) and ((corridors_above_minimum == corridor_count + 1 - patch_count and disconnecting_corridors != None) if connected else disconnecting_corridors == None) and (connected == False if patch_count == 0 else True)"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "patch_count": 4,
+        "corridors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "patch_count": 4,
+        "corridors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "patch_count": 5,
+        "corridors": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "patch_count": 1,
+        "corridors": []
+      },
+      {
+        "patch_count": 0,
+        "corridors": []
+      },
+      {
+        "patch_count": 2,
+        "corridors": []
+      }
+    ],
+    "negative_controls": [
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "patch_count": -1,
+        "corridors": []
+      },
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            1.5
+          ]
+        ]
+      },
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      }
+    ],
+    "strengthens": null,
+    "lean_witnesses": "Path 0-1-2 on 3 patches: connected, m = 2 and m + 1 = n, a tree; removing corridor 0-1 leaves [1-2] on 3 patches, not connected. Triangle 0-1-2 with patch 3 isolated: m + 1 = 4 = n but not connected, so not a tree (connectivity in part 2 cannot be dropped)."
+  }
+}

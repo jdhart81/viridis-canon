@@ -282,6 +282,26 @@
       "live_at": null,
       "rolled_back_at": null,
       "rollback": null
+    },
+    {
+      "statement": "P6.MinimalNetwork",
+      "class": "A",
+      "status": "LIVE",
+      "function_id": "minimal-corridor-network",
+      "strengthens": null,
+      "service": "Corridor network planning",
+      "buyer_decision": "Whether a planned corridor network actually links every habitat patch, how many corridors that takes at least, whether the plan already uses only that many, and which corridors would cut the network apart if any one were lost.",
+      "proven": "For any finite set of n patches and any simple corridor network with m corridors: if it is connected then m >= n - 1; it is connected with exactly n - 1 corridors if and only if it is a tree; and in a tree, removing any one corridor disconnects it.",
+      "assumed": "Patches and corridors are only who-connects-to-whom: no corridor width, length, quality, cost, reliability or species use; a listed corridor is taken to connect its two patches; at most one corridor per pair of patches; the patch and corridor list supplied is the real plan.",
+      "reason": "A new service: no live kernel checks whether a corridor network connects every patch, whether it is minimal, or which corridors are single points of failure (class A).",
+      "run_dir": "runs/2026-11-24_P6",
+      "doi": "10.5281/zenodo.24728924",
+      "statement_sha256": "972f34a0c90aca5f0fe9574e5710692567582c77383ef8cc9ebf3c5fa5d7564b",
+      "decided_at": "2026-12-07T02:01:02Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-07T02:01:05Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function minimal-corridor-network"
     }
   ]
 }

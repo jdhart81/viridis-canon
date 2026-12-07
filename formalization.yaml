@@ -12,7 +12,7 @@
 schema: "viridis-formalization/1"
 toolchain: "leanprover/lean4:v4.28.0"
 mathlib_rev: "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-result_count: 48
+result_count: 49
 results:
   - id: "afforestation"
     title: "Afforestation — seeding efficiency and the 8× edge-hostility lever"
@@ -478,6 +478,27 @@ results:
     verification:
       provider: "VIRIDIS_ENGINE_LEAN"
       receipt: "jdhart81/viridis-research runs/2026-11-15_P3 P3.LoopMassBalance (statement f00634594133, candidate 0e110da9753e)"
+      certificate: null
+      depth: null
+      claim_inventory: null
+  - id: "minimal-corridor-network"
+    title: "Minimal corridor network: is a connected plan as lean as it can be, and which corridors are critical"
+    summary: "For habitat patches joined by corridors, reports whether the network is connected, the proven floor of n - 1 corridors for any connected network, how many corridors sit above that floor, whether the network is a tree (connected with exactly n - 1 corridors), and which corridors would disconnect it if lost alone."
+    kind: "decision_kernel"
+    tier: "admitted"
+    state: "READY"
+    paper: "https://doi.org/10.5281/zenodo.24728924"
+    manifest: "research/minimal-corridor-network/function.json"
+    empirical_validation: "NOT_VALIDATED"
+    lean:
+      module: "ViridisStatements.P6.MinimalNetwork"
+      theorems: ["main"]
+      sources:
+        - {path: "research/minimal-corridor-network/lean/Statement.lean.txt", sha256: "972f34a0c90aca5f0fe9574e5710692567582c77383ef8cc9ebf3c5fa5d7564b"}
+        - {path: "research/minimal-corridor-network/lean/Proof.lean.txt", sha256: "0abae9d216e36ed19f17cff01e65eabaa23aa06ff299b21b171e7b2d5a2ee5e9"}
+    verification:
+      provider: "VIRIDIS_ENGINE_LEAN"
+      receipt: "jdhart81/viridis-research runs/2026-11-24_P6 P6.MinimalNetwork (statement 972f34a0c90a, candidate 0abae9d216e3)"
       certificate: null
       depth: null
       claim_inventory: null

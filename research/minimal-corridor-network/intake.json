@@ -1,0 +1,12 @@
+{
+  "statement": "P6.MinimalNetwork",
+  "function_id": "minimal-corridor-network",
+  "class": "A",
+  "family": "restoration-design",
+  "service": "Corridor network planning",
+  "strengthens": null,
+  "buyer_decision": "Whether a planned corridor network actually links every habitat patch, how many corridors that takes at least, whether the plan already uses only that many, and which corridors would cut the network apart if any one were lost.",
+  "proven": "For any finite set of n patches and any simple corridor network with m corridors: if it is connected then m >= n - 1; it is connected with exactly n - 1 corridors if and only if it is a tree; and in a tree, removing any one corridor disconnects it.",
+  "assumed": "Patches and corridors are only who-connects-to-whom: no corridor width, length, quality, cost, reliability or species use; a listed corridor is taken to connect its two patches; at most one corridor per pair of patches; the patch and corridor list supplied is the real plan.",
+  "reason": "A new service: no live kernel checks whether a corridor network connects every patch, whether it is minimal, or which corridors are single points of failure (class A)."
+}

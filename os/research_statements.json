@@ -302,6 +302,26 @@
       "live_at": "2026-12-07T02:01:05Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function minimal-corridor-network"
+    },
+    {
+      "statement": "P6.SerialParallel",
+      "class": "B",
+      "status": "LIVE",
+      "function_id": "corridor-route-reliability",
+      "strengthens": "minimal-corridor-network",
+      "service": "Corridor network planning",
+      "buyer_decision": "How likely an animal is to get through a corridor route given each link's crossing chance, which link limits it, how much a set of alternative routes adds over the best single route, and for two routes whether the second one adds anything at all.",
+      "proven": "For crossing probabilities in [0,1]: a route's success (the product over its links) is never above any one link; for route success probabilities in [0,1], 1 - prod(1 - q) is at least every single route and at most 1; and for two routes p, q in [0,1], 1 - (1 - p)(1 - q) equals max(p, q) exactly when min(p, q) = 0 or max(p, q) = 1.",
+      "assumed": "Each link's crossing probability and each route's success probability are fixed numbers in [0,1] supplied by the user; route success is the product of link probabilities only if links are crossed independently, and the chance that at least one route succeeds is 1 - prod(1 - q) only if routes fail independently (no shared links or common disturbance). Neither independence assumption has been tested; the formulas are proven, not the field model.",
+      "reason": "Extends the live minimal-corridor-network service, which only checks who-connects-to-whom, with proven bounds on route success through serial links and over alternative routes (class B).",
+      "run_dir": "runs/2026-11-26_P6",
+      "doi": "10.5281/zenodo.24729040",
+      "statement_sha256": "a882c97873aba9a8589b820eb1d894b9ba79489c067a1a05bce8c070b76889e3",
+      "decided_at": "2026-12-08T04:24:19Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-08T04:24:21Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function corridor-route-reliability"
     }
   ]
 }

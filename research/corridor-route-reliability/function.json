@@ -1,0 +1,325 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "corridor-route-reliability",
+  "kind": "decision_kernel",
+  "name": "Corridor route reliability: weakest link in series, best route in parallel",
+  "version": "0.1.0",
+  "summary": "From per-link crossing probabilities of one corridor route and success probabilities of alternative routes, computes the route's serial success and the weakest link it never exceeds, the chance that at least one alternative succeeds and the best single route it never falls below, and, for two routes, whether the second route adds nothing.",
+  "decision_family": "restoration-design",
+  "line": "Corridor network planning",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.24729040",
+  "lean": {
+    "module": "ViridisStatements.P6.SerialParallel",
+    "sources": [
+      {
+        "path": "research/corridor-route-reliability/lean/Statement.lean.txt",
+        "sha256": "a882c97873aba9a8589b820eb1d894b9ba79489c067a1a05bce8c070b76889e3"
+      },
+      {
+        "path": "research/corridor-route-reliability/lean/Proof.lean.txt",
+        "sha256": "c128f57f223e46b90007f8511f12a767b18d2e180006f77c691c884b7bf07504"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-11-26_P6 P6.SerialParallel (statement a882c97873ab, candidate c128f57f223e)"
+  },
+  "inputs": [
+    {
+      "name": "link_probabilities",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "unit": "probability per link",
+      "help": "Chance, from 0 to 1, that an animal crosses each link of one corridor route, in route order."
+    },
+    {
+      "name": "route_probabilities",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "unit": "probability per route",
+      "help": "Chance, from 0 to 1, that an animal gets through each alternative route between the same two patches."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "link_count",
+      "unit": "links"
+    },
+    {
+      "name": "route_success",
+      "unit": "probability"
+    },
+    {
+      "name": "weakest_link",
+      "unit": "link index"
+    },
+    {
+      "name": "weakest_link_probability",
+      "unit": "probability"
+    },
+    {
+      "name": "serial_loss",
+      "unit": "probability"
+    },
+    {
+      "name": "route_count",
+      "unit": "routes"
+    },
+    {
+      "name": "any_route_success",
+      "unit": "probability"
+    },
+    {
+      "name": "best_route",
+      "unit": "route index"
+    },
+    {
+      "name": "best_route_probability",
+      "unit": "probability"
+    },
+    {
+      "name": "redundancy_gain",
+      "unit": "probability"
+    },
+    {
+      "name": "two_route_no_gain"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "links_nonnegative",
+      "statement": "Every link crossing probability is at least 0.",
+      "check": "all(p >= 0 for p in link_probabilities)"
+    },
+    {
+      "id": "links_at_most_one",
+      "statement": "Every link crossing probability is at most 1.",
+      "check": "all(p <= 1 for p in link_probabilities)"
+    },
+    {
+      "id": "routes_nonnegative",
+      "statement": "Every route success probability is at least 0.",
+      "check": "all(q >= 0 for q in route_probabilities)"
+    },
+    {
+      "id": "routes_at_most_one",
+      "statement": "Every route success probability is at most 1.",
+      "check": "all(q <= 1 for q in route_probabilities)"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "link_probabilities": [
+        0.5,
+        0.5
+      ],
+      "route_probabilities": [
+        0.5,
+        0.5
+      ]
+    },
+    "expected_outputs": {
+      "link_count": 2,
+      "route_success": 0.25,
+      "weakest_link": 0,
+      "weakest_link_probability": 0.5,
+      "serial_loss": 0.25,
+      "route_count": 2,
+      "any_route_success": 0.75,
+      "best_route": 0,
+      "best_route_probability": 0.5,
+      "redundancy_gain": 0.25,
+      "two_route_no_gain": false
+    }
+  },
+  "scope": "One corridor route made of links crossed with given probabilities, and a set of alternative routes between the same two patches with given success probabilities.",
+  "boundary": "Exact arithmetic of the serial product and the parallel formula 1 - prod(1 - q) only. It does not establish any real crossing or route probability, that links are crossed independently, or that routes fail independently (shared links or a common disturbance break both formulas); it does not choose which link or route to invest in, account for cost, or say anything about population persistence. The inequalities are classical reliability facts, not a new result, and this is not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P6.SerialParallel",
+    "research_run": "runs/2026-11-26_P6",
+    "statement_sha256": "a882c97873aba9a8589b820eb1d894b9ba79489c067a1a05bce8c070b76889e3",
+    "candidate_sha256": "c128f57f223e46b90007f8511f12a767b18d2e180006f77c691c884b7bf07504",
+    "statement_text": "With serial s p = prod over i in s of p i and parallel s q = 1 - prod over i in s of (1 - q i), for every type and finite index set s: (1) if 0 <= p i <= 1 for all i in s, then serial s p <= p j for every j in s; (2) if 0 <= q i <= 1 for all i in s, then q j <= parallel s q <= 1 for every j in s; (3) for all real p, q in [0,1], 1 - (1 - p)(1 - q) = max p q if and only if min p q = 0 or max p q = 1.",
+    "statement_conformance": [
+      {
+        "part": "1",
+        "statement": "route success (serial product) <= every link probability p j, so never above the weakest link",
+        "check": "all(approx_le(route_success, p) for p in link_probabilities) and approx_le(route_success, weakest_link_probability) and approx_le(0, serial_loss)"
+      },
+      {
+        "part": "2",
+        "statement": "every route probability q j <= any-route success (parallel) <= 1, so never below the best single route",
+        "check": "all(approx_le(q, any_route_success) for q in route_probabilities) and approx_le(any_route_success, 1) and approx_le(best_route_probability, any_route_success) and approx_le(0, redundancy_gain)"
+      },
+      {
+        "part": "3",
+        "statement": "for exactly two routes p, q: 1 - (1 - p)(1 - q) = max p q if and only if min p q = 0 or max p q = 1",
+        "check": "(two_route_no_gain == (sorted(route_probabilities)[0] == 0 or sorted(route_probabilities)[-1] == 1) and (approx_eq(any_route_success, best_route_probability) and approx_eq(redundancy_gain, 0) if two_route_no_gain else True)) if len(route_probabilities) == 2 else two_route_no_gain == None"
+      },
+      {
+        "part": "definition",
+        "statement": "route success = prod p; weakest link = smallest p and serial loss = weakest - route success; any-route success = 1 - prod(1 - q); best route = largest q and redundancy gain = any-route success - best",
+        "check": "link_count == len(link_probabilities) and route_count == len(route_probabilities) and approx_eq(route_success, prod(link_probabilities)) and approx_eq(weakest_link_probability, sorted(link_probabilities)[0]) and approx_eq(link_probabilities[weakest_link], weakest_link_probability) and approx_eq(serial_loss, weakest_link_probability - route_success) and approx_eq(any_route_success, 1 - prod([1 - q for q in route_probabilities])) and approx_eq(best_route_probability, sorted(route_probabilities)[-1]) and approx_eq(route_probabilities[best_route], best_route_probability) and approx_eq(redundancy_gain, any_route_success - best_route_probability)"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "link_probabilities": [
+          0.5,
+          0.5
+        ],
+        "route_probabilities": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "link_probabilities": [
+          0.5
+        ],
+        "route_probabilities": [
+          0.5,
+          0
+        ]
+      },
+      {
+        "link_probabilities": [
+          1,
+          0.5
+        ],
+        "route_probabilities": [
+          1,
+          0.5
+        ]
+      },
+      {
+        "link_probabilities": [
+          0.9,
+          0.6,
+          0.95,
+          0.8
+        ],
+        "route_probabilities": [
+          0.3,
+          0.4,
+          0.2
+        ]
+      },
+      {
+        "link_probabilities": [
+          1
+        ],
+        "route_probabilities": [
+          0.7
+        ]
+      },
+      {
+        "link_probabilities": [
+          0,
+          0.5
+        ],
+        "route_probabilities": [
+          0,
+          0
+        ]
+      },
+      {
+        "link_probabilities": [
+          1,
+          1
+        ],
+        "route_probabilities": [
+          1,
+          1
+        ]
+      },
+      {
+        "link_probabilities": [
+          0.25,
+          0.75
+        ],
+        "route_probabilities": [
+          1e-07,
+          1e-07
+        ]
+      }
+    ],
+    "negative_controls": [
+      {
+        "link_probabilities": [
+          2,
+          0.5
+        ],
+        "route_probabilities": [
+          0.5
+        ]
+      },
+      {
+        "link_probabilities": [
+          -0.1,
+          0.5
+        ],
+        "route_probabilities": [
+          0.5
+        ]
+      },
+      {
+        "link_probabilities": [
+          0.5
+        ],
+        "route_probabilities": [
+          1.5,
+          0.5
+        ]
+      },
+      {
+        "link_probabilities": [
+          0.5
+        ],
+        "route_probabilities": [
+          -1,
+          0.5
+        ]
+      },
+      {
+        "link_probabilities": [],
+        "route_probabilities": [
+          0.5
+        ]
+      },
+      {
+        "link_probabilities": [
+          0.5
+        ],
+        "route_probabilities": []
+      }
+    ],
+    "strengthens": "minimal-corridor-network",
+    "lean_witnesses": "Links [1/2,1/2] -> serial 1/4 below 1/2; routes [1/2,1/2] -> parallel 3/4 above 1/2, and the second route adds something (neither min = 0 nor max = 1); routes [1/2,0] and [1,1/2] meet the best route exactly; link 2 with 1/2 (product 1 > 1/2) is refused."
+  }
+}

@@ -29,6 +29,15 @@ AI-6 Go-live is one switch. ``go_live`` in os/auto_intake.json (owner decision
      a kernel out of service in one step and keeps it out.
 AI-7 Every decision is a ledger entry (statement, run, reason); ``plan`` reports
      every skip with its reason, reproducibly from the two repositories.
+I3   Premise hold. A statement whose premise review in the certified index marks any
+     premise contradicted (``epistemic.statements[<id>].premise_contradicted``, the field
+     the research record writes, or any premise with evidence CONTRADICTED) is never
+     taken in automatically: ``eligibility`` refuses it, ``plan`` reports it as HELD with
+     status HELD_PREMISE_CONTRADICTED and one log line (what, why, rule, rollback), and
+     it is never a candidate. The hold is not a ledger entry, so it lifts by itself when
+     a later index no longer shows a contradicted premise. A kernel that entered before
+     its premise was contradicted is reported under ``held_after_entry`` with its
+     rollback command; nothing is rolled back automatically.
 """
 
 from __future__ import annotations
@@ -54,6 +63,10 @@ CLASSES_DECLINE = ("C", "RECERT")
 FORBIDDEN = re.compile(r"product[- ]ready|production[- ]ready|ready for production|ready to sell", re.I)
 IB_NAME = re.compile(r"intelligence[- ]bound", re.I)
 IB_CLAIM = re.compile(r"intelligence[- ]bound[^.]{0,80}\b(is|was|has been)\s+(proven|proved|derived|verified)", re.I)
+
+
+HELD_PREMISE_CONTRADICTED = "HELD_PREMISE_CONTRADICTED"
+RULE_PREMISE_HOLD = "I3"
 
 
 class IntakeError(ValueError):
@@ -135,6 +148,38 @@ def _sha256(path: Path) -> str:
 
 # -------------------------------------------------------------------------- plan
 
+def premise_hold(index: dict, statement: str) -> str | None:
+    """I3: why ``statement`` is held for a contradicted premise, or None.
+
+    Reads the premise review exactly where the research record writes it
+    (engine/certified_index.py): ``index["epistemic"]["statements"][statement]``. The flag
+    ``premise_contradicted`` and each premise's own ``evidence`` are both read, so a record
+    that carries only one of them is still held. Anything unreadable in a record that says
+    it is contradicted holds too: a hold is the safe side.
+    """
+    epi = ((index.get("epistemic") or {}).get("statements") or {}).get(statement)
+    if not isinstance(epi, dict):
+        return None
+    premises = epi.get("premises") if isinstance(epi.get("premises"), list) else []
+    bad = [p for p in premises if isinstance(p, dict) and str(p.get("evidence", "")).upper() == "CONTRADICTED"]
+    if not bad and not epi.get("premise_contradicted"):
+        return None
+    parts = []
+    for p in bad:
+        tests = [f"{t.get('run_dir')} {t.get('claim_id')}" for t in p.get("tested_by", [])
+                 if isinstance(t, dict) and str(t.get("empirical", "")).upper() == "CONTRADICTED"]
+        parts.append(f"premise {p.get('id')} is contradicted" + (f" by {', '.join(tests)}" if tests else ""))
+    return "; ".join(parts) or "the premise review marks a premise contradicted"
+
+
+def hold_log_line(statement: str, why: str, rollback: str | None = None) -> str:
+    """One line for the engine's log issue: what, why, rule ID, rollback command (I3, I4)."""
+    what = f"{HELD_PREMISE_CONTRADICTED} {statement}: " + ("live kernel flagged, not changed" if rollback
+                                                          else "not taken into the canon")
+    undo = rollback or "none needed, nothing was written; the hold lifts when the index shows no contradicted premise"
+    return f"{what} | why: {why} | rule: {RULE_PREMISE_HOLD} | rollback: {undo}"
+
+
 def eligibility(index: dict, statement: str, research_root: Path | None = None) -> list[str]:
     """AI-1: why ``statement`` may not enter (empty = eligible)."""
     rec = (index.get("statements") or {}).get(statement)
@@ -161,6 +206,9 @@ def eligibility(index: dict, statement: str, research_root: Path | None = None) 
                 problems.append("the run's certification.json marks it trivial")
             elif mine[0].get("statement_sha256") != rec.get("sha256"):
                 problems.append("certification.json and the index disagree on the statement hash")
+    held = premise_hold(index, statement)
+    if held:
+        problems.append(f"{HELD_PREMISE_CONTRADICTED}: {held} (rule {RULE_PREMISE_HOLD})")
     return problems
 
 
@@ -170,17 +218,29 @@ def plan(root: Path, index: dict, research_root: Path | None = None) -> dict:
     ledger = ledger_by_statement(root)
     backed = backed_statements(root, include_drafts=False)
     rows = []
+    held, held_after_entry = [], []
     for statement in sorted(index.get("statements", {})):
         rec = index["statements"][statement]
         proof = rec.get("proof") or {}
         row = {"statement": statement, "run_dir": proof.get("run_dir"), "doi": proof.get("doi")}
         problems = eligibility(index, statement, research_root)
+        why = premise_hold(index, statement)
         if statement in ledger:
             e = ledger[statement]
             row.update(decision="SKIP", reason=f"already decided: class {e['class']}, {e['status']}"
                        + (f" ({e['function_id']})" if e.get("function_id") else ""))
+            if why and e.get("function_id") and e["status"] in ("ENTERED", "LIVE"):   # I3: flag, never auto-rollback
+                held_after_entry.append({"statement": statement, "function_id": e["function_id"],
+                                         "status": HELD_PREMISE_CONTRADICTED, "rule": RULE_PREMISE_HOLD,
+                                         "reason": why, "rollback": e.get("rollback"),
+                                         "log": hold_log_line(statement, why, e.get("rollback"))})
         elif statement in backed:
             row.update(decision="SKIP", reason=f"already backs canon function {backed[statement]}")
+        elif why:                                                          # I3: never a candidate, never a ledger entry
+            row.update(decision="HELD", status=HELD_PREMISE_CONTRADICTED, rule=RULE_PREMISE_HOLD,
+                       reason="; ".join(problems))
+            held.append({"statement": statement, "status": HELD_PREMISE_CONTRADICTED, "rule": RULE_PREMISE_HOLD,
+                         "reason": why, "log": hold_log_line(statement, why)})
         elif problems:
             row.update(decision="SKIP", reason="; ".join(problems))
         elif policy.get("require_run_doi", True) and not proof.get("doi"):
@@ -197,6 +257,8 @@ def plan(root: Path, index: dict, research_root: Path | None = None) -> dict:
         "go_live": bool(policy.get("go_live")),
         "max_new_kernels_per_run": policy.get("max_new_kernels_per_run", 1),
         "candidates": [r["statement"] for r in rows if r["decision"] == "CANDIDATE"],
+        "held": held,
+        "held_after_entry": held_after_entry,
         "rows": rows,
     }
 
@@ -614,7 +676,7 @@ def entered_not_live(root: Path) -> set[str]:
 
 def add_parser(sub) -> None:
     p = sub.add_parser("auto-intake", help="enter proven engine results as kernels (docs/auto_intake/README.md)")
-    p.add_argument("action", choices=("plan", "verify", "apply", "decide", "go-live", "rollback", "note", "audit"))
+    p.add_argument("action", choices=("plan", "verify", "apply", "decide", "go-live", "rollback", "note", "audit", "hold-check"))
     p.add_argument("--root", type=Path, default=Path("."))
     p.add_argument("--index", type=Path, help="viridis-research index/certified.json")
     p.add_argument("--research-root", type=Path, help="viridis-research checkout (cross-checks certification.json)")
@@ -671,6 +733,13 @@ def run_cli(args) -> int:
         index = load_index(args.index)
         if args.action == "plan":
             print(json.dumps(plan(root, index, args.research_root), indent=2))
+            return 0
+        if args.action == "hold-check":                                   # I3: exit 1 and print the log line when held
+            why = premise_hold(index, args.statement)
+            if why:
+                print(hold_log_line(args.statement, why))
+                return 1
+            print(f"auto-intake hold-check: {args.statement} has no contradicted premise")
             return 0
         if args.action == "verify":
             errors = verify(root, index, args.package, args.research_root)

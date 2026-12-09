@@ -37,6 +37,19 @@ alert() {
   echo "auto-intake: ALERT: $*"
   if [ -n "${AI_ALERTS:-}" ]; then printf '%s\n' "$*" | tr -d '\r' | head -c 2000 >> "$AI_ALERTS"; printf '\n' >> "$AI_ALERTS"; fi
 }
+decision_log() {  # I3/I4: one line per automatic refusal (what | why | rule | rollback) for the engine's log issue.
+  # The engine posts $AI_DECISIONS to its log issue. Without it the line is an alert: a hold is never silent.
+  echo "auto-intake: DECISION: $*"
+  if [ -n "${AI_DECISIONS:-}" ]; then printf '%s\n' "$*" | tr -d '\r' | head -c 2000 >> "$AI_DECISIONS"; printf '\n' >> "$AI_DECISIONS"
+  else alert "$*"; fi
+}
+held_now() {  # held_now <statement>: I3, 0 when the index marks a premise of <statement> contradicted (prints the log line)
+  [ -f "$INDEX" ] || return 1
+  local out rc=0
+  out=$(cd "$CANON" && python3 -m canon_core auto-intake hold-check --index "$INDEX" --statement "$1" 2>/dev/null) || rc=$?
+  [ "$rc" = 1 ] && [ -n "$out" ] && { printf '%s\n' "$out"; return 0; }
+  return 1
+}
 : "${CANON:?}"
 CANON_REPO="${CANON_REPO:-jdhart81/viridis-canon}"
 OS_REPO="${OS_REPO:-jdhart81/viridisos}"
@@ -129,7 +142,7 @@ rerun_stalled() {  # AI-13: a cancelled or timed-out check is re-run once per wo
 
 # ============================================================================== fetch (token)
 phase_fetch() {
-  local prs repo pr created states age last="" last_at="" latest=""
+  local prs repo pr created states age last="" last_at="" latest="" head_ref held_line
   prs=$(mktemp)
   # A. sweep: merge only green PRs; say loudly what is red, missing or stalled
   want A && for repo in "$CANON_REPO" "$OS_REPO" ${SITE:+"$SITE_REPO"}; do
@@ -146,6 +159,10 @@ phase_fetch() {
       age=$(hours_since "$created")
       if [ "${states%%:*}" = "UNREADABLE" ]; then
         alert "the auto-intake token cannot read the checks on $repo#$pr (${states#UNREADABLE:}); give AUTO_INTAKE_TOKEN Actions: Read and Commit statuses: Read on $repo, or merge it by hand once its checks are green"
+      elif [ "$repo" = "$CANON_REPO" ] && head_ref=$(gh pr view "$pr" -R "$repo" --json headRefName -q .headRefName 2>/dev/null) \
+           && [[ "$head_ref" =~ ^auto-intake/[A-Za-z0-9][A-Za-z0-9._-]*$ ]] && held_line=$(held_now "${head_ref#auto-intake/}"); then
+        # I3: a premise contradicted after the PR was opened still holds it; green checks do not merge it
+        decision_log "$held_line (canon PR #$pr left open, not merged)"
       elif [ "$states" = "SUCCESS" ]; then
         if gh pr merge "$pr" -R "$repo" --squash --delete-branch; then log "merged $repo#$pr"
         else alert "$repo#$pr is green but would not merge"; fi
@@ -327,9 +344,16 @@ phase_build() {
 
   # C. one candidate per night
   if want C; then
-    STATEMENT=$(cd "$CANON" && python3 -m canon_core auto-intake plan --index "$INDEX" --research-root "$RESEARCH" \
-      | python3 -c 'import json,sys; c=json.load(sys.stdin)["candidates"]; print(c[0] if c else "")') \
+    plan_json=$(mktemp)
+    STATEMENT=$(cd "$CANON" && python3 -m canon_core auto-intake plan --index "$INDEX" --research-root "$RESEARCH" > "$plan_json" \
+      && python3 -c 'import json,sys; c=json.load(open(sys.argv[1]))["candidates"]; print(c[0] if c else "")' "$plan_json") \
       || { alert "auto-intake plan failed"; STATEMENT=""; }
+    # I3: every statement held for a contradicted premise is logged (what | why | rule | rollback), never drafted
+    while IFS= read -r held_line; do [ -n "$held_line" ] && decision_log "$held_line"; done < <(
+      python3 -c 'import json,sys
+d=json.load(open(sys.argv[1]))
+for h in d.get("held", []) + d.get("held_after_entry", []): print(h["log"])' "$plan_json" 2>/dev/null || true)
+    rm -f "$plan_json"
     if [ -z "$STATEMENT" ]; then log "no candidate tonight"
     elif ! [[ "$STATEMENT" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then alert "plan returned an unusable statement id"
     elif is_open "$CANON_REPO" "auto-intake/$STATEMENT"; then log "$STATEMENT already has a PR"

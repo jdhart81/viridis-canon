@@ -8,6 +8,9 @@ Invariants exercised here (docs/auto_intake/README.md):
   AI-4 verify reports every problem and the CLI exits non-zero, so nothing merges on red
   AI-6 go-live is one switch that core.json mirrors; rollback is one step and sticks
   AI-7 every decision is a ledger entry; the owner's note names the kernel and its rollback
+  I3   a statement whose premise review marks a premise contradicted is HELD_PREMISE_CONTRADICTED:
+       refused by eligibility and verify, never a candidate, never a ledger entry, logged with
+       what, why, rule and rollback; a statement with no contradicted premise is untouched
 
 The fixture is the real P3.CascadedRecovery result (viridis-research runs/2026-11-16_P3) with
 a placeholder DOI, because the run's DOI arrives with the weekly release.
@@ -394,6 +397,99 @@ class LifecycleTests(_Base):  # AI-2, AI-6, AI-7
         self.assertEqual(rows[STATEMENT]["decision"], "SKIP")
         self.assertIn("already backs", rows[STATEMENT]["reason"])
         self.assertTrue(any("already backs" in p for p in self.verify()))
+
+
+class PremiseHoldTests(unittest.TestCase):  # I3
+    """Frozen records from the research index: P7.HabitatThreshold (premise M-LevinsMeanField contradicted
+    by runs/2026-12-09_P9 C2) and P6.SingleFailureRobust (formally proved, no premise)."""
+
+    HELD = "P7.HabitatThreshold"
+    CLEAR = "P6.SingleFailureRobust"
+
+    def setUp(self):
+        self.index = json.loads((ROOT / "tests" / "fixtures" / "auto_intake" / "premise_hold"
+                                 / "certified_index.json").read_text(encoding="utf-8"))
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.root = self.tmp / "canon"                       # a canon that has decided neither statement
+        (self.root / "os").mkdir(parents=True)
+        shutil.copy(ROOT / AI.POLICY_PATH, self.root / AI.POLICY_PATH)
+        ledger = json.loads((ROOT / AI.LEDGER_PATH).read_text(encoding="utf-8"))
+        ledger["entries"] = [e for e in ledger["entries"] if e["statement"] not in (self.HELD, self.CLEAR)]
+        (self.root / AI.LEDGER_PATH).write_text(json.dumps(ledger), encoding="utf-8")
+
+    def test_fixture_reads_the_field_the_research_record_writes(self):
+        epi = self.index["epistemic"]["statements"]
+        self.assertIs(epi[self.HELD]["premise_contradicted"], True)
+        self.assertIs(epi[self.CLEAR]["premise_contradicted"], False)
+        self.assertEqual(self.index["statements"][self.HELD]["status"], "PROVEN")   # proven, and still held
+
+    def test_contradicted_premise_is_refused(self):
+        problems = AI.eligibility(self.index, self.HELD)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertTrue(problems[0].startswith(AI.HELD_PREMISE_CONTRADICTED), problems)
+        self.assertIn("M-LevinsMeanField", problems[0])
+        self.assertIn("runs/2026-12-09_P9 C2", problems[0])
+        self.assertIn("rule I3", problems[0])
+
+    def test_statement_without_a_contradicted_premise_passes(self):
+        self.assertEqual(AI.eligibility(self.index, self.CLEAR), [])
+        self.assertIsNone(AI.premise_hold(self.index, self.CLEAR))
+
+    def test_plan_holds_it_and_never_offers_it_as_a_candidate(self):
+        before = (self.root / AI.LEDGER_PATH).read_bytes()
+        plan = AI.plan(self.root, self.index)
+        rows = {r["statement"]: r for r in plan["rows"]}
+        self.assertEqual(rows[self.HELD]["decision"], "HELD")
+        self.assertEqual(rows[self.HELD]["status"], AI.HELD_PREMISE_CONTRADICTED)
+        self.assertEqual(plan["candidates"], [self.CLEAR])
+        self.assertEqual([h["statement"] for h in plan["held"]], [self.HELD])
+        self.assertEqual((self.root / AI.LEDGER_PATH).read_bytes(), before)        # a hold writes nothing
+
+    def test_log_line_names_what_why_rule_and_rollback(self):                      # I4 shape
+        line = AI.plan(self.root, self.index)["held"][0]["log"]
+        self.assertNotIn("\n", line)
+        for part in (f"{AI.HELD_PREMISE_CONTRADICTED} {self.HELD}", "| why: premise M-LevinsMeanField",
+                     "| rule: I3", "| rollback: "):
+            self.assertIn(part, line)
+
+    def test_either_field_alone_holds(self):
+        only_flag = copy.deepcopy(self.index)
+        only_flag["epistemic"]["statements"][self.HELD]["premises"] = []
+        self.assertTrue(AI.premise_hold(only_flag, self.HELD))
+        only_evidence = copy.deepcopy(self.index)
+        only_evidence["epistemic"]["statements"][self.HELD]["premise_contradicted"] = False
+        self.assertTrue(AI.premise_hold(only_evidence, self.HELD))
+
+    def test_hold_lifts_when_the_index_no_longer_shows_a_contradiction(self):
+        index = copy.deepcopy(self.index)
+        epi = index["epistemic"]["statements"][self.HELD]
+        epi["premise_contradicted"] = False
+        for p in epi["premises"]:
+            p.update(evidence="UNTESTED", tested_by=[])
+        self.assertEqual(AI.eligibility(index, self.HELD), [])
+        self.assertIn(self.HELD, AI.plan(self.root, index)["candidates"])
+
+    def test_live_kernel_with_a_newly_contradicted_premise_is_flagged_not_rolled_back(self):
+        ledger = json.loads((self.root / AI.LEDGER_PATH).read_text(encoding="utf-8"))
+        ledger["entries"].append({"statement": self.HELD, "class": "A", "status": "LIVE", "function_id": "habitat-x",
+                                  "rollback": "python3 -m canon_core auto-intake rollback --function habitat-x"})
+        (self.root / AI.LEDGER_PATH).write_text(json.dumps(ledger), encoding="utf-8")
+        before = (self.root / AI.LEDGER_PATH).read_bytes()
+        plan = AI.plan(self.root, self.index)
+        self.assertEqual(plan["held"], [])
+        flagged = plan["held_after_entry"]
+        self.assertEqual([f["function_id"] for f in flagged], ["habitat-x"])
+        self.assertIn("rollback: python3 -m canon_core auto-intake rollback --function habitat-x", flagged[0]["log"])
+        self.assertEqual((self.root / AI.LEDGER_PATH).read_bytes(), before)
+
+    def test_cli_hold_check_exits_non_zero_when_held(self):
+        index_path = ROOT / "tests" / "fixtures" / "auto_intake" / "premise_hold" / "certified_index.json"
+        for statement, code in ((self.HELD, 1), (self.CLEAR, 0)):
+            out = subprocess.run([sys.executable, "-m", "canon_core", "auto-intake", "hold-check", "--root", str(self.root),
+                                  "--index", str(index_path), "--statement", statement],
+                                 cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(out.returncode, code, out.stdout + out.stderr)
 
 
 class RepositoryStateTests(unittest.TestCase):

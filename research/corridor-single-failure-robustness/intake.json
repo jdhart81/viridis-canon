@@ -1,0 +1,12 @@
+{
+  "statement": "P6.SingleFailureRobust",
+  "function_id": "corridor-single-failure-robustness",
+  "class": "B",
+  "family": "restoration-design",
+  "service": "Corridor network planning",
+  "strengthens": "minimal-corridor-network",
+  "buyer_decision": "Whether a planned corridor network stays connected after the loss of any one corridor, which corridors it cannot afford to lose, and whether the plan has enough corridors for that kind of robustness to be possible at all.",
+  "proven": "For any finite set of n >= 2 patches and any simple corridor network with m corridors: if the network is connected and stays connected after removing any one corridor, then m >= n, one corridor more than the n - 1 of a tree.",
+  "assumed": "Patches and corridors are only who-connects-to-whom: a failure removes exactly one whole corridor and nothing else; no corridor width, length, quality, cost, reliability or species use; a listed corridor is taken to connect its two patches; at most one corridor per pair of patches; the patch and corridor list supplied is the real plan.",
+  "reason": "Extends the live minimal-corridor-network service, which proves the n - 1 floor for a connected network, with the proven floor of n corridors for a network that survives any single corridor loss (class B)."
+}

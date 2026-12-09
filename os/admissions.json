@@ -106,6 +106,13 @@
       "warrant_verdict": "ADMITTED",
       "evidence": "Research statement P6.SerialParallel PROVEN in jdhart81/viridis-research runs/2026-11-26_P6 (statement sha256 a882c97873ab, DOI 10.5281/zenodo.24729040); auto-intake gates, conformance tests, canon tests and the OS build passed.",
       "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function corridor-route-reliability"
+    },
+    {
+      "id": "corridor-single-failure-robustness",
+      "tier": "admitted",
+      "warrant_verdict": "ADMITTED",
+      "evidence": "Research statement P6.SingleFailureRobust PROVEN in jdhart81/viridis-research runs/2026-11-25_P6 (statement sha256 f7c925574028, DOI 10.5281/zenodo.24728931); auto-intake gates, conformance tests, canon tests and the OS build passed.",
+      "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function corridor-single-failure-robustness"
     }
   ]
 }

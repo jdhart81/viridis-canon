@@ -1,0 +1,364 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "corridor-single-failure-robustness",
+  "kind": "decision_kernel",
+  "name": "Single-failure robust corridor network: does a plan survive losing any one corridor, and is it big enough to",
+  "version": "0.1.0",
+  "summary": "For habitat patches joined by corridors, reports whether the network is connected, whether it stays connected after the loss of any one corridor, which corridors it cannot afford to lose, and, for two or more patches, the proven floor of n corridors for any such robust network and how many corridors the plan is short of it.",
+  "decision_family": "restoration-design",
+  "line": "Corridor network planning",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.24728931",
+  "lean": {
+    "module": "ViridisStatements.P6.SingleFailureRobust",
+    "sources": [
+      {
+        "path": "research/corridor-single-failure-robustness/lean/Statement.lean.txt",
+        "sha256": "f7c925574028357c3a83fa7e362b3bc76effd0c355f54bcd57c298bf8bd82c81"
+      },
+      {
+        "path": "research/corridor-single-failure-robustness/lean/Proof.lean.txt",
+        "sha256": "4ffe72496f95787324cae2be8112af875fccd9a610f20e56ff88f6fd40c185f3"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-11-25_P6 P6.SingleFailureRobust (statement f7c925574028, candidate 4ffe72496f95)"
+  },
+  "inputs": [
+    {
+      "name": "patch_count",
+      "required": true,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200,
+      "unit": "patches",
+      "help": "Number n of habitat patches; patches are numbered 0 to n - 1."
+    },
+    {
+      "name": "corridors",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "maxItems": 400,
+      "unit": "patch-index pairs",
+      "help": "Each corridor as a pair [a, b] of the two different patches it joins; at most one corridor per pair of patches, direction ignored."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "patch_count_n",
+      "unit": "patches"
+    },
+    {
+      "name": "corridor_count",
+      "unit": "corridors"
+    },
+    {
+      "name": "connected"
+    },
+    {
+      "name": "survives_single_failure"
+    },
+    {
+      "name": "critical_corridors",
+      "unit": "corridor indices"
+    },
+    {
+      "name": "robust_corridor_floor",
+      "unit": "corridors"
+    },
+    {
+      "name": "corridor_shortfall",
+      "unit": "corridors"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "finite_patches",
+      "statement": "The patches form a finite set of n >= 0 numbered patches.",
+      "check": "patch_count >= 0"
+    },
+    {
+      "id": "endpoints_are_patches",
+      "statement": "Every corridor joins two of the listed patches.",
+      "check": "all(len(c) == 2 and 0 <= c[0] < patch_count and 0 <= c[1] < patch_count for c in corridors)"
+    },
+    {
+      "id": "loopless",
+      "statement": "No corridor joins a patch to itself (the network is a simple graph).",
+      "check": "all(c[0] != c[1] for c in corridors)"
+    },
+    {
+      "id": "one_corridor_per_pair",
+      "statement": "At most one corridor joins any pair of patches, in either direction (the network is a simple graph).",
+      "check": "all(all(p[i] != p[i + 1] for i in range(int(len(p) - 1))) for p in [sorted([[min(c[0], c[1]), max(c[0], c[1])] for c in corridors])])"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "patch_count": 3,
+      "corridors": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "expected_outputs": {
+      "patch_count_n": 3,
+      "corridor_count": 3,
+      "connected": true,
+      "survives_single_failure": true,
+      "critical_corridors": [],
+      "robust_corridor_floor": 3,
+      "corridor_shortfall": 0
+    }
+  },
+  "scope": "A finite set of habitat patches and a list of corridors, each joining two different patches, treated purely as which patch connects to which; a failure is the loss of one whole corridor.",
+  "boundary": "Graph connectivity of the listed patches and corridors under the loss of one corridor at a time only. The floor of n corridors is necessary, not sufficient: a plan with n or more corridors need not survive a single loss, and on exactly two patches no simple network survives one. It does not establish anything about two or more simultaneous failures, the loss of a patch, corridor width, length, quality, cost or reliability, that any corridor is used by any species, that connectivity in this sense is enough for persistence, or which robust network is cheapest. It is classical graph theory, not a new result, and not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P6.SingleFailureRobust",
+    "research_run": "runs/2026-11-25_P6",
+    "statement_sha256": "f7c925574028357c3a83fa7e362b3bc76effd0c355f54bcd57c298bf8bd82c81",
+    "candidate_sha256": "4ffe72496f95787324cae2be8112af875fccd9a610f20e56ff88f6fd40c185f3",
+    "statement_text": "For every finite type V of patches with decidable equality and every simple graph G on V with decidable adjacency, with n = card V and m = the number of edges of G: if 2 <= n and G survives any single corridor failure (G is connected and, for every edge e of G, the graph G with e deleted is connected), then n <= m.",
+    "statement_conformance": [
+      {
+        "part": "main",
+        "statement": "with at least two patches, a network that survives any single corridor failure has n <= m, i.e. at least n corridors and no shortfall",
+        "check": "(patch_count <= corridor_count and corridor_shortfall == 0) if (patch_count >= 2 and survives_single_failure) else True"
+      },
+      {
+        "part": "two patches",
+        "statement": "consequence on n = 2: a simple network has at most one corridor there, below the floor of 2, so none survives a single failure",
+        "check": "(survives_single_failure == False and corridor_shortfall > 0) if patch_count == 2 else True"
+      },
+      {
+        "part": "definition",
+        "statement": "n = number of patches; m = number of corridors; surviving any single failure = connected and no corridor whose loss alone disconnects; critical corridors are reported only for a connected network; the floor n and shortfall max(n - m, 0) are reported only for n >= 2, where the statement applies",
+        "check": "patch_count_n == patch_count and corridor_count == len(corridors) and survives_single_failure == (connected and critical_corridors == []) and ((critical_corridors != None) if connected else (critical_corridors == None)) and robust_corridor_floor == (patch_count if patch_count >= 2 else None) and corridor_shortfall == (nat_sub(patch_count, corridor_count) if patch_count >= 2 else None) and (connected == False if patch_count == 0 else True)"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "patch_count": 4,
+        "corridors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "patch_count": 1,
+        "corridors": []
+      },
+      {
+        "patch_count": 2,
+        "corridors": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "patch_count": 2,
+        "corridors": []
+      },
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "patch_count": 4,
+        "corridors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "patch_count": 5,
+        "corridors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "patch_count": 6,
+        "corridors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      {
+        "patch_count": 0,
+        "corridors": []
+      }
+    ],
+    "negative_controls": [
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "patch_count": -1,
+        "corridors": []
+      },
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            1.5
+          ]
+        ]
+      },
+      {
+        "patch_count": 3,
+        "corridors": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      }
+    ],
+    "strengthens": "minimal-corridor-network",
+    "lean_witnesses": "Triangle on 3 patches: survives any single failure with m = 3 = n. 4-cycle 0-1-2-3-0: survives with m = 4 = n. One patch, no corridors: connected with nothing to lose yet m = 0 < 1 = n, so 2 <= n cannot be dropped (the floor is not reported there). Two patches: the single corridor 0-1 is connected but its loss disconnects, and no corridors is not connected."
+  }
+}

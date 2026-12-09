@@ -12,7 +12,7 @@
 schema: "viridis-formalization/1"
 toolchain: "leanprover/lean4:v4.28.0"
 mathlib_rev: "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-result_count: 50
+result_count: 51
 results:
   - id: "afforestation"
     title: "Afforestation — seeding efficiency and the 8× edge-hostility lever"
@@ -196,6 +196,27 @@ results:
     verification:
       provider: "VIRIDIS_ENGINE_LEAN"
       receipt: "jdhart81/viridis-research runs/2026-11-26_P6 P6.SerialParallel (statement a882c97873ab, candidate c128f57f223e)"
+      certificate: null
+      depth: null
+      claim_inventory: null
+  - id: "corridor-single-failure-robustness"
+    title: "Single-failure robust corridor network: does a plan survive losing any one corridor, and is it big enough to"
+    summary: "For habitat patches joined by corridors, reports whether the network is connected, whether it stays connected after the loss of any one corridor, which corridors it cannot afford to lose, and, for two or more patches, the proven floor of n corridors for any such robust network and how many corridors the plan is short of it."
+    kind: "decision_kernel"
+    tier: "admitted"
+    state: "READY"
+    paper: "https://doi.org/10.5281/zenodo.24728931"
+    manifest: "research/corridor-single-failure-robustness/function.json"
+    empirical_validation: "NOT_VALIDATED"
+    lean:
+      module: "ViridisStatements.P6.SingleFailureRobust"
+      theorems: ["main"]
+      sources:
+        - {path: "research/corridor-single-failure-robustness/lean/Statement.lean.txt", sha256: "f7c925574028357c3a83fa7e362b3bc76effd0c355f54bcd57c298bf8bd82c81"}
+        - {path: "research/corridor-single-failure-robustness/lean/Proof.lean.txt", sha256: "4ffe72496f95787324cae2be8112af875fccd9a610f20e56ff88f6fd40c185f3"}
+    verification:
+      provider: "VIRIDIS_ENGINE_LEAN"
+      receipt: "jdhart81/viridis-research runs/2026-11-25_P6 P6.SingleFailureRobust (statement f7c925574028, candidate 4ffe72496f95)"
       certificate: null
       depth: null
       claim_inventory: null

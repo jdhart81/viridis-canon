@@ -12,7 +12,7 @@
 schema: "viridis-formalization/1"
 toolchain: "leanprover/lean4:v4.28.0"
 mathlib_rev: "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-result_count: 49
+result_count: 50
 results:
   - id: "afforestation"
     title: "Afforestation — seeding efficiency and the 8× edge-hostility lever"
@@ -178,6 +178,27 @@ results:
       certificate: "certificates/Run-133"
       depth: "elementary"
       claim_inventory: "certificates/Run-133/SEALED_CLAIM_INVENTORY.json"
+  - id: "corridor-route-reliability"
+    title: "Corridor route reliability: weakest link in series, best route in parallel"
+    summary: "From per-link crossing probabilities of one corridor route and success probabilities of alternative routes, computes the route's serial success and the weakest link it never exceeds, the chance that at least one alternative succeeds and the best single route it never falls below, and, for two routes, whether the second route adds nothing."
+    kind: "decision_kernel"
+    tier: "admitted"
+    state: "READY"
+    paper: "https://doi.org/10.5281/zenodo.24729040"
+    manifest: "research/corridor-route-reliability/function.json"
+    empirical_validation: "NOT_VALIDATED"
+    lean:
+      module: "ViridisStatements.P6.SerialParallel"
+      theorems: ["main"]
+      sources:
+        - {path: "research/corridor-route-reliability/lean/Statement.lean.txt", sha256: "a882c97873aba9a8589b820eb1d894b9ba79489c067a1a05bce8c070b76889e3"}
+        - {path: "research/corridor-route-reliability/lean/Proof.lean.txt", sha256: "c128f57f223e46b90007f8511f12a767b18d2e180006f77c691c884b7bf07504"}
+    verification:
+      provider: "VIRIDIS_ENGINE_LEAN"
+      receipt: "jdhart81/viridis-research runs/2026-11-26_P6 P6.SerialParallel (statement a882c97873ab, candidate c128f57f223e)"
+      certificate: null
+      depth: null
+      claim_inventory: null
   - id: "cyclic-symbiosis-product-condition"
     title: "Cyclic symbiosis: can a ring of partners all gain from passing flows around?"
     summary: "For a ring of two or more partners, each shipping a by-product to the next at a cost and receiving one from the previous at a value, decides whether some positive set of flows leaves every partner strictly better off (exactly when the product of costs is below the product of values), gives one such flow, and checks a supplied flow partner by partner."

@@ -35,6 +35,11 @@ Use `tests/fixtures/auto_intake/cascaded-recovery-virgin-share/` as the worked e
   check grammar of `os/lib/viridis_fn.py`, over inputs plus outputs), `conformance_cases` (at
   least three, including every Lean sanity example), `negative_controls` (inputs that break a
   hypothesis; the runner must raise `InputError`).
+  Also `provenance.epistemic`: paste, unchanged, the output of
+  `python3 -m canon_core auto-intake epistemic --index <certified.json> --statement <id>`
+  (status, the premises verbatim, `promote`). Never reword a premise and never set `promote`
+  to true on a CONDITIONALLY_PROVED statement; verify refuses both. If that command prints an
+  error, the premise review is not complete: stop, the statement waits.
 - `runner.py`: computes exactly what the statement is about, in exact arithmetic where it can,
   and refuses every input outside the hypotheses with `InputError`. No extra claims.
 - `tests/test_os_auto_<function_id with _>.py`: pins the Lean sanity values and calls

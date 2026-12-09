@@ -8,6 +8,12 @@ Invariants exercised here (docs/auto_intake/README.md):
   AI-4 verify reports every problem and the CLI exits non-zero, so nothing merges on red
   AI-6 go-live is one switch that core.json mirrors; rollback is one step and sticks
   AI-7 every decision is a ledger entry; the owner's note names the kernel and its rollback
+  I2   a kernel carries FORMALLY_PROVED or CONDITIONALLY_PROVED and its premises verbatim in
+       provenance.epistemic; a conditional kernel has promote false, and the ledger, the note and
+       ``promotable`` carry the same; without a completed premise review nothing enters
+  I3   a statement whose premise review marks a premise contradicted is HELD_PREMISE_CONTRADICTED:
+       refused by eligibility and verify, never a candidate, never a ledger entry, logged with
+       what, why, rule and rollback; a statement with no contradicted premise is untouched
 
 The fixture is the real P3.CascadedRecovery result (viridis-research runs/2026-11-16_P3) with
 a placeholder DOI, because the run's DOI arrives with the weekly release.
@@ -394,6 +400,198 @@ class LifecycleTests(_Base):  # AI-2, AI-6, AI-7
         self.assertEqual(rows[STATEMENT]["decision"], "SKIP")
         self.assertIn("already backs", rows[STATEMENT]["reason"])
         self.assertTrue(any("already backs" in p for p in self.verify()))
+
+
+class EpistemicMetadataTests(_Base):  # I2
+    """The P3 fixture package, with the index's premise review varied. The conditional premises are the
+    real ones of P6.SerialParallel (frozen excerpt), so "verbatim" is tested on text the engine wrote."""
+
+    def conditional_index(self):
+        excerpt = json.loads((ROOT / "tests" / "fixtures" / "auto_intake" / "premise_hold"
+                              / "certified_index.json").read_text(encoding="utf-8"))
+        index = copy.deepcopy(self.ws.index)
+        index["epistemic"]["statements"][STATEMENT] = copy.deepcopy(excerpt["epistemic"]["statements"]["P6.SerialParallel"])
+        return index
+
+    def set_block(self, block):
+        path = self.ws.package / "function.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        if block is None:
+            manifest["provenance"].pop("epistemic", None)
+        else:
+            manifest["provenance"]["epistemic"] = block
+        path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    def test_formally_proved_kernel_names_its_status(self):
+        self.assertEqual(AI.epistemic_block(self.ws.index, STATEMENT)[0],
+                         {"status": "FORMALLY_PROVED", "premises": [], "promote": True})
+        self.assertEqual(self.verify(), [])
+        self.set_block(None)
+        self.assertTrue(any("provenance.epistemic is required" in e for e in self.verify()))
+
+    def test_conditional_kernel_needs_its_premises_verbatim_and_promote_false(self):
+        index = self.conditional_index()
+        want, why = AI.epistemic_block(index, STATEMENT)
+        self.assertIsNone(why)
+        self.assertEqual(want["status"], "CONDITIONALLY_PROVED")
+        self.assertEqual([q["id"] for q in want["premises"]], ["M-IndependentLinks", "M-IndependentRoutes"])
+        self.assertIs(want["promote"], False)
+        # the formal block the fixture ships is wrong for a conditional result
+        problems = AI.verify(self.ws.root, index, self.ws.package)
+        self.assertTrue(any("status must be CONDITIONALLY_PROVED" in e for e in problems), problems)
+        # one changed character in a premise is not verbatim
+        reworded = copy.deepcopy(want)
+        reworded["premises"][0]["text"] = reworded["premises"][0]["text"] + " "
+        self.set_block(reworded)
+        self.assertTrue(any("verbatim" in e for e in AI.verify(self.ws.root, index, self.ws.package)))
+        # a dropped premise is not verbatim
+        self.set_block(dict(want, premises=want["premises"][:1]))
+        self.assertTrue(any("verbatim" in e for e in AI.verify(self.ws.root, index, self.ws.package)))
+        # promote may not be switched on, or left out
+        self.set_block(dict(want, promote=True))
+        self.assertTrue(any("promote must be false" in e for e in AI.verify(self.ws.root, index, self.ws.package)))
+        self.set_block({k: v for k, v in want.items() if k != "promote"})
+        self.assertNotEqual(AI.verify(self.ws.root, index, self.ws.package), [])
+        # the exact block passes
+        self.set_block(want)
+        self.assertEqual(AI.verify(self.ws.root, index, self.ws.package), [])
+
+    def test_ledger_note_and_promotable_carry_the_premises_and_the_flag(self):
+        index = self.conditional_index()
+        want = AI.epistemic_block(index, STATEMENT)[0]
+        self.set_block(want)
+        entry = AI.apply(self.ws.root, index, self.ws.package, now=NOW, regenerate=False)
+        self.assertEqual(entry["epistemic"], want)
+        AI.go_live(self.ws.root, FID, now=NOW, regenerate=False)
+        note = AI.note(self.ws.root, NOW)
+        self.assertIn("CONDITIONALLY_PROVED", note)
+        for premise in want["premises"]:
+            self.assertIn(premise["text"], note)                               # verbatim in the release note
+        self.assertIn("promote=false", note)
+        row = {r["function_id"]: r for r in AI.promotable(self.ws.root)}[FID]
+        self.assertIs(row["promote"], False)
+        self.assertEqual(row["premises"], want["premises"])
+
+    def test_live_formally_proved_kernel_is_promotable_and_an_unrecorded_one_is_not(self):
+        AI.apply(self.ws.root, self.ws.index, self.ws.package, now=NOW, regenerate=False)
+        rows = {r["function_id"]: r for r in AI.promotable(self.ws.root)}
+        self.assertIs(rows[FID]["promote"], False)                             # entered, not live yet
+        AI.go_live(self.ws.root, FID, now=NOW, regenerate=False)
+        rows = {r["function_id"]: r for r in AI.promotable(self.ws.root)}
+        self.assertIs(rows[FID]["promote"], True)
+        self.assertIn("FORMALLY_PROVED", AI.note(self.ws.root, NOW))
+        ledger = AI.load_ledger(self.ws.root)
+        for e in ledger["entries"]:
+            e.pop("epistemic", None)
+        (self.ws.root / AI.LEDGER_PATH).write_text(json.dumps(ledger), encoding="utf-8")
+        self.assertTrue(all(r["promote"] is False for r in AI.promotable(self.ws.root)))
+
+    def test_nothing_enters_without_a_completed_premise_review(self):
+        unclassified = copy.deepcopy(self.ws.index)
+        unclassified["epistemic"]["statements"][STATEMENT].update(status="CONDITIONALLY_PROVED", premises="UNCLASSIFIED")
+        missing = copy.deepcopy(self.ws.index)
+        missing["epistemic"]["statements"].pop(STATEMENT)
+        no_key = {k: v for k, v in self.ws.index.items() if k != "epistemic"}
+        for index in (unclassified, missing, no_key):
+            problems = AI.eligibility(index, STATEMENT)
+            self.assertTrue(any("premise review incomplete" in q for q in problems), problems)
+            self.assertNotEqual(AI.verify(self.ws.root, index, self.ws.package), [])
+            rows = {r["statement"]: r for r in AI.plan(self.ws.root, index)["rows"]}
+            self.assertEqual(rows[STATEMENT]["decision"], "WAIT")
+            self.assertNotIn(STATEMENT, AI.plan(self.ws.root, index)["candidates"])
+
+
+class PremiseHoldTests(unittest.TestCase):  # I3
+    """Frozen records from the research index: P7.HabitatThreshold (premise M-LevinsMeanField contradicted
+    by runs/2026-12-09_P9 C2) and P6.SingleFailureRobust (formally proved, no premise)."""
+
+    HELD = "P7.HabitatThreshold"
+    CLEAR = "P6.SingleFailureRobust"
+
+    def setUp(self):
+        self.index = json.loads((ROOT / "tests" / "fixtures" / "auto_intake" / "premise_hold"
+                                 / "certified_index.json").read_text(encoding="utf-8"))
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.root = self.tmp / "canon"                       # a canon that has decided neither statement
+        (self.root / "os").mkdir(parents=True)
+        shutil.copy(ROOT / AI.POLICY_PATH, self.root / AI.POLICY_PATH)
+        ledger = json.loads((ROOT / AI.LEDGER_PATH).read_text(encoding="utf-8"))
+        ledger["entries"] = [e for e in ledger["entries"] if e["statement"] not in self.index["statements"]]
+        (self.root / AI.LEDGER_PATH).write_text(json.dumps(ledger), encoding="utf-8")
+
+    def test_fixture_reads_the_field_the_research_record_writes(self):
+        epi = self.index["epistemic"]["statements"]
+        self.assertIs(epi[self.HELD]["premise_contradicted"], True)
+        self.assertIs(epi[self.CLEAR]["premise_contradicted"], False)
+        self.assertEqual(self.index["statements"][self.HELD]["status"], "PROVEN")   # proven, and still held
+
+    def test_contradicted_premise_is_refused(self):
+        problems = AI.eligibility(self.index, self.HELD)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertTrue(problems[0].startswith(AI.HELD_PREMISE_CONTRADICTED), problems)
+        self.assertIn("M-LevinsMeanField", problems[0])
+        self.assertIn("runs/2026-12-09_P9 C2", problems[0])
+        self.assertIn("rule I3", problems[0])
+
+    def test_statement_without_a_contradicted_premise_passes(self):
+        self.assertEqual(AI.eligibility(self.index, self.CLEAR), [])
+        self.assertIsNone(AI.premise_hold(self.index, self.CLEAR))
+
+    def test_plan_holds_it_and_never_offers_it_as_a_candidate(self):
+        before = (self.root / AI.LEDGER_PATH).read_bytes()
+        plan = AI.plan(self.root, self.index)
+        rows = {r["statement"]: r for r in plan["rows"]}
+        self.assertEqual(rows[self.HELD]["decision"], "HELD")
+        self.assertEqual(rows[self.HELD]["status"], AI.HELD_PREMISE_CONTRADICTED)
+        self.assertEqual(plan["candidates"], ["P6.SerialParallel", self.CLEAR])
+        self.assertEqual([h["statement"] for h in plan["held"]], [self.HELD])
+        self.assertEqual((self.root / AI.LEDGER_PATH).read_bytes(), before)        # a hold writes nothing
+
+    def test_log_line_names_what_why_rule_and_rollback(self):                      # I4 shape
+        line = AI.plan(self.root, self.index)["held"][0]["log"]
+        self.assertNotIn("\n", line)
+        for part in (f"{AI.HELD_PREMISE_CONTRADICTED} {self.HELD}", "| why: premise M-LevinsMeanField",
+                     "| rule: I3", "| rollback: "):
+            self.assertIn(part, line)
+
+    def test_either_field_alone_holds(self):
+        only_flag = copy.deepcopy(self.index)
+        only_flag["epistemic"]["statements"][self.HELD]["premises"] = []
+        self.assertTrue(AI.premise_hold(only_flag, self.HELD))
+        only_evidence = copy.deepcopy(self.index)
+        only_evidence["epistemic"]["statements"][self.HELD]["premise_contradicted"] = False
+        self.assertTrue(AI.premise_hold(only_evidence, self.HELD))
+
+    def test_hold_lifts_when_the_index_no_longer_shows_a_contradiction(self):
+        index = copy.deepcopy(self.index)
+        epi = index["epistemic"]["statements"][self.HELD]
+        epi["premise_contradicted"] = False
+        for p in epi["premises"]:
+            p.update(evidence="UNTESTED", tested_by=[])
+        self.assertEqual(AI.eligibility(index, self.HELD), [])
+        self.assertIn(self.HELD, AI.plan(self.root, index)["candidates"])
+
+    def test_live_kernel_with_a_newly_contradicted_premise_is_flagged_not_rolled_back(self):
+        ledger = json.loads((self.root / AI.LEDGER_PATH).read_text(encoding="utf-8"))
+        ledger["entries"].append({"statement": self.HELD, "class": "A", "status": "LIVE", "function_id": "habitat-x",
+                                  "rollback": "python3 -m canon_core auto-intake rollback --function habitat-x"})
+        (self.root / AI.LEDGER_PATH).write_text(json.dumps(ledger), encoding="utf-8")
+        before = (self.root / AI.LEDGER_PATH).read_bytes()
+        plan = AI.plan(self.root, self.index)
+        self.assertEqual(plan["held"], [])
+        flagged = plan["held_after_entry"]
+        self.assertEqual([f["function_id"] for f in flagged], ["habitat-x"])
+        self.assertIn("rollback: python3 -m canon_core auto-intake rollback --function habitat-x", flagged[0]["log"])
+        self.assertEqual((self.root / AI.LEDGER_PATH).read_bytes(), before)
+
+    def test_cli_hold_check_exits_non_zero_when_held(self):
+        index_path = ROOT / "tests" / "fixtures" / "auto_intake" / "premise_hold" / "certified_index.json"
+        for statement, code in ((self.HELD, 1), (self.CLEAR, 0)):
+            out = subprocess.run([sys.executable, "-m", "canon_core", "auto-intake", "hold-check", "--root", str(self.root),
+                                  "--index", str(index_path), "--statement", statement],
+                                 cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(out.returncode, code, out.stdout + out.stderr)
 
 
 class RepositoryStateTests(unittest.TestCase):

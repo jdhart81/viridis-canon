@@ -52,5 +52,18 @@
       "text": "Running the frozen registered P1C v1.4 script (code/run_test.py, unchanged, via code/rerun_p1c.py) on the registered input files gives, for the registered primary test (H2, definition B, model M2R): n = 11,314 ignitions, beta = 0.0531 (0.05313557) log10 final fire size per log10 compartment area, max(two-way, year-clustered) SE = 0.0120, registered interval beta +/- 2.53 x max SE = [0.0228, 0.0835], decision SUPPORTED under the frozen rule (SUPPORTED iff beta - C2 x max SE > 0), and pre-specified reading REPLICATED. The script's input check against the registered FREEZE.json passed (inputs_ver"
     }
   ],
-  "note": "Excerpt of jdhart81/viridis-research index/certified.json at 43867fe with a placeholder DOI for tests; not a real DOI."
+  "note": "Excerpt of jdhart81/viridis-research index/certified.json at 43867fe with a placeholder DOI for tests; not a real DOI.",
+  "epistemic": {
+    "schema": "viridis-epistemic-v1",
+    "statements": {
+      "P3.CascadedRecovery": {
+        "formal": "PROVED",
+        "premise_contradicted": false,
+        "premises": [],
+        "reason": "proved; the reviewed premise list is empty",
+        "reviewed_by": "policy",
+        "status": "FORMALLY_PROVED"
+      }
+    }
+  }
 }

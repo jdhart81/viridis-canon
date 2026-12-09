@@ -2,6 +2,36 @@
  "epistemic": {
   "schema": "viridis-epistemic-v1",
   "statements": {
+   "P6.SerialParallel": {
+    "formal": "PROVED_CONDITIONAL",
+    "premise_contradicted": false,
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-IndependentLinks",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "An animal's success in crossing each link of a corridor route is independent of its success on the other links, so route success probability equals the product of per-link crossing probabilities."
+     },
+     {
+      "evidence": "UNTESTED",
+      "id": "M-IndependentRoutes",
+      "kind": "modelling",
+      "tested_by": [
+       {
+        "claim_id": "C1",
+        "empirical": "INCONCLUSIVE",
+        "plan": "P12-IndependentRoutesUnderpasses",
+        "run_dir": "runs/2026-12-04_P2"
+       }
+      ],
+      "text": "Alternative corridor routes between two patches fail independently (no shared links or common disturbance), so the probability that at least one succeeds equals 1 minus the product of their failure probabilities."
+     }
+    ],
+    "reason": "proved from 2 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
+   },
    "P6.SingleFailureRobust": {
     "formal": "PROVED",
     "premise_contradicted": false,
@@ -42,9 +72,33 @@
    }
   }
  },
- "note": "Frozen excerpt of jdhart81/viridis-research index/certified.json at f07ab31 (2026-12-09): the two records the I3 premise-hold tests need. P7.HabitatThreshold has a contradicted premise; P6.SingleFailureRobust has none.",
+ "note": "Frozen excerpt of jdhart81/viridis-research index/certified.json at f07ab31 (2026-12-09). P7.HabitatThreshold has a contradicted premise (I3); P6.SingleFailureRobust is formally proved with no premise; P6.SerialParallel is conditionally proved on two untested premises (I2).",
  "schema": "viridis-certified-index-v1",
  "statements": {
+  "P6.SerialParallel": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P6.SerialParallel.Statement",
+   "decision": "D-026",
+   "path": "lean/ViridisStatements/P6/SerialParallel.lean",
+   "project": "P6",
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "c128f57f223e46b90007f8511f12a767b18d2e180006f77c691c884b7bf07504",
+    "claim_id": "C1",
+    "date": "2026-11-26",
+    "doi": "10.5281/zenodo.24729040",
+    "run_dir": "runs/2026-11-26_P6"
+   },
+   "sealed_at": "2026-11-23T08:14:24Z",
+   "sealed_by": "policy",
+   "sha256": "a882c97873aba9a8589b820eb1d894b9ba79489c067a1a05bce8c070b76889e3",
+   "status": "PROVEN",
+   "task": "P6-T001"
+  },
   "P6.SingleFailureRobust": {
    "closed_by_single_tactic": false,
    "constant": "ViridisStatements.P6.SingleFailureRobust.Statement",

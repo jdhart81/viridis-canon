@@ -322,6 +322,26 @@
       "live_at": "2026-12-08T04:24:21Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function corridor-route-reliability"
+    },
+    {
+      "statement": "P6.SingleFailureRobust",
+      "class": "B",
+      "status": "LIVE",
+      "function_id": "corridor-single-failure-robustness",
+      "strengthens": "minimal-corridor-network",
+      "service": "Corridor network planning",
+      "buyer_decision": "Whether a planned corridor network stays connected after the loss of any one corridor, which corridors it cannot afford to lose, and whether the plan has enough corridors for that kind of robustness to be possible at all.",
+      "proven": "For any finite set of n >= 2 patches and any simple corridor network with m corridors: if the network is connected and stays connected after removing any one corridor, then m >= n, one corridor more than the n - 1 of a tree.",
+      "assumed": "Patches and corridors are only who-connects-to-whom: a failure removes exactly one whole corridor and nothing else; no corridor width, length, quality, cost, reliability or species use; a listed corridor is taken to connect its two patches; at most one corridor per pair of patches; the patch and corridor list supplied is the real plan.",
+      "reason": "Extends the live minimal-corridor-network service, which proves the n - 1 floor for a connected network, with the proven floor of n corridors for a network that survives any single corridor loss (class B).",
+      "run_dir": "runs/2026-11-25_P6",
+      "doi": "10.5281/zenodo.24728931",
+      "statement_sha256": "f7c925574028357c3a83fa7e362b3bc76effd0c355f54bcd57c298bf8bd82c81",
+      "decided_at": "2026-12-09T01:35:36Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-09T01:35:38Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function corridor-single-failure-robustness"
     }
   ]
 }

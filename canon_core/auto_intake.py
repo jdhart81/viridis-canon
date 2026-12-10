@@ -29,6 +29,22 @@ AI-6 Go-live is one switch. ``go_live`` in os/auto_intake.json (owner decision
      a kernel out of service in one step and keeps it out.
 AI-7 Every decision is a ledger entry (statement, run, reason); ``plan`` reports
      every skip with its reason, reproducibly from the two repositories.
+I3   Premise hold. A statement whose premise review in the certified index marks any
+     premise contradicted (``epistemic.statements[<id>].premise_contradicted``, the field
+     the research record writes, or any premise with evidence CONTRADICTED) is never
+     taken in automatically: ``eligibility`` refuses it, ``plan`` reports it as HELD with
+     status HELD_PREMISE_CONTRADICTED and one log line (what, why, rule, rollback), and
+     it is never a candidate. The hold is not a ledger entry, so it lifts by itself when
+     a later index no longer shows a contradicted premise. A kernel that entered before
+     its premise was contradicted is reported under ``held_after_entry`` with its
+     rollback command; nothing is rolled back automatically.
+I2   Epistemic status travels with the kernel. A statement enters only when the index
+     carries a completed premise review for it (FORMALLY_PROVED, or CONDITIONALLY_PROVED
+     with a listed premise set). ``function.json`` ``provenance.epistemic`` must equal
+     ``epistemic_block(index, statement)``: the status, every premise (id, kind, text)
+     copied verbatim from the index, and ``promote``. A CONDITIONALLY_PROVED kernel has
+     ``promote`` false: outreach and site marketing read that flag (``promotable``) and
+     must not promote it. The block is copied to the ledger entry and shown in ``note``.
 """
 
 from __future__ import annotations
@@ -54,6 +70,10 @@ CLASSES_DECLINE = ("C", "RECERT")
 FORBIDDEN = re.compile(r"product[- ]ready|production[- ]ready|ready for production|ready to sell", re.I)
 IB_NAME = re.compile(r"intelligence[- ]bound", re.I)
 IB_CLAIM = re.compile(r"intelligence[- ]bound[^.]{0,80}\b(is|was|has been)\s+(proven|proved|derived|verified)", re.I)
+
+
+HELD_PREMISE_CONTRADICTED = "HELD_PREMISE_CONTRADICTED"
+RULE_PREMISE_HOLD = "I3"
 
 
 class IntakeError(ValueError):
@@ -135,6 +155,115 @@ def _sha256(path: Path) -> str:
 
 # -------------------------------------------------------------------------- plan
 
+def premise_hold(index: dict, statement: str) -> str | None:
+    """I3: why ``statement`` is held for a contradicted premise, or None.
+
+    Reads the premise review exactly where the research record writes it
+    (engine/certified_index.py): ``index["epistemic"]["statements"][statement]``. The flag
+    ``premise_contradicted`` and each premise's own ``evidence`` are both read, so a record
+    that carries only one of them is still held. Anything unreadable in a record that says
+    it is contradicted holds too: a hold is the safe side.
+    """
+    epi = ((index.get("epistemic") or {}).get("statements") or {}).get(statement)
+    if not isinstance(epi, dict):
+        return None
+    premises = epi.get("premises") if isinstance(epi.get("premises"), list) else []
+    bad = [p for p in premises if isinstance(p, dict) and str(p.get("evidence", "")).upper() == "CONTRADICTED"]
+    if not bad and not epi.get("premise_contradicted"):
+        return None
+    parts = []
+    for p in bad:
+        tests = [f"{t.get('run_dir')} {t.get('claim_id')}" for t in p.get("tested_by", [])
+                 if isinstance(t, dict) and str(t.get("empirical", "")).upper() == "CONTRADICTED"]
+        parts.append(f"premise {p.get('id')} is contradicted" + (f" by {', '.join(tests)}" if tests else ""))
+    return "; ".join(parts) or "the premise review marks a premise contradicted"
+
+
+EPISTEMIC_ENTER = ("FORMALLY_PROVED", "CONDITIONALLY_PROVED")
+PREMISE_KEYS = ("id", "kind", "text")
+
+
+def epistemic_block(index: dict, statement: str) -> tuple[dict | None, str | None]:
+    """I2: the ``provenance.epistemic`` block a kernel for ``statement`` must carry, or why there is none.
+
+    Premises are copied verbatim (id, kind, text) from the premise review in the certified index.
+    ``promote`` is true only for FORMALLY_PROVED; a conditional result is never promoted.
+    """
+    epi = ((index.get("epistemic") or {}).get("statements") or {}).get(statement)
+    if not isinstance(epi, dict):
+        return None, "the certified index has no premise review for it (no epistemic record)"
+    status, premises = epi.get("status"), epi.get("premises")
+    if status not in EPISTEMIC_ENTER:
+        return None, f"epistemic status is {status}, not FORMALLY_PROVED or CONDITIONALLY_PROVED"
+    if not isinstance(premises, list):
+        return None, f"its premises are {premises!r}: a premise review must list them before it can enter"
+    copied = []
+    for prem in premises:
+        if not isinstance(prem, dict) or not all(isinstance(prem.get(k), str) and prem[k] for k in PREMISE_KEYS):
+            return None, "a listed premise lacks id, kind or text"
+        copied.append({k: prem[k] for k in PREMISE_KEYS})
+    if status == "FORMALLY_PROVED" and copied:
+        return None, "the index calls it FORMALLY_PROVED but lists premises"
+    if status == "CONDITIONALLY_PROVED" and not copied:
+        return None, "the index calls it CONDITIONALLY_PROVED but lists no premise to show"
+    return {"status": status, "premises": copied, "promote": status == "FORMALLY_PROVED"}, None
+
+
+def epistemic_problems(index: dict, statement: str, manifest: dict) -> list[str]:
+    """I2: ``provenance.epistemic`` must be the index's status and premises, verbatim, with the promote flag."""
+    want, why = epistemic_block(index, statement)
+    if want is None:
+        return [f"{statement} cannot enter: {why}"]
+    got = (manifest.get("provenance") or {}).get("epistemic")
+    if not isinstance(got, dict):
+        return [f"provenance.epistemic is required: {json.dumps(want, ensure_ascii=False)}"]
+    errors = []
+    if set(got) != {"status", "premises", "promote"}:
+        errors.append("provenance.epistemic must have exactly status, premises and promote")
+    if got.get("status") != want["status"]:
+        errors.append(f"provenance.epistemic.status must be {want['status']}")
+    if got.get("premises") != want["premises"]:
+        errors.append("provenance.epistemic.premises must copy the index's premises verbatim (id, kind, text, same order)")
+    if want["status"] == "CONDITIONALLY_PROVED" and got.get("promote") is not False:
+        errors.append("provenance.epistemic.promote must be false for a CONDITIONALLY_PROVED kernel")
+    elif not isinstance(got.get("promote"), bool):
+        errors.append("provenance.epistemic.promote must be true or false")
+    return errors
+
+
+def promotable(root: Path) -> list[dict]:
+    """I2: what outreach and site marketing may promote. One row per kernel on the ledger.
+
+    ``promote`` is true only when the entry carries an epistemic block that says so. An entry
+    without one (entered before I2) is reported as not promotable, with the reason.
+    """
+    rows = []
+    for e in load_ledger(root)["entries"]:
+        if not e.get("function_id"):
+            continue
+        epi = e.get("epistemic")
+        if not isinstance(epi, dict):
+            rows.append({"function_id": e["function_id"], "statement": e["statement"], "status": e["status"],
+                         "epistemic_status": None, "premises": None, "promote": False,
+                         "reason": "no epistemic block on the ledger entry (entered before I2)"})
+            continue
+        ok = e["status"] == "LIVE" and epi.get("status") == "FORMALLY_PROVED" and epi.get("promote") is True
+        rows.append({"function_id": e["function_id"], "statement": e["statement"], "status": e["status"],
+                     "epistemic_status": epi.get("status"), "premises": epi.get("premises"), "promote": ok,
+                     "reason": "live and formally proved" if ok else
+                               ("conditionally proved: show the premises, do not promote"
+                                if epi.get("status") == "CONDITIONALLY_PROVED" else f"not live ({e['status']})")})
+    return rows
+
+
+def hold_log_line(statement: str, why: str, rollback: str | None = None) -> str:
+    """One line for the engine's log issue: what, why, rule ID, rollback command (I3, I4)."""
+    what = f"{HELD_PREMISE_CONTRADICTED} {statement}: " + ("live kernel flagged, not changed" if rollback
+                                                          else "not taken into the canon")
+    undo = rollback or "none needed, nothing was written; the hold lifts when the index shows no contradicted premise"
+    return f"{what} | why: {why} | rule: {RULE_PREMISE_HOLD} | rollback: {undo}"
+
+
 def eligibility(index: dict, statement: str, research_root: Path | None = None) -> list[str]:
     """AI-1: why ``statement`` may not enter (empty = eligible)."""
     rec = (index.get("statements") or {}).get(statement)
@@ -161,6 +290,13 @@ def eligibility(index: dict, statement: str, research_root: Path | None = None) 
                 problems.append("the run's certification.json marks it trivial")
             elif mine[0].get("statement_sha256") != rec.get("sha256"):
                 problems.append("certification.json and the index disagree on the statement hash")
+    held = premise_hold(index, statement)
+    if held:
+        problems.append(f"{HELD_PREMISE_CONTRADICTED}: {held} (rule {RULE_PREMISE_HOLD})")
+    elif not problems:
+        block, why = epistemic_block(index, statement)                     # I2: status and premises must be known
+        if block is None:
+            problems.append(f"premise review incomplete: {why}")
     return problems
 
 
@@ -170,17 +306,31 @@ def plan(root: Path, index: dict, research_root: Path | None = None) -> dict:
     ledger = ledger_by_statement(root)
     backed = backed_statements(root, include_drafts=False)
     rows = []
+    held, held_after_entry = [], []
     for statement in sorted(index.get("statements", {})):
         rec = index["statements"][statement]
         proof = rec.get("proof") or {}
         row = {"statement": statement, "run_dir": proof.get("run_dir"), "doi": proof.get("doi")}
         problems = eligibility(index, statement, research_root)
+        why = premise_hold(index, statement)
         if statement in ledger:
             e = ledger[statement]
             row.update(decision="SKIP", reason=f"already decided: class {e['class']}, {e['status']}"
                        + (f" ({e['function_id']})" if e.get("function_id") else ""))
+            if why and e.get("function_id") and e["status"] in ("ENTERED", "LIVE"):   # I3: flag, never auto-rollback
+                held_after_entry.append({"statement": statement, "function_id": e["function_id"],
+                                         "status": HELD_PREMISE_CONTRADICTED, "rule": RULE_PREMISE_HOLD,
+                                         "reason": why, "rollback": e.get("rollback"),
+                                         "log": hold_log_line(statement, why, e.get("rollback"))})
         elif statement in backed:
             row.update(decision="SKIP", reason=f"already backs canon function {backed[statement]}")
+        elif why:                                                          # I3: never a candidate, never a ledger entry
+            row.update(decision="HELD", status=HELD_PREMISE_CONTRADICTED, rule=RULE_PREMISE_HOLD,
+                       reason="; ".join(problems))
+            held.append({"statement": statement, "status": HELD_PREMISE_CONTRADICTED, "rule": RULE_PREMISE_HOLD,
+                         "reason": why, "log": hold_log_line(statement, why)})
+        elif problems and all(q.startswith("premise review incomplete") for q in problems):
+            row.update(decision="WAIT", reason="proven; " + "; ".join(problems))   # I2: enters once the review lists its premises
         elif problems:
             row.update(decision="SKIP", reason="; ".join(problems))
         elif policy.get("require_run_doi", True) and not proof.get("doi"):
@@ -197,6 +347,8 @@ def plan(root: Path, index: dict, research_root: Path | None = None) -> dict:
         "go_live": bool(policy.get("go_live")),
         "max_new_kernels_per_run": policy.get("max_new_kernels_per_run", 1),
         "candidates": [r["statement"] for r in rows if r["decision"] == "CANDIDATE"],
+        "held": held,
+        "held_after_entry": held_after_entry,
         "rows": rows,
     }
 
@@ -273,6 +425,10 @@ def verify(root: Path, index: dict, package: Path, research_root: Path | None = 
     backed = backed_statements(root)
     if backed.get(statement) not in (None, fid):
         errors.append(f"{statement} already backs {backed[statement]}")
+
+    # epistemic status and premises, verbatim (I2)
+    if not premise_hold(index, statement) and epistemic_block(index, statement)[0] is not None:
+        errors += epistemic_problems(index, statement, manifest)
 
     # manifest shape (AI-3)
     context = RepoContext.load(root)
@@ -487,6 +643,7 @@ def apply(root: Path, index: dict, package: Path, research_root: Path | None = N
         })
     _write(root, INTAKE_PATH, research)
     entry = _entry(statement, rec, intake, "ENTERED", now or _today(), fid)
+    entry["epistemic"] = epistemic_block(index, statement)[0]              # I2: status, premises verbatim, promote
     _save_entry(root, entry)
     if regenerate:
         _regenerate(root)
@@ -614,7 +771,7 @@ def entered_not_live(root: Path) -> set[str]:
 
 def add_parser(sub) -> None:
     p = sub.add_parser("auto-intake", help="enter proven engine results as kernels (docs/auto_intake/README.md)")
-    p.add_argument("action", choices=("plan", "verify", "apply", "decide", "go-live", "rollback", "note", "audit"))
+    p.add_argument("action", choices=("plan", "verify", "apply", "decide", "go-live", "rollback", "note", "audit", "hold-check", "epistemic", "promotable"))
     p.add_argument("--root", type=Path, default=Path("."))
     p.add_argument("--index", type=Path, help="viridis-research index/certified.json")
     p.add_argument("--research-root", type=Path, help="viridis-research checkout (cross-checks certification.json)")
@@ -625,6 +782,17 @@ def add_parser(sub) -> None:
     p.add_argument("--function")
     p.add_argument("--since", default="", help="note: ledger changes at or after this UTC timestamp")
     p.add_argument("--base-ref", default="origin/main", help="audit: the git ref the PR merges into")
+
+
+def epistemic_note(epi: dict | None) -> str:
+    """I2: the status and every premise, verbatim, for a release note or the owner's note."""
+    if not isinstance(epi, dict):
+        return "Status: not recorded (entered before I2)."
+    if not epi.get("premises"):
+        return f"Status: {epi.get('status')} (no premise about the world)."
+    listed = " ".join(f"[{q['id']}] {q['text']}" for q in epi["premises"])
+    return (f"Status: {epi.get('status')}, premises (verbatim): {listed} "
+            f"Promote: {'yes' if epi.get('promote') else 'no (promote=false)'}.")
 
 
 def note(root: Path, since: str) -> str:
@@ -641,7 +809,8 @@ def note(root: Path, since: str) -> str:
                  "ROLLED_BACK": "rolled back (out of service, still callable)"}[e["status"]]
         lines.append(f"- {e['function_id']} from {e['statement']} ({e['run_dir']}, DOI {e['doi']}): {state}. "
                      f"Class {e['class']}" + (f", strengthens {e['strengthens']}" if e.get("strengthens") else "")
-                     + f". Proven: {e['proven']} Assumed: {e['assumed']} Roll back: {e['rollback']}")
+                     + f". {epistemic_note(e.get('epistemic'))}"
+                     + f" Proven: {e['proven']} Assumed: {e['assumed']} Roll back: {e['rollback']}")
     return "\n".join(lines)
 
 
@@ -662,6 +831,9 @@ def run_cli(args) -> int:
             if not errors:
                 print("auto-intake audit: every live-list change is an auto-intake go-live or rollback")
             return 1 if errors else 0
+        if args.action == "promotable":                                   # I2: what outreach and marketing may promote
+            print(json.dumps(promotable(root), indent=2, ensure_ascii=False))
+            return 0
         if args.action == "rollback":
             print(json.dumps(rollback(root, args.function), indent=2))
             return 0
@@ -671,6 +843,20 @@ def run_cli(args) -> int:
         index = load_index(args.index)
         if args.action == "plan":
             print(json.dumps(plan(root, index, args.research_root), indent=2))
+            return 0
+        if args.action == "epistemic":                                    # I2: the block to copy into function.json
+            block, why = epistemic_block(index, args.statement)
+            if block is None:
+                print(f"ERROR: {args.statement}: {why}")
+                return 1
+            print(json.dumps(block, indent=2, ensure_ascii=False))
+            return 0
+        if args.action == "hold-check":                                   # I3: exit 1 and print the log line when held
+            why = premise_hold(index, args.statement)
+            if why:
+                print(hold_log_line(args.statement, why))
+                return 1
+            print(f"auto-intake hold-check: {args.statement} has no contradicted premise")
             return 0
         if args.action == "verify":
             errors = verify(root, index, args.package, args.research_root)

@@ -232,6 +232,40 @@ class Sweep(Base):
         self.assertIn("merged 7", self.log.read_text())
         self.assertEqual(self.alert_text(), "")
 
+    CANON_MERGE = "gh pr merge 7 -R jdhart81/viridis-canon"   # the fake gh lists PR 7 on every repo; I3 is about the canon
+
+    def held_sweep(self, statement, **extra):  # I3: a green canon auto-intake PR against the frozen research excerpt
+        research = self.tmp / "research"
+        (research / "index").mkdir(parents=True)
+        shutil.copy(ROOT / "tests" / "fixtures" / "auto_intake" / "premise_hold" / "certified_index.json",
+                    research / "index" / "certified.json")
+        now = datetime.datetime(2026, 12, 9, 12, tzinfo=datetime.timezone.utc)
+        return subprocess.run(["bash", str(STEP)], capture_output=True, text=True, env=dict(
+            self.env, PHASE="fetch", STEPS="A", CANON=str(ROOT), RESEARCH=str(research),
+            FAKE_PRS=f"7 {(now - datetime.timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M:%SZ')}", FAKE_CHECKS="SUCCESS",
+            FAKE_HEAD=f"auto-intake/{statement}", NOW_EPOCH=str(int(now.timestamp())), **extra))
+
+    def test_green_pr_for_a_premise_contradicted_statement_is_never_merged(self):  # I3
+        decisions = self.tmp / "decisions"
+        out = self.held_sweep("P7.HabitatThreshold", AI_DECISIONS=str(decisions))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertNotIn(self.CANON_MERGE, self.log.read_text())
+        line = decisions.read_text()
+        for part in ("HELD_PREMISE_CONTRADICTED P7.HabitatThreshold", "| rule: I3", "| rollback: ", "PR #7 left open"):
+            self.assertIn(part, line)
+        self.assertEqual(self.alert_text(), "")
+
+    def test_a_hold_is_an_alert_when_the_engine_has_no_decision_log(self):  # I3: never silent
+        out = self.held_sweep("P7.HabitatThreshold")
+        self.assertNotIn(self.CANON_MERGE, self.log.read_text())
+        self.assertIn("HELD_PREMISE_CONTRADICTED P7.HabitatThreshold", self.alert_text())
+
+    def test_green_pr_without_a_contradicted_premise_still_merges(self):  # I3 does not block P6.SingleFailureRobust
+        out = self.held_sweep("P6.SingleFailureRobust", AI_DECISIONS=str(self.tmp / "decisions"))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn(self.CANON_MERGE, self.log.read_text())
+        self.assertFalse((self.tmp / "decisions").exists())
+
     def test_red_pr_raises_an_alert_and_is_not_merged(self):
         out = self.run_sweep("FAILURE,SUCCESS", 1)
         self.assertNotIn("merged 7", self.log.read_text())

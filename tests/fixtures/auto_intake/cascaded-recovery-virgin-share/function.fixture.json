@@ -215,6 +215,11 @@
       }
     ],
     "strengthens": "byproduct-exchange",
-    "lean_witnesses": "[1/2,1/2] -> 1/4 (strictly below 1/2); [1/2,1/4,0] -> 3/8 above (1/2)^3; controls [0,1/2] and [1/2,1] meet the single stage exactly; r = 2 and r = -1 are refused."
+    "lean_witnesses": "[1/2,1/2] -> 1/4 (strictly below 1/2); [1/2,1/4,0] -> 3/8 above (1/2)^3; controls [0,1/2] and [1/2,1] meet the single stage exactly; r = 2 and r = -1 are refused.",
+    "epistemic": {
+      "status": "FORMALLY_PROVED",
+      "premises": [],
+      "promote": true
+    }
   }
 }

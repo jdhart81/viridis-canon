@@ -1,5 +1,7 @@
 # Viridis Canon
 
+**Part of [Viridis Conservation](https://viridisconservation.com).** Read the research findings at [viridisconservation.com/research](https://viridisconservation.com/research).
+
 **Machine-checked mathematics for ecological decisions, released in the open with the receipts.**
 
 [![CI](https://github.com/jdhart81/viridis-canon/actions/workflows/ci.yml/badge.svg)](https://github.com/jdhart81/viridis-canon/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jdhart81/viridis-canon/badge)](https://scorecard.dev/viewer/?uri=github.com/jdhart81/viridis-canon) [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jdhart81/viridis-canon)

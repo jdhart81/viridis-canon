@@ -1,0 +1,125 @@
+name: eco-lean-bench check
+
+# Lean-checks the published Hugging Face dataset viridis-research/eco-lean-bench:
+#   plan  - per-theorem files fresh (byte-equal to tools/flatten.py output), tool tests,
+#           and the list of (toolchain, Mathlib) pins in the data. No Lean.
+#   check - one job per pin: every reference proof through the kernel with its axioms
+#           audited, and every per-theorem row compiled with `sorry`.
+# Logic lives in bench/eco_lean_bench/hub_check.py. This repository is public, so
+# GitHub-hosted runner minutes cost nothing. It runs only when started by hand or
+# when this workflow or the helper changes in a pull request.
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: "Dataset revision to check (branch, tag or commit)"
+        required: false
+        default: main
+  pull_request:
+    paths:
+      - ".github/workflows/eco-lean-bench-check.yml"
+      - "bench/eco_lean_bench/hub_check.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eco-lean-bench-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DATASET: viridis-research/eco-lean-bench
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      pins: ${{ steps.plan.outputs.pins }}
+      sha: ${{ steps.get.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Download the dataset
+        id: get
+        env:
+          REVISION: ${{ inputs.revision || 'main' }}
+        run: |
+          python -m pip install -q "huggingface_hub>=0.30,<2"
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi, snapshot_download
+          sha = HfApi().dataset_info(os.environ["DATASET"], revision=os.environ["REVISION"]).sha
+          snapshot_download(os.environ["DATASET"], repo_type="dataset", revision=sha, local_dir="elb")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"sha={sha}\n")
+          print("dataset commit", sha)
+          PY
+
+      - name: Tool tests (no Lean)
+        run: python -I elb/tests/test_tools.py
+
+      - name: Per-theorem files fresh, and pins
+        id: plan
+        run: python -I bench/eco_lean_bench/hub_check.py plan --elb elb
+
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        pin: ${{ fromJSON(needs.plan.outputs.pins) }}
+    name: check (${{ matrix.pin.label }})
+    steps:
+      - name: Free runner disk for the Mathlib cache
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download the dataset (same commit as plan)
+        env:
+          SHA: ${{ needs.plan.outputs.sha }}
+        run: |
+          python -m pip install -q "huggingface_hub>=0.30,<2"
+          python -c "import os; from huggingface_hub import snapshot_download; snapshot_download(os.environ['DATASET'], repo_type='dataset', revision=os.environ['SHA'], local_dir='elb')"
+
+      - name: Fetch reference proofs (hash-checked)
+        run: python -I elb/scorer/fetch_references.py
+
+      - name: Reference proofs through the kernel, per-theorem rows with sorry
+        env:
+          TOOLCHAIN: ${{ matrix.pin.toolchain }}
+          MATHLIB_REV: ${{ matrix.pin.mathlib_rev }}
+        run: |
+          python -I bench/eco_lean_bench/hub_check.py check --elb elb \
+            --toolchain "$TOOLCHAIN" --mathlib-rev "$MATHLIB_REV" --work "$RUNNER_TEMP/elb-work" --jobs 3
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: eco-lean-bench-${{ strategy.job-index }}
+          path: ref-*.json
+          if-no-files-found: ignore

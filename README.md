@@ -1,6 +1,6 @@
 # Viridis Canon
 
-**Part of [Viridis Conservation](https://viridisconservation.com).** Read the research findings at [viridisconservation.com/research](https://viridisconservation.com/research).
+**Part of [Viridis Conservation](https://viridisconservation.com).** Read the research findings at [viridisconservation.com/findings](https://viridisconservation.com/findings).
 
 **Machine-checked mathematics for ecological decisions, released in the open with the receipts.**
 

@@ -4,7 +4,9 @@ Kernel-checked results on [Eco-Lean Bench](https://huggingface.co/datasets/virid
 
 **[Submit a run](https://github.com/jdhart81/viridis-canon/issues/new?template=eco-lean-bench-submission.yml)** · [Findings from Viridis Research](https://viridisconservation.com/findings?utm_source=github&utm_medium=leaderboard&utm_campaign=eco-lean-bench)
 
-No entries yet. [Submit a run](https://github.com/jdhart81/viridis-canon/issues/new?template=eco-lean-bench-submission.yml).
+| Rank | System | Affiliation | Date | Bench | Default solved | Extracted solved | Substantial / elementary | k | Training cutoff | Solved after cutoff |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | [One-tactic probe \(baseline\)](https://github.com/jdhart81/viridis-canon/issues/238) | Viridis Research | 2026-12-13 | 0.18.0 | 20/339 | 3/108 | 0/46 / 20/293 | 1 | unknown | — |
 
 Default solved counts theorems of the default (frozen) config; substantial / elementary splits it by certificate depth. Solved after cutoff counts solved theorems from tasks made public after the stated training cutoff. A solved theorem is a machine-checked proof of a fixed formal statement; it does not show that the statement captures a real ecosystem.
 

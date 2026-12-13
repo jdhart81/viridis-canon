@@ -30,5 +30,15 @@ class FormalizationYamlTests(unittest.TestCase):
             self.assertIn("    empirical_validation: ", block)
 
 
+    def test_json_twin_matches_yaml(self):
+        import json
+        data = json.loads((ROOT / "formalization.json").read_text())
+        text = (ROOT / "formalization.yaml").read_text()
+        self.assertEqual(data["result_count"], text.count("\n  - id: "))
+        for r in data["results"]:
+            self.assertIn(f"\n  - id: {json.dumps(r['id'])}\n    title: {json.dumps(r['title'], ensure_ascii=False)}\n", text)
+            self.assertEqual(r["empirical_validation"] is not None, True)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,6 +32,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _hf  # noqa: E402
 import comments  # noqa: E402
 from _common import (DATA_BRANCH, LABELS, LIMIT_MARK, MAX_ATTEMPTS, REPO, STARTED_MARK,  # noqa: E402
                      output, read_json, summary)
@@ -207,7 +208,7 @@ def cmd_publish(gh: GitHub, event: dict, artifacts: Path, now: str) -> None:
     action = event.get("action", "")
     scoring = os.environ.get("ELB_SCORING") == "true" and issue
     intake_path = artifacts / "elb-intake" / "intake.json"
-    current = ""
+    current = _hf.current_version()          # the dataset's version now, so a bench update re-marks older rows
     set_entry = None
     if scoring:
         if not intake_path.exists():
@@ -217,7 +218,7 @@ def cmd_publish(gh: GitHub, event: dict, artifacts: Path, now: str) -> None:
             sub = intake.get("submission", {})
             if int(sub.get("issue") or 0) != issue:
                 raise SystemExit("intake artifact belongs to another issue")
-            current = (intake.get("plan") or {}).get("bench_version", "")
+            current = current or (intake.get("plan") or {}).get("bench_version", "")
             set_labels(gh, issue, ["contact-ok"] if sub.get("contact_ok") else [],
                        [] if sub.get("contact_ok") else ["contact-ok"])
             if intake.get("status") != "ok":
@@ -233,7 +234,7 @@ def cmd_publish(gh: GitHub, event: dict, artifacts: Path, now: str) -> None:
                 else:
                     set_entry = (issue, json.dumps(entry, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
                     board = sync_board(gh, set_entry, current, now)
-                    comment(gh, issue, comments.result(entry))
+                    comment(gh, issue, comments.result(entry, _hf.benchmark_listed()))
                     set_labels(gh, issue, ["elb-verified"], ["elb-rejected"])
                     summary(f"Published issue #{issue}: {len(board['entries'])} rows on the board.")
                     return

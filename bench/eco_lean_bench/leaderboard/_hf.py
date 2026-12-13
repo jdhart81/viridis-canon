@@ -54,3 +54,26 @@ def download(sha: str, dest: Path, prefixes: tuple[str, ...] = WANTED) -> Path:
         if not (dest / need).exists():
             raise ValueError(f"dataset commit {sha[:12]} has no {need}")
     return dest
+
+
+VERSION_RE = re.compile(r'BENCH_VERSION\s*=\s*"eco-lean-bench",\s*"([0-9][0-9.]*)"|BENCH_VERSION\s*=\s*"([0-9][0-9.]*)"')
+
+
+def current_version(revision: str = "main") -> str:
+    """The bench_version the dataset's scorer declares at ``revision`` ("" when it cannot be read)."""
+    try:
+        sha = resolve(revision)
+        text = _get(FILES + sha + "/scorer/score.py").decode("utf-8")
+        m = VERSION_RE.search(text)
+        return (m.group(1) or m.group(2)) if m else ""
+    except Exception:  # noqa: BLE001 - the board still renders without it
+        return ""
+
+
+def benchmark_listed() -> bool:
+    """True once the Hub lists the dataset as a benchmark (Community Evals allow-list: a benchmark:* tag)."""
+    try:
+        tags = json.loads(_get(API, timeout=20)).get("tags") or []
+        return any(str(t).startswith("benchmark:") for t in tags)
+    except Exception:  # noqa: BLE001
+        return False

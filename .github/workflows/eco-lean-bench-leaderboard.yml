@@ -1,0 +1,220 @@
+name: eco-lean-bench leaderboard
+
+# Scores Eco-Lean Bench submissions made with the issue form
+# (.github/ISSUE_TEMPLATE/eco-lean-bench-submission.yml) and keeps the public
+# leaderboard on the data-only branch `leaderboard`. Logic lives in
+# bench/eco_lean_bench/leaderboard/ (stdlib Python, run with `python3 -I`).
+#
+#   started  issues: write   posts "scoring started", enforces 3 runs per issue. Runs no submitted code.
+#   intake   no permissions  parses the form, fetches and gates the archives. No Lean.
+#   score    no permissions  one job per (toolchain, Mathlib) pin; the dataset's score.py --kernel,
+#                            run as a user with no sudo and no network.
+#   publish  issues: write, contents: write   comments, labels, data branch. Runs no submitted code;
+#                            reads only artifacts.
+#
+# Issue text never reaches a shell: scripts read $GITHUB_EVENT_PATH (L5).
+# Pull requests that touch this workflow or the scripts score the one-tactic probe
+# fixture instead and publish nothing. workflow_dispatch only re-renders the board.
+# This repository is public, so GitHub-hosted runner minutes cost nothing.
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+  pull_request:
+    paths:
+      - ".github/workflows/eco-lean-bench-leaderboard.yml"
+      - "bench/eco_lean_bench/leaderboard/**"
+  workflow_dispatch: {}
+
+permissions: {}
+
+# L8: one scoring run at a time for the whole repository. Events that score
+# nothing (other issues, other labels, re-renders) get a group of their own, so
+# they never queue behind or displace a submission.
+concurrency:
+  group: >-
+    ${{ (github.event_name == 'pull_request'
+         || (github.event_name == 'issues'
+             && contains(github.event.issue.labels.*.name, 'elb-submission')
+             && (github.event.action == 'opened'
+                 || (github.event.action == 'edited' && github.event.changes.body != null)
+                 || (github.event.action == 'labeled' && github.event.label.name == 'elb-submission'))))
+        && 'elb-leaderboard' || format('elb-leaderboard-other-{0}', github.run_id) }}
+  cancel-in-progress: false
+
+jobs:
+  started:
+    if: >-
+      github.event_name == 'issues'
+      && contains(github.event.issue.labels.*.name, 'elb-submission')
+      && !contains(github.event.issue.labels.*.name, 'elb-withdrawn')
+      && (github.event.action == 'opened'
+          || (github.event.action == 'edited' && github.event.changes.body != null)
+          || (github.event.action == 'labeled' && github.event.label.name == 'elb-submission'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    outputs:
+      go: ${{ steps.started.outputs.go }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: bench/eco_lean_bench/leaderboard
+
+      - name: Post "scoring started" (at most 3 runs per issue)
+        id: started
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I bench/eco_lean_bench/leaderboard/publish.py started
+
+  intake:
+    needs: started
+    if: always() && (github.event_name == 'pull_request' || needs.started.outputs.go == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {}
+    outputs:
+      status: ${{ steps.intake.outputs.status }}
+      pins: ${{ steps.intake.outputs.pins }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Leaderboard tests (pull requests only)
+        if: github.event_name == 'pull_request'
+        env:
+          ELB_NETWORK: "1"
+        run: python3 -I -m unittest discover -s bench/eco_lean_bench/leaderboard/tests -v
+
+      - name: Parse, fetch, gate, plan (no Lean)
+        id: intake
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            python3 -I bench/eco_lean_bench/leaderboard/intake.py --probe --out intake
+          else
+            python3 -I bench/eco_lean_bench/leaderboard/intake.py --event "$GITHUB_EVENT_PATH" --out intake
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: elb-intake
+          path: intake/
+          if-no-files-found: error
+
+  score:
+    needs: intake
+    if: always() && needs.intake.outputs.status == 'ok'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: {}
+    strategy:
+      fail-fast: false
+      matrix:
+        pin: ${{ fromJSON(needs.intake.outputs.pins) }}
+    name: score (${{ matrix.pin.label }})
+    env:
+      ELAN_HOME: /opt/elan
+    steps:
+      - name: Free runner disk for the Mathlib cache
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: elb-intake
+          path: intake
+
+      - name: Install elan (shared folder, readable by the sandbox user)
+        run: |
+          sudo install -d -o "$(id -u)" -g "$(id -g)" -m 755 /opt/elan /opt/elb-work
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "/opt/elan/bin" >> "$GITHUB_PATH"
+
+      - name: Dataset, Mathlib cache, then cut the network for the sandbox user
+        env:
+          TOOLCHAIN: ${{ matrix.pin.toolchain }}
+          MATHLIB_REV: ${{ matrix.pin.mathlib_rev }}
+        run: |
+          python3 -I bench/eco_lean_bench/leaderboard/score_pin.py prepare --intake intake \
+            --toolchain "$TOOLCHAIN" --mathlib-rev "$MATHLIB_REV" --work /opt/elb-work --sandbox-user elb-score
+
+      - name: Score with the kernel (sandbox user, no network, no sudo)
+        run: |
+          sudo -n -u elb-score env -i HOME=/home/elb-score LANG=C.UTF-8 PATH=/usr/bin:/bin \
+            /usr/bin/python3 -I /opt/elb-work/bin/score_pin.py score --state /opt/elb-work/state.json \
+            > "$RUNNER_TEMP/raw.json" || echo "scoring process exited with $?"
+          sudo -n pkill -9 -u elb-score || true
+
+      - name: Attach run provenance
+        if: always()
+        run: |
+          touch "$RUNNER_TEMP/raw.json"
+          python3 -I bench/eco_lean_bench/leaderboard/score_pin.py finish --state /opt/elb-work/state.json \
+            --raw "$RUNNER_TEMP/raw.json" --out "pin-result-${{ strategy.job-index }}.json"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: elb-pin-${{ strategy.job-index }}
+          path: pin-result-*.json
+          if-no-files-found: ignore
+
+  pr-summary:
+    needs: [intake, score]
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: elb-*
+          path: artifacts
+
+      - name: Rendered rows for the probe fixture (nothing is published)
+        run: python3 -I bench/eco_lean_bench/leaderboard/probe_report.py --artifacts artifacts
+
+  publish:
+    needs: [started, intake, score]
+    if: >-
+      always() && github.event_name != 'pull_request'
+      && (github.event_name == 'workflow_dispatch'
+          || needs.started.outputs.go == 'true'
+          || (github.event_name == 'issues' && github.event.action == 'labeled'
+              && github.event.label.name == 'elb-withdrawn'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      issues: write
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: bench/eco_lean_bench/leaderboard
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: elb-*
+          path: artifacts
+
+      - name: Comment, label, write the leaderboard branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ELB_SCORING: ${{ needs.started.outputs.go }}
+        run: python3 -I bench/eco_lean_bench/leaderboard/publish.py publish --artifacts artifacts

@@ -78,11 +78,9 @@ Sanity check: the certified reference proofs score 90/90 and the unmodified chal
 
 ## Leaderboard
 
-Only `--kernel` results are listed. Open a pull request that adds your `result.json` under `results/` and a row here, and say which model or system produced the proofs, with its training cutoff.
+Submit a run with the [Eco-Lean Bench submission form](https://github.com/jdhart81/viridis-canon/issues/new?template=eco-lean-bench-submission.yml): attach a `.zip` or `.tar.gz` of `ELB-*.lean` files (or link one pinned to a commit), name the system, and give its training cutoff and attempts per theorem. A GitHub Actions workflow checks the archive, rejects any file that changes the challenge outside its proofs or uses meta-programming, scores the rest with the dataset's own `scorer/score.py --kernel` with the network cut, comments the result on the issue and adds a row to the board. Nobody has to act per submission, and a `result.json` you include is ignored: only the workflow's own kernel run is listed.
 
-| System | Training cutoff | Solved | Substantial | Elementary | Result |
-|---|---|---|---|---|---|
-| *(no entries yet)* | | | | | |
+The board lives on the data-only `leaderboard` branch: [LEADERBOARD.md](https://github.com/jdhart81/viridis-canon/blob/leaderboard/LEADERBOARD.md), with the same rows as [leaderboard.json](https://raw.githubusercontent.com/jdhart81/viridis-canon/leaderboard/leaderboard.json). The scripts are in [`leaderboard/`](leaderboard/); each entry records the dataset commit, the task-file and archive hashes, the scorer hash and the workflow run.
 
 ## Contamination
 

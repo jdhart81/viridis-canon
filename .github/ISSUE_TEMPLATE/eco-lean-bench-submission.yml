@@ -1,0 +1,102 @@
+name: Eco-Lean Bench submission
+description: Submit prover output for Eco-Lean Bench. A workflow scores it with the Lean kernel and lists the result.
+title: "[ELB submission] "
+labels: [elb-submission]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Upload one Lean file per attempted task, named by task id (`ELB-139.lean`), in a `.zip` or `.tar.gz` of at most 25 MB. Each file is the task's challenge with the target proofs filled in.
+
+        A GitHub Actions workflow checks the files, runs the dataset's own `scorer/score.py --kernel` with the network cut, posts the result here and adds a row to the [leaderboard](https://github.com/jdhart81/viridis-canon/blob/leaderboard/LEADERBOARD.md). A `result.json` you include is ignored. Each issue gets up to three scoring runs; edit the issue to run again.
+
+        Prefer private contact? justin@viridisconservation.com
+  - type: input
+    id: system
+    attributes:
+      label: System name
+      description: Shown on the leaderboard.
+    validations:
+      required: true
+  - type: input
+    id: model_link
+    attributes:
+      label: Model or code link
+      description: One https link to the model card, paper code or repository.
+    validations:
+      required: true
+  - type: dropdown
+    id: submitter_type
+    attributes:
+      label: Submitter type
+      options:
+        - individual
+        - university lab
+        - company lab
+        - other
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation (optional, shown publicly)
+    validations:
+      required: false
+  - type: input
+    id: training_cutoff
+    attributes:
+      label: Training cutoff
+      description: YYYY-MM, or "unknown". Used to count solved theorems from tasks made public after it.
+      placeholder: "2026-03"
+    validations:
+      required: true
+  - type: input
+    id: k
+    attributes:
+      label: Attempts per theorem (k)
+      description: A whole number, for example 1 or 32.
+    validations:
+      required: true
+  - type: input
+    id: dataset_revision
+    attributes:
+      label: Dataset revision
+      description: Branch, tag or commit of viridis-research/eco-lean-bench you ran against.
+      value: main
+    validations:
+      required: false
+  - type: textarea
+    id: archive_default
+    attributes:
+      label: Archive for the default config
+      description: Drag and drop the .zip or .tar.gz here, or paste one github.com or huggingface.co link pinned to a commit SHA.
+    validations:
+      required: true
+  - type: textarea
+    id: archive_extracted
+    attributes:
+      label: Archive for the extracted config (optional)
+      description: Same rules, for the 108 extracted theorems.
+    validations:
+      required: false
+  - type: input
+    id: paper_link
+    attributes:
+      label: Paper or write-up link (optional)
+    validations:
+      required: false
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: I can share these proofs under Apache-2.0
+          required: true
+  - type: checkboxes
+    id: contact
+    attributes:
+      label: Contact
+      description: Optional. Leave unticked if you would rather not be contacted.
+      options:
+        - label: Viridis Research may contact me about this result (collaboration, citation, grants)
+          required: false

@@ -1,0 +1,56 @@
+"""Download the Eco-Lean Bench dataset from the Hugging Face Hub at one commit (stdlib only)."""
+from __future__ import annotations
+
+import json
+import re
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from _common import DATASET, sha256
+
+API = "https://huggingface.co/api/datasets/" + DATASET
+FILES = "https://huggingface.co/datasets/" + DATASET + "/resolve/"
+REVISION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,99}$")
+SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+WANTED = ("data/", "scorer/", "probe/")
+
+
+def _get(url: str, timeout: int = 60) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "eco-lean-bench-leaderboard"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def resolve(revision: str) -> str:
+    """Branch, tag or commit -> dataset commit SHA."""
+    if not REVISION_RE.match(revision) or ".." in revision:
+        raise ValueError(f"not a valid dataset revision: {revision!r}")
+    info = json.loads(_get(f"{API}/revision/{urllib.parse.quote(revision, safe='')}"))
+    sha = info.get("sha", "")
+    if not SHA_RE.match(sha):
+        raise ValueError(f"the Hub returned no commit for revision {revision!r}")
+    return sha
+
+
+def download(sha: str, dest: Path, prefixes: tuple[str, ...] = WANTED) -> Path:
+    """Fetch data/, scorer/ and probe/ at `sha` into dest, checking LFS hashes."""
+    if not SHA_RE.match(sha):
+        raise ValueError("download needs a full commit SHA")
+    dest = Path(dest)
+    tree = json.loads(_get(f"{API}/tree/{sha}?recursive=true"))
+    for e in tree:
+        path = e.get("path", "")
+        if e.get("type") != "file" or not path.startswith(prefixes) or ".." in path.split("/"):
+            continue
+        body = _get(FILES + sha + "/" + urllib.parse.quote(path), timeout=300)
+        lfs = (e.get("lfs") or {}).get("oid")
+        if lfs and sha256(body) != lfs:
+            raise ValueError(f"{path}: hash does not match the Hub's LFS record")
+        out = dest / path
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(body)
+    for need in ("data/tasks.jsonl", "data/extracted.jsonl", "scorer/score.py", "scorer/lean_text.py"):
+        if not (dest / need).exists():
+            raise ValueError(f"dataset commit {sha[:12]} has no {need}")
+    return dest

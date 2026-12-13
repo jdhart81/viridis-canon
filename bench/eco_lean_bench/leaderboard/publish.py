@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""GitHub side of the leaderboard: comments, labels and the `leaderboard` data branch.
+
+    python3 -I publish.py started                        # job `started` (issues: write)
+    python3 -I publish.py publish --artifacts artifacts/   # job `publish` (issues: write, contents: write)
+
+Runs only in jobs that run no submitted code (L3). Reads the event from
+$GITHUB_EVENT_PATH and the token from $GH_TOKEN; issue text is never put on a
+command line (L5). Artifacts from earlier jobs are treated as data.
+
+--- INVARIANTS ---
+B1  `started` counts this workflow's own "scoring started" comments on the
+    issue; at MAX_ATTEMPTS it posts one limit notice and scoring does not run
+    (L8).
+B2  The data branch holds only entries/<issue>.json, leaderboard.json and
+    LEADERBOARD.md. It is created as an orphan branch when missing, and every
+    write is one commit that fast-forwards the branch (retried on a race).
+B3  An issue labelled elb-withdrawn loses its entry file and its row on the
+    next run. A rejected re-run also removes the issue's earlier entry: the
+    board shows the latest attempt only.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import datetime as dt
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import comments  # noqa: E402
+from _common import (DATA_BRANCH, LABELS, LIMIT_MARK, MAX_ATTEMPTS, REPO, STARTED_MARK,  # noqa: E402
+                     output, read_json, summary)
+from build_entry import EntryError, build  # noqa: E402
+from render import build_board, markdown  # noqa: E402
+
+API = "https://api.github.com"
+BOT = "github-actions[bot]"
+
+
+class GitHub:
+    def __init__(self, token: str, repo: str = REPO):
+        self.token, self.repo = token, repo
+
+    def req(self, method: str, path: str, body=None, ok=(200, 201, 204)):
+        url = path if path.startswith("https://") else f"{API}/repos/{self.repo}{path}"
+        data = json.dumps(body).encode() if body is not None else None
+        r = urllib.request.Request(url, data=data, method=method, headers={
+            "Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "eco-lean-bench-leaderboard"})
+        try:
+            with urllib.request.urlopen(r, timeout=60) as resp:
+                raw = resp.read()
+                return resp.status, (json.loads(raw) if raw else None)
+        except urllib.error.HTTPError as e:
+            raw = e.read()
+            if e.code in ok:
+                return e.code, None
+            try:
+                return e.code, json.loads(raw)
+            except ValueError:
+                return e.code, {"message": raw[:200].decode("utf-8", "replace")}
+
+    def must(self, method: str, path: str, body=None):
+        code, js = self.req(method, path, body)
+        if code >= 300:
+            raise RuntimeError(f"{method} {path}: HTTP {code} {(js or {}).get('message', '')}")
+        return js
+
+    def pages(self, path: str) -> list:
+        out, page = [], 1
+        while True:
+            sep = "&" if "?" in path else "?"
+            js = self.must("GET", f"{path}{sep}per_page=100&page={page}")
+            out += js
+            if len(js) < 100:
+                return out
+            page += 1
+
+
+# ---- comments and labels --------------------------------------------------------
+
+def bot_comments(gh: GitHub, issue: int, mark: str) -> list[dict]:
+    return [c for c in gh.pages(f"/issues/{issue}/comments")
+            if (c.get("user") or {}).get("login") == BOT and mark in (c.get("body") or "")]
+
+
+def comment(gh: GitHub, issue: int, body: str) -> None:
+    gh.must("POST", f"/issues/{issue}/comments", {"body": body})
+
+
+def ensure_labels(gh: GitHub) -> None:
+    for name, (color, desc) in LABELS.items():
+        code, _ = gh.req("GET", f"/labels/{name}")
+        if code == 404:
+            gh.must("POST", "/labels", {"name": name, "color": color, "description": desc})
+
+
+def set_labels(gh: GitHub, issue: int, add: list[str], remove: list[str]) -> None:
+    if add:
+        gh.must("POST", f"/issues/{issue}/labels", {"labels": add})
+    for name in remove:
+        gh.req("DELETE", f"/issues/{issue}/labels/{name}", ok=(200, 204, 404))
+
+
+def withdrawn(gh: GitHub) -> set[int]:
+    return {i["number"] for i in gh.pages("/issues?labels=elb-withdrawn&state=all") if "pull_request" not in i}
+
+
+# ---- data branch (B2) -----------------------------------------------------------
+
+def read_branch(gh: GitHub) -> tuple[str | None, dict[str, str]]:
+    code, ref = gh.req("GET", f"/git/ref/heads/{DATA_BRANCH}")
+    if code == 404:
+        return None, {}
+    if code >= 300:
+        raise RuntimeError(f"cannot read branch {DATA_BRANCH}: HTTP {code}")
+    head = ref["object"]["sha"]
+    tree = gh.must("GET", f"/git/trees/{gh.must('GET', f'/git/commits/{head}')['tree']['sha']}?recursive=1")
+    files = {}
+    for e in tree.get("tree", []):
+        if e["type"] == "blob" and e["path"].startswith("entries/") and e["path"].endswith(".json"):
+            blob = gh.must("GET", f"/git/blobs/{e['sha']}")
+            files[e["path"]] = base64.b64decode(blob["content"]).decode("utf-8")
+    return head, files
+
+
+def write_branch(gh: GitHub, head: str | None, changes: dict[str, str | None], message: str) -> str:
+    tree = [{"path": p, "mode": "100644", "type": "blob", **({"content": c} if c is not None else {"sha": None})}
+            for p, c in sorted(changes.items()) if c is not None or head]
+    body = {"tree": tree}
+    if head:
+        body["base_tree"] = gh.must("GET", f"/git/commits/{head}")["tree"]["sha"]
+    t = gh.must("POST", "/git/trees", body)
+    c = gh.must("POST", "/git/commits", {"message": message, "tree": t["sha"], "parents": [head] if head else []})
+    if head:
+        code, js = gh.req("PATCH", f"/git/refs/heads/{DATA_BRANCH}", {"sha": c["sha"], "force": False})
+    else:
+        code, js = gh.req("POST", "/git/refs", {"ref": f"refs/heads/{DATA_BRANCH}", "sha": c["sha"]})
+    if code >= 300:
+        raise RuntimeError(f"updating branch {DATA_BRANCH} was refused: HTTP {code} {(js or {}).get('message', '')}")
+    return c["sha"]
+
+
+def sync_board(gh: GitHub, set_entry: tuple[int, str | None] | None, current: str, now: str) -> dict:
+    """Apply one entry change, drop withdrawn entries, re-render, commit. Retries a lost race."""
+    gone = withdrawn(gh)
+    last = None
+    for _ in range(3):
+        head, files = read_branch(gh)
+        changes: dict[str, str | None] = {}
+        if set_entry:
+            path = f"entries/{set_entry[0]}.json"
+            if set_entry[1] is not None or path in files:
+                changes[path] = set_entry[1]
+        for n in gone:                                                                   # B3
+            if f"entries/{n}.json" in files:
+                changes[f"entries/{n}.json"] = None
+        merged = {**files, **changes}
+        entries = []
+        for p, text in merged.items():
+            if text is not None:
+                try:
+                    entries.append(json.loads(text))
+                except ValueError:
+                    continue
+        board = build_board(entries, gone, current, now)
+        changes["leaderboard.json"] = json.dumps(board, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+        changes["LEADERBOARD.md"] = markdown(board)
+        try:
+            write_branch(gh, head, changes, "Update Eco-Lean Bench leaderboard")
+            return board
+        except RuntimeError as e:
+            last = e
+            if "refused: HTTP 422" not in str(e) and "refused: HTTP 409" not in str(e):
+                raise
+    raise RuntimeError(f"could not update the data branch after 3 tries: {last}")
+
+
+# ---- commands -----------------------------------------------------------------
+
+def run_url() -> str:
+    return (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY', REPO)}"
+            f"/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}")
+
+
+def cmd_started(gh: GitHub, event: dict) -> bool:
+    n = int(event["issue"]["number"])
+    used = len(bot_comments(gh, n, STARTED_MARK))
+    if event.get("action") == "labeled" and used:
+        return False          # a form issue fires `opened` and `labeled` together: score it once
+    if used >= MAX_ATTEMPTS:                                                             # B1
+        if not bot_comments(gh, n, LIMIT_MARK):
+            comment(gh, n, comments.limit_reached())
+        return False
+    comment(gh, n, comments.started(used + 1, run_url()))
+    return True
+
+
+def cmd_publish(gh: GitHub, event: dict, artifacts: Path, now: str) -> None:
+    ensure_labels(gh)
+    issue = int((event.get("issue") or {}).get("number") or 0)
+    action = event.get("action", "")
+    scoring = os.environ.get("ELB_SCORING") == "true" and issue
+    intake_path = artifacts / "elb-intake" / "intake.json"
+    current = ""
+    set_entry = None
+    if scoring:
+        if not intake_path.exists():
+            comment(gh, issue, comments.failed("the intake step did not finish", run_url()))
+        else:
+            intake = read_json(intake_path)
+            sub = intake.get("submission", {})
+            if int(sub.get("issue") or 0) != issue:
+                raise SystemExit("intake artifact belongs to another issue")
+            current = (intake.get("plan") or {}).get("bench_version", "")
+            set_labels(gh, issue, ["contact-ok"] if sub.get("contact_ok") else [],
+                       [] if sub.get("contact_ok") else ["contact-ok"])
+            if intake.get("status") != "ok":
+                comment(gh, issue, comments.rejected(intake.get("reasons") or ["unknown reason"], run_url()))
+                set_labels(gh, issue, ["elb-rejected"], ["elb-verified"])
+                set_entry = (issue, None)                                                # B3
+            else:
+                results = [read_json(p) for p in sorted(artifacts.glob("elb-pin-*/pin-result*.json"))]
+                try:
+                    entry = build(intake, results, os.environ.get("GITHUB_RUN_ID", ""), run_url(), now[:10])
+                except EntryError as e:
+                    comment(gh, issue, comments.failed(str(e), run_url()))
+                else:
+                    set_entry = (issue, json.dumps(entry, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+                    board = sync_board(gh, set_entry, current, now)
+                    comment(gh, issue, comments.result(entry))
+                    set_labels(gh, issue, ["elb-verified"], ["elb-rejected"])
+                    summary(f"Published issue #{issue}: {len(board['entries'])} rows on the board.")
+                    return
+    elif action and action != "labeled":
+        return
+    board = sync_board(gh, set_entry, current, now)
+    summary(f"Re-rendered the leaderboard: {len(board['entries'])} rows.")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("command", choices=("started", "publish"))
+    ap.add_argument("--artifacts", type=Path, default=Path("artifacts"))
+    a = ap.parse_args(argv)
+    token = os.environ.get("GH_TOKEN", "")
+    if not token:
+        raise SystemExit("GH_TOKEN is not set")
+    gh = GitHub(token, os.environ.get("GITHUB_REPOSITORY", REPO))
+    event = read_json(Path(os.environ["GITHUB_EVENT_PATH"]))
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if a.command == "started":
+        output("go", "true" if cmd_started(gh, event) else "false")
+    else:
+        cmd_publish(gh, event, a.artifacts, now)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

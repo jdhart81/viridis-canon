@@ -154,6 +154,32 @@ class Board(unittest.TestCase):
         self.assertIn("issues/new?template=eco-lean-bench-submission.yml", md)
 
 
+class HuggingFace(unittest.TestCase):
+    """Community Evals: a ready-made `.eval_results` file for submitters whose model is on the Hub."""
+
+    def hf_entry(self, link="https://huggingface.co/acme/prover-7b"):
+        e = entry()
+        e["model_link"] = link
+        return e
+
+    def test_eval_results_yaml(self):
+        y = comments.eval_results_yaml(self.hf_entry())
+        self.assertIn("    id: viridis-research/eco-lean-bench\n    task_id: frozen\n", y)
+        self.assertIn("  value: 80.0\n", y)                     # 4/5
+        self.assertIn("    task_id: extracted\n", y)
+        self.assertIn("  value: 25.0\n", y)                     # 1/4
+        self.assertIn(f"    revision: {SHA}\n", y)
+        self.assertIn("    url: https://github.com/jdhart81/viridis-canon/issues/42\n", y)
+        self.assertEqual(y.count("- dataset:"), 2)
+
+    def test_snippet_only_for_hub_models_once_listed(self):
+        self.assertIn(".eval_results/eco-lean-bench.yaml", comments.result(self.hf_entry(), hf_listed=True))
+        self.assertNotIn(".eval_results", comments.result(self.hf_entry(), hf_listed=False))
+        for link in ("https://example.org", "https://huggingface.co/datasets/a/b", "https://huggingface.co/spaces/a/b",
+                     "https://huggingface.co/acme"):
+            self.assertNotIn(".eval_results", comments.result(self.hf_entry(link), hf_listed=True), link)
+
+
 class Links(unittest.TestCase):
     """L11: every bot comment and both board views link the findings page."""
 

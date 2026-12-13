@@ -5,12 +5,13 @@ hidden marker so the workflow can count its own comments (L8).
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import (BOARD_URL, CONTACT, FINDINGS_URL, FORM_URL, LIMIT_MARK, MAX_ATTEMPTS,  # noqa: E402
-                     RESULT_MARK, STARTED_MARK)
+from _common import (BOARD_URL, CONTACT, DATASET, FINDINGS_URL, FORM_URL, LIMIT_MARK,  # noqa: E402
+                     MAX_ATTEMPTS, RESULT_MARK, STARTED_MARK)
 from render import esc, frac  # noqa: E402
 
 FOOTER = (f"\n\n---\nWhat Viridis Research is finding with these theorems: {FINDINGS_URL}\n"
@@ -51,7 +52,42 @@ def failed(why: str, run_url: str) -> str:
         f"Edit this issue to try again (up to {MAX_ATTEMPTS} runs per issue). Run: {run_url}")
 
 
-def result(entry: dict) -> str:
+HF_MODEL = re.compile(r"^https://huggingface\.co/([A-Za-z0-9][\w.-]*/[\w.-]+)/?$")
+HF_TASKS = {"frozen": "frozen", "extracted": "extracted"}      # dataset eval.yaml task ids
+
+
+def eval_results_yaml(entry: dict) -> str:
+    """The `.eval_results/eco-lean-bench.yaml` for the submitter's Hugging Face model repo (Community Evals).
+    Value: percent of target theorems the kernel accepted. Only verified numbers from this run are used."""
+    lines = []
+    for cfg, task in HF_TASKS.items():
+        c = entry["configs"].get(cfg)
+        if not c:
+            continue
+        pct = round(100.0 * c["solved"] / c["total"], 2) if c["total"] else 0.0
+        lines += [
+            "- dataset:",
+            f"    id: {DATASET}",
+            f"    task_id: {task}",
+            f"    revision: {entry['dataset_commit']}",
+            f"  value: {pct}",
+            f'  date: "{entry["date"]}"',
+            "  source:",
+            f"    url: {entry['issue_url']}",
+            "    name: Eco-Lean Bench leaderboard (kernel-checked)",
+            f'  notes: "{c["solved"]}/{c["total"]} theorems, k={entry.get("k") or "?"}, bench {entry["bench_version"]}"',
+        ]
+    return "\n".join(lines) + "\n"
+
+
+def hf_model(entry: dict) -> str | None:
+    m = HF_MODEL.match(entry.get("model_link") or "")
+    if not m or m.group(1).split("/")[0] in ("datasets", "spaces", "docs", "papers", "blog", "collections"):
+        return None
+    return m.group(1)
+
+
+def result(entry: dict, hf_listed: bool = False) -> str:
     fz = entry["configs"]["frozen"]
     ex = entry["configs"].get("extracted")
     bd = fz.get("by_depth", {})
@@ -71,6 +107,18 @@ def result(entry: dict) -> str:
         "",
         f"The row is on the [leaderboard]({BOARD_URL}). To take it down, ask here and a maintainer adds the `elb-withdrawn` label.",
     ]
+    model = hf_model(entry)
+    if model and hf_listed:
+        lines += [
+            "",
+            f"**On Hugging Face:** add this as `.eval_results/eco-lean-bench.yaml` in [{model}](https://huggingface.co/{model}) "
+            f"(or open a pull request there with it) and the score shows on the model page and on the "
+            f"[benchmark's leaderboard](https://huggingface.co/datasets/{DATASET}).",
+            "",
+            "```yaml",
+            eval_results_yaml(entry).rstrip("\n"),
+            "```",
+        ]
     return _with_footer("\n".join(lines))
 
 

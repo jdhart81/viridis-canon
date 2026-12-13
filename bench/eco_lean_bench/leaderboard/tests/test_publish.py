@@ -122,6 +122,12 @@ class Publish(unittest.TestCase):
                                                 "GITHUB_SERVER_URL": "https://github.com", "ELB_SCORING": "true"})
         self.env.start()
         self.addCleanup(self.env.stop)
+        self.version = mock.patch.object(publish._hf, "current_version", return_value="0.18.0")
+        self.listed = mock.patch.object(publish._hf, "benchmark_listed", return_value=False)
+        self.version.start()
+        self.listed.start()
+        self.addCleanup(self.version.stop)
+        self.addCleanup(self.listed.stop)
 
     def artifacts(self, rec, res):
         d = self.tmp / "a"
@@ -176,3 +182,25 @@ class Publish(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BenchUpdate(Publish):
+    """A new bench version on the Hub re-marks existing rows as older on the next run (no re-scoring)."""
+
+    def test_new_hub_version_marks_rows_older(self):
+        gh = FakeGitHub()
+        publish.cmd_publish(gh, event(), self.artifacts(intake(), results()), "2026-12-13T10:00:00Z")
+        with mock.patch.object(publish._hf, "current_version", return_value="0.19.0"), \
+                mock.patch.dict(os.environ, {"ELB_SCORING": ""}):
+            publish.cmd_publish(gh, {}, self.tmp / "none", "2026-12-20T10:00:00Z")
+        board = json.loads(gh.branch_files()["leaderboard.json"])
+        self.assertEqual(board["latest_bench_version"], "0.19.0")
+        self.assertEqual([(r["issue"], r["rank"], r["latest_version"]) for r in board["entries"]], [(42, None, False)])
+        self.assertIn("(older version)", gh.branch_files()["LEADERBOARD.md"])
+
+    def test_hub_unreachable_falls_back_to_the_plan(self):
+        gh = FakeGitHub()
+        with mock.patch.object(publish._hf, "current_version", return_value=""):
+            publish.cmd_publish(gh, event(), self.artifacts(intake(), results()), "2026-12-13T10:00:00Z")
+        board = json.loads(gh.branch_files()["leaderboard.json"])
+        self.assertEqual((board["latest_bench_version"], board["entries"][0]["rank"]), ("0.18.0", 1))

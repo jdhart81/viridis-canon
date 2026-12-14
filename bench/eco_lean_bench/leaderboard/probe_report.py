@@ -3,8 +3,9 @@
 
     python3 -I probe_report.py --artifacts artifacts/
 
-L12: the probe fixture is expected to score 20/339 (default) and 3/108
-(extracted), the card's published probe numbers. A different real-Lean result
+L12: the probe fixture is expected to close 20 default and 3 extracted targets,
+the card's published probe numbers (20/339 at 0.18.0; the totals follow the
+release, 341 default at 0.20.0). A different real-Lean result
 is reported in the job summary as a finding; the numbers and the fixture are
 never adjusted to match. Exits non-zero only if no entry could be built (the
 pipeline itself is broken).
@@ -21,7 +22,7 @@ from _common import read_json, summary  # noqa: E402
 from build_entry import EntryError, build  # noqa: E402
 from render import build_board, markdown  # noqa: E402
 
-PUBLISHED = {"frozen": (20, 339), "extracted": (3, 108)}
+PUBLISHED = {"frozen": 20, "extracted": 3}          # solved targets; totals come from the scored release
 
 
 def main(argv=None) -> int:
@@ -50,10 +51,11 @@ def main(argv=None) -> int:
     board = build_board([entry], set(), entry["bench_version"])
     lines = ["### Probe fixture through the real kernel (nothing published)", "",
              "| Config | Kernel result | Card's published probe | Match |", "|---|---|---|---|"]
-    for cfg, (s, t) in PUBLISHED.items():
+    for cfg, s in PUBLISHED.items():
         c = entry["configs"].get(cfg)
         got = f"{c['solved']}/{c['total']}" if c else "not scored"
-        lines.append(f"| {cfg} | {got} | {s}/{t} | {'yes' if c and (c['solved'], c['total']) == (s, t) else 'NO'} |")
+        pub = f"{s}/{c['total']}" if c else str(s)
+        lines.append(f"| {cfg} | {got} | {pub} | {'yes' if c and c['solved'] == s else 'NO'} |")
     for r in results:
         for cfg, c in r.get("configs", {}).items():
             for row in c.get("tasks", []):

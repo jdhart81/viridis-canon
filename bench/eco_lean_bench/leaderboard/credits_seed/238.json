@@ -1,0 +1,71 @@
+{
+  "bench_version": "0.18.0",
+  "configs": {
+    "extracted": {
+      "credited": [
+        "ELB-X-PLASMA::NitrogenFixation.lemma1_solar_info_bound",
+        "ELB-X-PLASMA::NitrogenFixation.theorem13_carbon_benefit",
+        "ELB-X-PLASMA::NitrogenFixation.theorem7_area"
+      ],
+      "scored_task_ids": [
+        "ELB-X-PLASMA"
+      ],
+      "solved": 3,
+      "total": 108
+    },
+    "frozen": {
+      "credited": [
+        "ELB-123::Viridis.Run123.kl_chain_rule_habitable_partition",
+        "ELB-133::Viridis.HDFM.CorridorOverlapDuality.availability_penalty_eq_synchrony_dividend",
+        "ELB-137::Viridis.IntelligenceBound.SymbioticAccounting.symbiotic_accounting_nonvacuous",
+        "ELB-138::Viridis.GaianSystems.AlignmentCone.magnitude_masking_witness",
+        "ELB-145::Viridis.AIWavefunctionCollapse.SymbioticAgreement.copied_agent_no_gain",
+        "ELB-155::Viridis.Ecoservices.SharedVerificationOverhead.bundled_cost_expansion",
+        "ELB-156::Viridis.ThermodynamicSpeedLimits.MonitoringResponseReserve.blind_window_definition",
+        "ELB-158::Viridis.Applications.DeferenceReserveEqualization.exchange_preserves_capacity",
+        "ELB-165::Viridis.Monitoring.PairedDetectorCoverage.coverage_definition",
+        "ELB-166::Viridis.Computation.CheckerAgreement.shared_wrong_agreement_witness",
+        "ELB-171::Viridis.SpeedLimits.ReservedActivity.reserved_activity_witness",
+        "ELB-172::Viridis.ThermodynamicEconomics.StewardshipReserve.stewardship_reserve_witness",
+        "ELB-173::Viridis.HDFM.SharedCorridorFootprint.combined_le_gross",
+        "ELB-173::Viridis.HDFM.SharedCorridorFootprint.left_footprint_contained",
+        "ELB-173::Viridis.HDFM.SharedCorridorFootprint.shared_corridor_witness",
+        "ELB-174::Viridis.Ecoservices.JointMinimumFloor.joint_floor_dominates_left",
+        "ELB-174::Viridis.Ecoservices.JointMinimumFloor.joint_floor_dominates_right",
+        "ELB-174::Viridis.Ecoservices.JointMinimumFloor.joint_floor_iff",
+        "ELB-174::Viridis.Ecoservices.JointMinimumFloor.joint_floor_witness",
+        "ELB-178::Viridis.IntelligenceCapacity.FixedOverheadEnergy.process_cost_decomposition"
+      ],
+      "scored_task_ids": [
+        "ELB-123",
+        "ELB-133",
+        "ELB-137",
+        "ELB-138",
+        "ELB-145",
+        "ELB-155",
+        "ELB-156",
+        "ELB-158",
+        "ELB-165",
+        "ELB-166",
+        "ELB-171",
+        "ELB-172",
+        "ELB-173",
+        "ELB-174",
+        "ELB-178"
+      ],
+      "solved": 20,
+      "total": 339
+    }
+  },
+  "dataset_commit": "4b247309bb059023e2ff73ade1b4de188255d75b",
+  "date": "2026-12-13",
+  "issue": 238,
+  "issue_url": "https://github.com/jdhart81/viridis-canon/issues/238",
+  "k": 1,
+  "results_sha256": [
+    "064ec49c063b8181064113b250813011addb8cadf6b09d9ec16a531a7270b9e3"
+  ],
+  "schema": "eco-lean-bench-credits/1",
+  "system": "One-tactic probe (baseline)",
+  "workflow_run_id": "49145870529"
+}

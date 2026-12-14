@@ -12,12 +12,21 @@ command line (L5). Artifacts from earlier jobs are treated as data.
 B1  `started` counts this workflow's own "scoring started" comments on the
     issue; at MAX_ATTEMPTS it posts one limit notice and scoring does not run
     (L8).
-B2  The data branch holds only entries/<issue>.json, leaderboard.json and
-    LEADERBOARD.md. It is created as an orphan branch when missing, and every
-    write is one commit that fast-forwards the branch (retried on a race).
-B3  An issue labelled elb-withdrawn loses its entry file and its row on the
-    next run. A rejected re-run also removes the issue's earlier entry: the
-    board shows the latest attempt only.
+B2  The data branch holds only entries/<issue>.json, credits/<issue>.json,
+    leaderboard.json, open_targets.json and LEADERBOARD.md. It is created as an
+    orphan branch when missing, and every write is one commit that
+    fast-forwards the branch (retried on a race).
+B3  An issue labelled elb-withdrawn loses its entry file, its credit record and
+    its row on the next run. A rejected re-run also removes the issue's earlier
+    entry and credit record: the board shows the latest attempt only.
+B4  Every run (a verified submission, a withdrawal, a re-render, and so the
+    re-render the dataset release starts) recomputes open_targets.json from
+    the current dataset release and the credit records of the board's rows
+    (open_targets.py O1-O5). A credit record is built only from this run's own
+    pin results; a board row without one on the branch takes its seed from
+    credits_seed/ when the seed names the same issue, dataset commit and
+    workflow run. When the dataset cannot be read, the previous
+    open_targets.json stays; the board itself is never held back.
 """
 from __future__ import annotations
 
@@ -34,7 +43,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _hf  # noqa: E402
 import comments  # noqa: E402
-from _common import (DATA_BRANCH, LABELS, LIMIT_MARK, MAX_ATTEMPTS, REPO, STARTED_MARK,  # noqa: E402
+import open_targets  # noqa: E402
+from _common import (DATA_BRANCH, HERE, LABELS, LIMIT_MARK, MAX_ATTEMPTS, REPO, STARTED_MARK,  # noqa: E402
                      output, read_json, summary)
 from build_entry import EntryError, build  # noqa: E402
 from render import build_board, markdown  # noqa: E402
@@ -124,7 +134,8 @@ def read_branch(gh: GitHub) -> tuple[str | None, dict[str, str]]:
     tree = gh.must("GET", f"/git/trees/{gh.must('GET', f'/git/commits/{head}')['tree']['sha']}?recursive=1")
     files = {}
     for e in tree.get("tree", []):
-        if e["type"] == "blob" and e["path"].startswith("entries/") and e["path"].endswith(".json"):
+        p = e["path"]
+        if e["type"] == "blob" and (p == OPEN_TARGETS or (p.startswith(("entries/", "credits/")) and p.endswith(".json"))):
             blob = gh.must("GET", f"/git/blobs/{e['sha']}")
             files[e["path"]] = base64.b64decode(blob["content"]).decode("utf-8")
     return head, files
@@ -147,7 +158,55 @@ def write_branch(gh: GitHub, head: str | None, changes: dict[str, str | None], m
     return c["sha"]
 
 
-def sync_board(gh: GitHub, set_entry: tuple[int, str | None] | None, current: str, now: str) -> dict:
+OPEN_TARGETS = "open_targets.json"
+SEEDS = HERE / "credits_seed"
+
+
+def _dump(obj) -> str:
+    return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def open_targets_update(merged: dict[str, str | None], board: dict, now: str) -> tuple[dict | None, dict[str, str]]:
+    """B4: (open_targets or None, seed credit files to add). Never raises."""
+    seeds: dict[str, str] = {}
+    try:
+        on_board = {r["issue"] for r in board["entries"]}
+        entries = {}
+        for p, text in merged.items():
+            if p.startswith("entries/") and text is not None:
+                try:
+                    e = json.loads(text)
+                    entries[e["issue"]] = e
+                except (ValueError, KeyError, TypeError):
+                    continue
+        credits = []
+        for n in sorted(on_board):
+            path = f"credits/{n}.json"
+            text = merged.get(path)
+            if text is None and (SEEDS / f"{n}.json").exists():
+                seed, e = read_json(SEEDS / f"{n}.json"), entries.get(n, {})
+                if (seed.get("issue"), seed.get("dataset_commit"), seed.get("workflow_run_id")) == \
+                        (n, e.get("dataset_commit"), str(e.get("workflow_run_id"))):
+                    text = seeds[path] = _dump(seed)
+            if text is not None:
+                try:
+                    c = json.loads(text)
+                    open_targets.check_credits(c)
+                    credits.append(c)
+                except (ValueError, open_targets.CreditError, KeyError, TypeError):
+                    continue
+        sha = _hf.resolve("main")
+        release = _hf.task_targets(sha)
+        version = _hf.current_version(sha) or board.get("latest_bench_version", "")
+        prior = json.loads(merged[OPEN_TARGETS]) if merged.get(OPEN_TARGETS) else None
+        return open_targets.compute(release, credits, version, sha, _hf.changelog(sha), prior, now), seeds
+    except Exception as e:  # noqa: BLE001 - B4: the board is never held back by the open-targets list
+        summary(f"Open targets not recomputed ({e.__class__.__name__}: {str(e)[:200]}); the previous list stays.")
+        return None, {}
+
+
+def sync_board(gh: GitHub, set_entry: tuple[int, str | None] | None, current: str, now: str,
+               credit: dict | None = None) -> dict:
     """Apply one entry change, drop withdrawn entries, re-render, commit. Retries a lost race."""
     gone = withdrawn(gh)
     last = None
@@ -158,20 +217,35 @@ def sync_board(gh: GitHub, set_entry: tuple[int, str | None] | None, current: st
             path = f"entries/{set_entry[0]}.json"
             if set_entry[1] is not None or path in files:
                 changes[path] = set_entry[1]
+            cpath = f"credits/{set_entry[0]}.json"
+            if set_entry[1] is not None and credit is not None:
+                changes[cpath] = _dump(credit)
+            elif cpath in files:
+                changes[cpath] = None                         # B3, B4: no stale credits from an earlier attempt
         for n in gone:                                                                   # B3
-            if f"entries/{n}.json" in files:
-                changes[f"entries/{n}.json"] = None
+            for p in (f"entries/{n}.json", f"credits/{n}.json"):
+                if p in files:
+                    changes[p] = None
         merged = {**files, **changes}
         entries = []
         for p, text in merged.items():
-            if text is not None:
+            if text is not None and p.startswith("entries/"):
                 try:
                     entries.append(json.loads(text))
                 except ValueError:
                     continue
         board = build_board(entries, gone, current, now)
-        changes["leaderboard.json"] = json.dumps(board, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
-        changes["LEADERBOARD.md"] = markdown(board)
+        ot, seeds = open_targets_update(merged, board, now)                              # B4
+        changes.update(seeds)
+        if ot is not None:
+            changes[OPEN_TARGETS] = _dump(ot)
+        else:
+            try:
+                ot = json.loads(merged[OPEN_TARGETS]) if merged.get(OPEN_TARGETS) else None
+            except ValueError:
+                ot = None
+        changes["leaderboard.json"] = _dump(board)
+        changes["LEADERBOARD.md"] = markdown(board, open_targets.block(ot))
         try:
             write_branch(gh, head, changes, "Update Eco-Lean Bench leaderboard")
             return board
@@ -233,8 +307,15 @@ def cmd_publish(gh: GitHub, event: dict, artifacts: Path, now: str) -> None:
                     comment(gh, issue, comments.failed(str(e), run_url()))
                 else:
                     set_entry = (issue, json.dumps(entry, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
-                    board = sync_board(gh, set_entry, current, now)
-                    comment(gh, issue, comments.result(entry, _hf.benchmark_listed()))
+                    credit = None
+                    try:                                                                 # B4, O1
+                        at = _hf.task_targets(entry["dataset_commit"])
+                        credit = open_targets.credits_from_results(
+                            entry, results, {c: open_targets.targets_by_task(r) for c, r in at.items()})
+                    except Exception as e:  # noqa: BLE001
+                        summary(f"No credit record for #{issue} ({e.__class__.__name__}: {str(e)[:200]}).")
+                    board = sync_board(gh, set_entry, current, now, credit)
+                    comment(gh, issue, comments.result(entry, _hf.benchmark_listed(), credit))
                     set_labels(gh, issue, ["elb-verified"], ["elb-rejected"])
                     summary(f"Published issue #{issue}: {len(board['entries'])} rows on the board.")
                     return

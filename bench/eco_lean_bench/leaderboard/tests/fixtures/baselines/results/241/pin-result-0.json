@@ -1,0 +1,54 @@
+{
+  "bench_version": "0.19.0",
+  "configs": {
+    "extracted": {
+      "authoritative": true,
+      "bench_version": "0.19.0",
+      "mode": "kernel",
+      "solved": 2,
+      "tasks": [
+        {
+          "depth": "substantial",
+          "failures": {
+            "conditional_conservation": "proof uses sorry or admit",
+            "conditional_conservation_core": "proof uses sorry or admit",
+            "data_bound_lemma_conditional": "proof uses sorry or admit",
+            "data_wall": "proof uses sorry or admit",
+            "decomposition_lemma_pointwise": "proof uses sorry or admit",
+            "ennreal_div_eq_div_mul_div": "proof uses sorry or admit",
+            "entropy_eq_zero_iff_indep_self": "proof uses sorry or admit",
+            "entropy_eq_zero_implies_mutualInformation_eq_zero": "proof uses sorry or admit",
+            "eventually_finite_entropy": "proof uses sorry or admit",
+            "indep_self_implies_indep_any": "proof uses sorry or admit",
+            "intelligence_bound": "proof uses sorry or admit",
+            "intelligence_rate_eq_product_eventually": "proof uses sorry or admit",
+            "learning_dissipation_link": "proof uses sorry or admit",
+            "limsup_decomposition": "proof uses sorry or admit",
+            "mutualInformation_eq_zero_iff_indep": "proof uses sorry or admit",
+            "mutualInformation_eq_zero_of_entropy_eq_zero": "proof uses sorry or admit",
+            "phase_transition_algebra": "proof uses sorry or admit",
+            "phase_transition_regimes": "proof uses sorry or admit",
+            "prediction1_rho_dependence": "proof uses sorry or admit",
+            "thermodynamic_bound_lemma": "proof uses sorry or admit"
+          },
+          "solved": 2,
+          "status": "scored",
+          "targets": 22,
+          "task_id": "ELB-X-IB"
+        }
+      ],
+      "tasks_sha256": "80b021aac3f2f58973cb0d5cc730dc64673435e1c75fc3f3454ed074e9fe7027"
+    }
+  },
+  "dataset_commit": "a53149efa1f6494fa97fcbb1b03516be3fc33090",
+  "errors": [],
+  "network_cut": true,
+  "pin": {
+    "mathlib_rev": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "schema": "eco-lean-bench-pin-result/1",
+  "scorer_sha256": "550802275dc3b8cacaf1a4e4b0f0471b926a28779bdd22657fb356a9ad3d98bd",
+  "workflow_run_id": "49232923764",
+  "workflow_run_url": "https://github.com/jdhart81/viridis-canon/actions/runs/49232923764"
+}

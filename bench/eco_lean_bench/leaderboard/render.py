@@ -12,6 +12,8 @@ R2  Ranked rows are the entries on the latest bench version, ordered by
     them, and marked with their version.
 R3  Every text a submitter typed is escaped before it reaches Markdown.
 R4  Both views link the submission form and the findings page (L11).
+R5  The open-targets block (open_targets.block) sits directly under the table; with no block the Markdown
+    is exactly what it was before the block existed, and the block never changes a row.
 """
 from __future__ import annotations
 
@@ -91,7 +93,8 @@ def frac(d) -> str:
     return f"{d['solved']}/{d['total']}" if d else "—"
 
 
-def markdown(board: dict) -> str:
+def markdown(board: dict, below_table: list[str] | None = None) -> str:
+    """LEADERBOARD.md. ``below_table``: lines put directly under the table (the open-targets block, R5)."""
     lines = [
         "# Eco-Lean Bench leaderboard",
         "",
@@ -118,6 +121,8 @@ def markdown(board: dict) -> str:
                 f"{frac(r['substantial'])} / {frac(r['elementary'])}", esc(r["k"]),
                 esc(r["training_cutoff"]), frac(r["solved_after_cutoff"]) + " |"]))
         lines.append("")
+    if below_table:                                                                          # R5
+        lines += [*below_table, ""]
     lines += [
         "Default solved counts theorems of the default (frozen) config; substantial / elementary splits it by "
         "certificate depth. Solved after cutoff counts solved theorems from tasks made public after the stated "

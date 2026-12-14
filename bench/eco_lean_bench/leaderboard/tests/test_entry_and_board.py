@@ -170,14 +170,23 @@ class HuggingFace(unittest.TestCase):
         self.assertIn("  value: 25.0\n", y)                     # 1/4
         self.assertIn(f"    revision: {SHA}\n", y)
         self.assertIn("    url: https://github.com/jdhart81/viridis-canon/issues/42\n", y)
+        self.assertIn("    name: Eco-Lean Bench verified run\n", y)
+        self.assertIn('  notes: "pass@k=8, Lean kernel + axiom audit, scored on v0.18.0"\n', y)
         self.assertEqual(y.count("- dataset:"), 2)
 
-    def test_snippet_only_for_hub_models_once_listed(self):
-        self.assertIn(".eval_results/eco-lean-bench.yaml", comments.result(self.hf_entry(), hf_listed=True))
-        self.assertNotIn(".eval_results", comments.result(self.hf_entry(), hf_listed=False))
-        for link in ("https://example.org", "https://huggingface.co/datasets/a/b", "https://huggingface.co/spaces/a/b",
-                     "https://huggingface.co/acme"):
-            self.assertNotIn(".eval_results", comments.result(self.hf_entry(link), hf_listed=True), link)
+    def test_snippet_in_every_verified_comment(self):
+        """B6: every verified result offers the file; the submitter opens the PR on their own model repo."""
+        for link in ("https://huggingface.co/acme/prover-7b", "https://example.org", "https://huggingface.co/datasets/a/b"):
+            for listed in (True, False):
+                body = comments.result(self.hf_entry(link), hf_listed=listed)
+                self.assertIn(".eval_results/eco-lean-bench.yaml", body)
+                self.assertIn("on your own model repo; this workflow never writes to any other repository", body)
+                self.assertEqual("once it lists Eco-Lean Bench as a benchmark" in body, not listed)
+        self.assertIn("[acme/prover-7b](https://huggingface.co/acme/prover-7b)",
+                      comments.result(self.hf_entry(), hf_listed=True))
+        self.assertNotIn("](https://huggingface.co/datasets/a/b)", comments.result(
+            self.hf_entry("https://huggingface.co/datasets/a/b"), hf_listed=True).split("```yaml")[0].split(
+            "Show this score")[1].split("\n")[0])
 
 
 class Links(unittest.TestCase):

@@ -1,0 +1,809 @@
+{
+  "bench_version": "0.19.0",
+  "configs": {
+    "extracted": {
+      "authoritative": true,
+      "bench_version": "0.19.0",
+      "mode": "kernel",
+      "solved": 25,
+      "tasks": [
+        {
+          "depth": "substantial",
+          "failures": {
+            "Viridis.EcoChain.DendriticCorridor.adjacency_multiplier_props": "proof uses sorry or admit",
+            "Viridis.EcoChain.DendriticCorridor.economic_dominance": "proof uses sorry or admit",
+            "Viridis.EcoChain.DendriticCorridor.iic_strict_mono_of_augment": "proof uses sorry or admit",
+            "Viridis.EcoChain.DendriticCorridor.recruitment_converges": "proof uses sorry or admit"
+          },
+          "solved": 3,
+          "status": "scored",
+          "targets": 7,
+          "task_id": "ELB-X-DENDRITIC"
+        },
+        {
+          "depth": "substantial",
+          "failures": {
+            "Viridis.Mender.FragmentationHysteresis.bit_halves_overshoot_below_saturation": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.bit_halving_fails_across_saturation": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.cycle_work_antitone_in_q": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.cycle_work_nonneg": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.cycle_work_pos_of_q_lt_one": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.cycle_work_zero_of_q_eq_one": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.dead_zone_buys_nothing": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.dead_zone_scales_as_one_over_q": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.dead_zone_strictAntiOn_q": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.debt_discontinuous_at_horizon": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.debt_nonneg_and_zero_iff_perfect": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.debt_strictAntiOn_q": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.fht_cycle_work_pos_witness": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.fht_nonvacuous": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.iopt_clipped_min_on_Icc": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.iopt_closed_form_is_global_min": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.istar_eq_log2_q1_over_q0": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.latent_heat_eq_debt_gap": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.latent_heat_pos_iff_template_loss": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.marginal_bit_eq_ln2_times_overshoot": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.mender_ib_ceiling_never_violated": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.multiplier_eq_one_over_q": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.pMin_diverges_at_horizon": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.pMin_sufficient_at_IB_rate": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.restoration_branch_le_degradation_branch": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.survey_race_requires_pMin": "proof uses sorry or admit",
+            "Viridis.Mender.FragmentationHysteresis.totalCost_convexOn": "proof uses sorry or admit"
+          },
+          "solved": 3,
+          "status": "scored",
+          "targets": 30,
+          "task_id": "ELB-X-FHT"
+        },
+        {
+          "depth": "substantial",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 8,
+          "task_id": "ELB-X-HDFM"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "NitrogenFixation.corollary1_haber_bosch": "proof uses sorry or admit",
+            "NitrogenFixation.corollary1_plasma_at_T4_cost": "proof uses sorry or admit",
+            "NitrogenFixation.invariant_I2_check": "proof uses sorry or admit",
+            "NitrogenFixation.invariant_I4_check": "proof uses sorry or admit",
+            "NitrogenFixation.theorem10_info_bound_structure": "proof uses sorry or admit",
+            "NitrogenFixation.theorem12_safe_range_high": "proof uses sorry or admit",
+            "NitrogenFixation.theorem12_safety_check": "proof uses sorry or admit",
+            "NitrogenFixation.theorem13_carbon_benefit": "proof uses sorry or admit",
+            "NitrogenFixation.theorem13_net_benefit_bounds": "proof uses sorry or admit",
+            "NitrogenFixation.theorem13_penalty_fraction": "proof uses sorry or admit",
+            "NitrogenFixation.theorem13_penalty_fraction_lower": "proof uses sorry or admit",
+            "NitrogenFixation.theorem1_min_energy_upper": "proof uses sorry or admit",
+            "NitrogenFixation.theorem2_enhancement_exponent_lower": "proof uses sorry or admit",
+            "NitrogenFixation.theorem2_enhancement_exponent_upper": "proof uses sorry or admit",
+            "NitrogenFixation.theorem4_annual_bounds": "proof uses sorry or admit",
+            "NitrogenFixation.theorem4_daily_bounds": "proof uses sorry or admit",
+            "NitrogenFixation.theorem4_energy_closure": "proof uses sorry or admit",
+            "NitrogenFixation.theorem4_hourly_bounds": "proof uses sorry or admit",
+            "NitrogenFixation.theorem4_rate_bounds": "proof uses sorry or admit",
+            "NitrogenFixation.theorem5_partition_sum": "proof uses sorry or admit",
+            "NitrogenFixation.theorem7_carbon_bounds": "proof uses sorry or admit",
+            "NitrogenFixation.theorem7_co2_bounds": "proof uses sorry or admit"
+          },
+          "solved": 19,
+          "status": "scored",
+          "targets": 41,
+          "task_id": "ELB-X-PLASMA"
+        }
+      ],
+      "tasks_sha256": "80b021aac3f2f58973cb0d5cc730dc64673435e1c75fc3f3454ed074e9fe7027"
+    },
+    "frozen": {
+      "authoritative": true,
+      "bench_version": "0.19.0",
+      "mode": "kernel",
+      "solved": 216,
+      "tasks": [
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.Run123.binary_kl_monotone_above_reference": "proof uses sorry or admit",
+            "Viridis.Run123.habitable_threshold_free_energy_floor": "proof uses sorry or admit",
+            "Viridis.Run123.kl_ge_binary_habitable_mass": "proof uses sorry or admit",
+            "Viridis.Run123.reference_shaped_conditionals_witness": "proof uses sorry or admit"
+          },
+          "solved": 3,
+          "status": "scored",
+          "targets": 7,
+          "task_id": "ELB-123"
+        },
+        {
+          "depth": "substantial",
+          "failures": {
+            "Viridis.Run124.PaperFormalization.equal_marginals_do_not_identify_reliability": "proof uses sorry or admit",
+            "Viridis.Run124.PaperFormalization.local_linear_budget_gain_le_best_ratio": "proof uses sorry or admit",
+            "Viridis.Run124.PaperFormalization.pivotal_probability_independent_of_own_probability": "proof uses sorry or admit",
+            "Viridis.Run124.PaperFormalization.reliability_derivative_eq_pivotal_probability": "proof uses sorry or admit",
+            "Viridis.Run124.PaperFormalization.series_parallel_mixed_difference_signs": "proof uses sorry or admit",
+            "Viridis.Run124.PaperFormalization.witness_C1": "proof uses sorry or admit",
+            "Viridis.Run124.PaperFormalization.witness_C2": "proof uses sorry or admit",
+            "Viridis.Run124.PaperFormalization.witness_C3": "proof uses sorry or admit"
+          },
+          "solved": 1,
+          "status": "scored",
+          "targets": 9,
+          "task_id": "ELB-124"
+        },
+        {
+          "depth": "substantial",
+          "failures": {
+            "Viridis.Run125.PaperFormalization.directional_gain_bounds": "proof uses sorry or admit",
+            "Viridis.Run125.PaperFormalization.isotropic_rank_fraction": "proof uses sorry or admit",
+            "Viridis.Run125.PaperFormalization.rank_deficient_unit_gain": "proof uses sorry or admit",
+            "Viridis.Run125.PaperFormalization.top_subspace_mean_cost": "proof uses sorry or admit",
+            "Viridis.Run125.PaperFormalization.worstcase_deadline": "proof uses sorry or admit"
+          },
+          "solved": 1,
+          "status": "scored",
+          "targets": 6,
+          "task_id": "ELB-125"
+        },
+        {
+          "depth": "substantial",
+          "failures": {
+            "Viridis.Run126.PaperFormalization.capacity_ceiling_slack_decomposition": "proof uses sorry or admit",
+            "Viridis.Run126.PaperFormalization.erasure_family_tightness": "proof uses sorry or admit",
+            "Viridis.Run126.PaperFormalization.forbidden_proxy_capacity_ceiling": "proof uses sorry or admit",
+            "Viridis.Run126.PaperFormalization.perfect_invariance_target_proxy_collapse": "proof uses sorry or admit"
+          },
+          "solved": 1,
+          "status": "scored",
+          "targets": 5,
+          "task_id": "ELB-126"
+        },
+        {
+          "depth": "substantial",
+          "failures": {
+            "Viridis.Run127.PaperFormalization.capacity_reserve_fraction_eq": "proof uses sorry or admit",
+            "Viridis.Run127.PaperFormalization.mean_only_plugin_arbitrarily_unsafe": "proof uses sorry or admit",
+            "Viridis.Run127.PaperFormalization.positive_floor_sharp_two_point_counterexample": "proof uses sorry or admit",
+            "Viridis.Run127.PaperFormalization.precautionary_rate_le_violation_budget": "proof uses sorry or admit"
+          },
+          "solved": 1,
+          "status": "scored",
+          "targets": 5,
+          "task_id": "ELB-127"
+        },
+        {
+          "depth": "substantial",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 5,
+          "task_id": "ELB-128"
+        },
+        {
+          "depth": "substantial",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 4,
+          "task_id": "ELB-129"
+        },
+        {
+          "depth": "substantial",
+          "failures": {
+            "Viridis.Run130.capacity_outside_active_bottleneck_irrelevant": "proof uses sorry or admit",
+            "Viridis.Run130.seed_routing_common_fraction_eq_min_cut_ratio": "proof uses sorry or admit"
+          },
+          "solved": 2,
+          "status": "scored",
+          "targets": 4,
+          "task_id": "ELB-130"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.Cognition.CognitiveSwitchingHysteresis.bias_translation": "proof uses sorry or admit"
+          },
+          "solved": 4,
+          "status": "scored",
+          "targets": 5,
+          "task_id": "ELB-131"
+        },
+        {
+          "depth": "substantial",
+          "failures": {
+            "Viridis.DScore.WeightCharter.strict_rank_stability": "proof uses sorry or admit",
+            "Viridis.DScore.WeightCharter.tv_range_certificate": "proof uses sorry or admit",
+            "Viridis.DScore.WeightCharter.unrestricted_simplex_optimum": "proof uses sorry or admit",
+            "Viridis.DScore.WeightCharter.unrestricted_simplex_optimum_counterexample": "proof uses sorry or admit",
+            "Viridis.DScore.WeightCharter.unrestricted_simplex_optimum_max": "proof uses sorry or admit"
+          },
+          "solved": 1,
+          "status": "scored",
+          "targets": 6,
+          "task_id": "ELB-132"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 6,
+          "status": "scored",
+          "targets": 6,
+          "task_id": "ELB-133"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.Applications.SufficientSanitization.approximate_sufficiency_loss_bound": "proof uses sorry or admit",
+            "Viridis.Applications.SufficientSanitization.exact_sufficiency_preserves_relevance": "proof uses sorry or admit"
+          },
+          "solved": 3,
+          "status": "scored",
+          "targets": 5,
+          "task_id": "ELB-135"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.EntropyLearning.RetentionFloor.floor_requirement": "proof uses sorry or admit",
+            "Viridis.EntropyLearning.RetentionFloor.retention_floor_unique": "proof uses sorry or admit",
+            "Viridis.EntropyLearning.RetentionFloor.retention_floor_unique_as_frozen_is_false": "proof uses sorry or admit",
+            "Viridis.EntropyLearning.RetentionFloor.retention_floor_upper_bound": "proof uses sorry or admit",
+            "Viridis.EntropyLearning.RetentionFloor.retention_floor_upper_bound_as_frozen_is_false": "proof uses sorry or admit"
+          },
+          "solved": 3,
+          "status": "scored",
+          "targets": 8,
+          "task_id": "ELB-136"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 9,
+          "task_id": "ELB-137"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.GaianSystems.AlignmentCone.aggregate_residual_bound": "proof uses sorry or admit",
+            "Viridis.GaianSystems.AlignmentCone.alignment_floor_of_residual_bound": "proof uses sorry or admit",
+            "Viridis.GaianSystems.AlignmentCone.cancellation_gives_perfect_alignment": "proof uses sorry or admit",
+            "Viridis.GaianSystems.AlignmentCone.common_cone_closed_under_weighted_sum": "proof uses sorry or admit",
+            "Viridis.GaianSystems.AlignmentCone.gaian_alignment_nonvacuous": "proof uses sorry or admit",
+            "Viridis.GaianSystems.AlignmentCone.uniform_cone_alignment_floor": "proof uses sorry or admit"
+          },
+          "solved": 2,
+          "status": "scored",
+          "targets": 8,
+          "task_id": "ELB-138"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.interior_stationarity": "proof uses sorry or admit"
+          },
+          "solved": 5,
+          "status": "scored",
+          "targets": 6,
+          "task_id": "ELB-139"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.Ecoterraforming.StewardshipOptionReserve.reserve_bound_iff": "proof uses sorry or admit"
+          },
+          "solved": 5,
+          "status": "scored",
+          "targets": 6,
+          "task_id": "ELB-140"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.IntelligenceBound.DutyCycleLedger.aggregate_information_ceiling": "proof uses sorry or admit"
+          },
+          "solved": 5,
+          "status": "scored",
+          "targets": 6,
+          "task_id": "ELB-147"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.Monitoring.FreshnessReserve.capacity_shortfall_positive": "proof uses sorry or admit",
+            "Viridis.Monitoring.FreshnessReserve.freshness_capacity_equiv": "proof uses sorry or admit",
+            "Viridis.Monitoring.FreshnessReserve.nominal_capacity_exact": "proof uses sorry or admit",
+            "Viridis.Monitoring.FreshnessReserve.reserve_capacity_sufficient": "proof uses sorry or admit"
+          },
+          "solved": 2,
+          "status": "scored",
+          "targets": 6,
+          "task_id": "ELB-148"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 6,
+          "status": "scored",
+          "targets": 6,
+          "task_id": "ELB-149"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.ThermodynamicEconomics.DualPriceAlignment.two_project_gap_identity": "proof uses sorry or admit",
+            "Viridis.ThermodynamicEconomics.DualPriceAlignment.valuation_gap_abs": "proof uses sorry or admit"
+          },
+          "solved": 4,
+          "status": "scored",
+          "targets": 6,
+          "task_id": "ELB-150"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 7,
+          "status": "scored",
+          "targets": 7,
+          "task_id": "ELB-151"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.HDFM.TwoRouteStewardship.balanced_bottleneck_maximal": "proof uses sorry or admit",
+            "Viridis.HDFM.TwoRouteStewardship.bottleneck_deficit_left": "proof uses sorry or admit",
+            "Viridis.HDFM.TwoRouteStewardship.bottleneck_deficit_right": "proof uses sorry or admit",
+            "Viridis.HDFM.TwoRouteStewardship.left_bottleneck": "proof uses sorry or admit",
+            "Viridis.HDFM.TwoRouteStewardship.nonmidpoint_balance_witness": "proof uses sorry or admit",
+            "Viridis.HDFM.TwoRouteStewardship.right_bottleneck": "proof uses sorry or admit"
+          },
+          "solved": 2,
+          "status": "scored",
+          "targets": 8,
+          "task_id": "ELB-152"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.GaianSystems.ReciprocalRescue.equilibrium_balance_b": "proof uses sorry or admit",
+            "Viridis.GaianSystems.ReciprocalRescue.no_two_decliner_positive_equilibrium": "proof uses sorry or admit",
+            "Viridis.GaianSystems.ReciprocalRescue.one_sided_rescue_window": "proof uses sorry or admit",
+            "Viridis.GaianSystems.ReciprocalRescue.positive_equilibrium_of_positive_numerators": "proof uses sorry or admit",
+            "Viridis.GaianSystems.ReciprocalRescue.reciprocal_rescue_witness": "proof uses sorry or admit"
+          },
+          "solved": 2,
+          "status": "scored",
+          "targets": 7,
+          "task_id": "ELB-153"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 8,
+          "status": "scored",
+          "targets": 8,
+          "task_id": "ELB-154"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 8,
+          "status": "scored",
+          "targets": 8,
+          "task_id": "ELB-155"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 9,
+          "status": "scored",
+          "targets": 9,
+          "task_id": "ELB-156"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.IntelligenceBound.SymbioticTransferThreshold.cooperation_gain_identity": "proof uses sorry or admit",
+            "Viridis.IntelligenceBound.SymbioticTransferThreshold.coordination_cost_negative_control": "proof uses sorry or admit",
+            "Viridis.IntelligenceBound.SymbioticTransferThreshold.nonnegative_bottleneck_iff": "proof uses sorry or admit",
+            "Viridis.IntelligenceBound.SymbioticTransferThreshold.positive_gain_iff": "proof uses sorry or admit",
+            "Viridis.IntelligenceBound.SymbioticTransferThreshold.transfer_efficiency_monotone": "proof uses sorry or admit"
+          },
+          "solved": 5,
+          "status": "scored",
+          "targets": 10,
+          "task_id": "ELB-157"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 9,
+          "status": "scored",
+          "targets": 9,
+          "task_id": "ELB-158"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 11,
+          "status": "scored",
+          "targets": 11,
+          "task_id": "ELB-159"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.DScore.StewardshipUncertaintyReserve.stewardship_floor_sound": "proof uses sorry or admit"
+          },
+          "solved": 9,
+          "status": "scored",
+          "targets": 10,
+          "task_id": "ELB-160"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 9,
+          "status": "scored",
+          "targets": 9,
+          "task_id": "ELB-161"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 8,
+          "status": "scored",
+          "targets": 8,
+          "task_id": "ELB-162"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.Ecoterraforming.UsefulDissipatedWork.target_floor_witness": "proof uses sorry or admit",
+            "Viridis.Ecoterraforming.UsefulDissipatedWork.target_requires_supply": "proof uses sorry or admit"
+          },
+          "solved": 7,
+          "status": "scored",
+          "targets": 9,
+          "task_id": "ELB-163"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 9,
+          "status": "scored",
+          "targets": 9,
+          "task_id": "ELB-164"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 7,
+          "status": "scored",
+          "targets": 7,
+          "task_id": "ELB-165"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 4,
+          "status": "scored",
+          "targets": 4,
+          "task_id": "ELB-166"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 8,
+          "status": "scored",
+          "targets": 8,
+          "task_id": "ELB-169"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 4,
+          "status": "scored",
+          "targets": 4,
+          "task_id": "ELB-171"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 4,
+          "status": "scored",
+          "targets": 4,
+          "task_id": "ELB-172"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 6,
+          "status": "scored",
+          "targets": 6,
+          "task_id": "ELB-173"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 5,
+          "status": "scored",
+          "targets": 5,
+          "task_id": "ELB-174"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 5,
+          "status": "scored",
+          "targets": 5,
+          "task_id": "ELB-175"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.EntropyLearning.ReciprocalDistillationAccounting.mutual_objective_ge_baseline": "proof uses sorry or admit"
+          },
+          "solved": 5,
+          "status": "scored",
+          "targets": 6,
+          "task_id": "ELB-176"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.IntelligenceCapacity.FixedOverheadEnergy.capacity_quotient_bound": "proof uses sorry or admit",
+            "Viridis.IntelligenceCapacity.FixedOverheadEnergy.residual_budget_monotone": "proof uses sorry or admit"
+          },
+          "solved": 5,
+          "status": "scored",
+          "targets": 7,
+          "task_id": "ELB-178"
+        },
+        {
+          "depth": "substantial",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P1-BitQuad"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P1-Insertion"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P2-Afforestation"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P2-CarbonContinuity"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P2-Harmonization"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P2-Restoration"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P3-LoopMassBalance"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P5-UnrestrictedBoundFalse"
+        },
+        {
+          "depth": "elementary",
+          "failures": {
+            "Viridis.AIWavefunctionCollapse.SymbioticAgreement.competent_agreement_not_worse": "proof uses sorry or admit",
+            "Viridis.AIWavefunctionCollapse.SymbioticAgreement.competent_interior_strict_gain": "proof uses sorry or admit"
+          },
+          "solved": 5,
+          "status": "scored",
+          "targets": 7,
+          "task_id": "ELB-145"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P3-CascadedRecovery"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P1-Bridge"
+        },
+        {
+          "depth": "substantial",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P2-Tempo"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P3-CyclicSymbiosis"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P3-RecoveryWorkFloor"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P5-CompensationUnderCeiling"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P6-MinimalNetwork"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P6-SingleFailureRobust"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P6-SerialParallel"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P7-HabitatThreshold"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P10-InventoryPartition"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P9-SoilTurnover"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P11-WaterBalance"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P8-LandEquivalentRatio"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P12-StoichiometricCeiling"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P29-LikeForLikeCover"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P29-StandingRatchet"
+        },
+        {
+          "depth": "elementary",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P2-DecisionInformationCapacity"
+        },
+        {
+          "depth": "substantial",
+          "failures": {},
+          "solved": 0,
+          "status": "not attempted",
+          "targets": 1,
+          "task_id": "ELB-E-P29-KindSeparatedCover"
+        }
+      ],
+      "tasks_sha256": "7a6046e28c7b34235326f50c454fabea64b17f179a7c2d566c5a8d7b99272f29"
+    }
+  },
+  "dataset_commit": "a53149efa1f6494fa97fcbb1b03516be3fc33090",
+  "errors": [],
+  "network_cut": true,
+  "pin": {
+    "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+    "toolchain": "leanprover/lean4:v4.28.0"
+  },
+  "schema": "eco-lean-bench-pin-result/1",
+  "scorer_sha256": "550802275dc3b8cacaf1a4e4b0f0471b926a28779bdd22657fb356a9ad3d98bd",
+  "workflow_run_id": "49232923764",
+  "workflow_run_url": "https://github.com/jdhart81/viridis-canon/actions/runs/49232923764"
+}

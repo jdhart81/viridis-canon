@@ -129,7 +129,8 @@ class GateOnTheDataset(unittest.TestCase):
                 ref = (self.refs / "out" / f"{t['task_id']}.lean").read_text(encoding="utf-8")
                 self.assertEqual(gate.gate_file(t, ref, self.lt, self.sc.FORBIDDEN_TOKENS), [])
                 n += 1
-        self.assertEqual(n, 77)
+        m = json.loads((self.elb / "data" / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(n, sum(m["configs"][c]["counts"]["tasks"] for c in ("frozen", "extracted")))
 
     def test_challenges_pass(self):
         for t in self.tasks():
@@ -139,7 +140,10 @@ class GateOnTheDataset(unittest.TestCase):
     def test_probe_fixture_passes(self):
         out = Path(tempfile.mkdtemp(prefix="elb-probe-"))
         exp = make_probe_fixture.build(self.elb, out)
-        self.assertEqual(exp, {"frozen": {"solved": 20, "total": 339}, "extracted": {"solved": 3, "total": 108}})
+        totals = {c: sum(len(t["targets"]) for t in self.tasks() if t["config"] == c) for c in ("frozen", "extracted")}
+        # L12: the probe's solved counts are fixed; the totals follow the release (339 at 0.18.0, 341 at 0.20.0).
+        self.assertEqual(exp, {"frozen": {"solved": 20, "total": totals["frozen"]},
+                               "extracted": {"solved": 3, "total": totals["extracted"]}})
         tasks = {t["task_id"]: t for t in self.tasks()}
         for p in sorted(out.rglob("*.lean")):
             with self.subTest(file=p.name):

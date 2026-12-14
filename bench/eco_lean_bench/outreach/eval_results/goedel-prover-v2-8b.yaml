@@ -1,0 +1,18 @@
+- dataset:
+    id: viridis-research/eco-lean-bench
+    task_id: frozen
+    revision: a53149efa1f6494fa97fcbb1b03516be3fc33090
+  value: 70.9
+  source:
+    url: https://github.com/jdhart81/viridis-canon/issues/242
+    name: Eco-Lean Bench verified run
+  notes: "pass@k=8, Lean kernel + axiom audit, scored on v0.19.0"
+- dataset:
+    id: viridis-research/eco-lean-bench
+    task_id: extracted
+    revision: a53149efa1f6494fa97fcbb1b03516be3fc33090
+  value: 36.1
+  source:
+    url: https://github.com/jdhart81/viridis-canon/issues/242
+    name: Eco-Lean Bench verified run
+  notes: "pass@k=8, Lean kernel + axiom audit, scored on v0.19.0"

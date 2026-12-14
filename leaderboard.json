@@ -22,10 +22,10 @@
       "issue": 242,
       "issue_url": "https://github.com/jdhart81/viridis-canon/issues/242",
       "k": 8,
-      "latest_version": true,
+      "latest_version": false,
       "model_link": "https://huggingface.co/Goedel-LM/Goedel-Prover-V2-8B",
       "paper_link": "https://huggingface.co/datasets/jdhart81/eco-lean-bench-baselines",
-      "rank": 1,
+      "rank": null,
       "solved_after_cutoff": null,
       "submitter_type": "other",
       "substantial": {
@@ -56,10 +56,10 @@
       "issue": 243,
       "issue_url": "https://github.com/jdhart81/viridis-canon/issues/243",
       "k": 8,
-      "latest_version": true,
+      "latest_version": false,
       "model_link": "https://huggingface.co/project-numina/Kimina-Prover-Distill-8B",
       "paper_link": "https://huggingface.co/datasets/jdhart81/eco-lean-bench-baselines",
-      "rank": 2,
+      "rank": null,
       "solved_after_cutoff": null,
       "submitter_type": "other",
       "substantial": {
@@ -90,10 +90,10 @@
       "issue": 241,
       "issue_url": "https://github.com/jdhart81/viridis-canon/issues/241",
       "k": 8,
-      "latest_version": true,
+      "latest_version": false,
       "model_link": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-7B",
       "paper_link": "https://huggingface.co/datasets/jdhart81/eco-lean-bench-baselines",
-      "rank": 3,
+      "rank": null,
       "solved_after_cutoff": null,
       "submitter_type": "other",
       "substantial": {
@@ -141,7 +141,7 @@
   ],
   "findings_url": "https://viridisconservation.com/findings?utm_source=github&utm_medium=leaderboard&utm_campaign=eco-lean-bench",
   "form_url": "https://github.com/jdhart81/viridis-canon/issues/new?template=eco-lean-bench-submission.yml",
-  "generated_at": "2026-12-14T08:32:08Z",
-  "latest_bench_version": "0.19.0",
+  "generated_at": "2026-12-14T23:40:06Z",
+  "latest_bench_version": "0.20.0",
   "schema": "eco-lean-bench-leaderboard/1"
 }

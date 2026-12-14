@@ -8,6 +8,40 @@
       "dataset_commit": "a53149efa1f6494fa97fcbb1b03516be3fc33090",
       "date": "2026-12-14",
       "elementary": {
+        "solved": 237,
+        "total": 293
+      },
+      "extracted": {
+        "solved": 39,
+        "total": 108
+      },
+      "frozen": {
+        "solved": 241,
+        "total": 340
+      },
+      "issue": 242,
+      "issue_url": "https://github.com/jdhart81/viridis-canon/issues/242",
+      "k": 8,
+      "latest_version": true,
+      "model_link": "https://huggingface.co/Goedel-LM/Goedel-Prover-V2-8B",
+      "paper_link": "https://huggingface.co/datasets/jdhart81/eco-lean-bench-baselines",
+      "rank": 1,
+      "solved_after_cutoff": null,
+      "submitter_type": "other",
+      "substantial": {
+        "solved": 4,
+        "total": 47
+      },
+      "system": "Goedel-Prover-V2-8B (baseline, pass@8)",
+      "training_cutoff": "unknown",
+      "workflow_run_url": "https://github.com/jdhart81/viridis-canon/actions/runs/49232923917"
+    },
+    {
+      "affiliation": "Viridis Research",
+      "bench_version": "0.19.0",
+      "dataset_commit": "a53149efa1f6494fa97fcbb1b03516be3fc33090",
+      "date": "2026-12-14",
+      "elementary": {
         "solved": 209,
         "total": 293
       },
@@ -25,7 +59,7 @@
       "latest_version": true,
       "model_link": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-7B",
       "paper_link": "https://huggingface.co/datasets/jdhart81/eco-lean-bench-baselines",
-      "rank": 1,
+      "rank": 2,
       "solved_after_cutoff": null,
       "submitter_type": "other",
       "substantial": {
@@ -73,7 +107,7 @@
   ],
   "findings_url": "https://viridisconservation.com/findings?utm_source=github&utm_medium=leaderboard&utm_campaign=eco-lean-bench",
   "form_url": "https://github.com/jdhart81/viridis-canon/issues/new?template=eco-lean-bench-submission.yml",
-  "generated_at": "2026-12-14T07:19:02Z",
+  "generated_at": "2026-12-14T07:28:47Z",
   "latest_bench_version": "0.19.0",
   "schema": "eco-lean-bench-leaderboard/1"
 }

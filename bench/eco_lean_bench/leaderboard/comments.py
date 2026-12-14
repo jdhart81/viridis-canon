@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _common import (BOARD_URL, CONTACT, DATASET, FINDINGS_URL, FORM_URL, LIMIT_MARK,  # noqa: E402
                      MAX_ATTEMPTS, RESULT_MARK, STARTED_MARK)
+import eval_results  # noqa: E402
 from render import esc, frac  # noqa: E402
 
 FOOTER = (f"\n\n---\nWhat Viridis Research is finding with these theorems: {FINDINGS_URL}\n"
@@ -53,31 +54,11 @@ def failed(why: str, run_url: str) -> str:
 
 
 HF_MODEL = re.compile(r"^https://huggingface\.co/([A-Za-z0-9][\w.-]*/[\w.-]+)/?$")
-HF_TASKS = {"frozen": "frozen", "extracted": "extracted"}      # dataset eval.yaml task ids
 
 
-def eval_results_yaml(entry: dict) -> str:
-    """The `.eval_results/eco-lean-bench.yaml` for the submitter's Hugging Face model repo (Community Evals).
-    Value: percent of target theorems the kernel accepted. Only verified numbers from this run are used."""
-    lines = []
-    for cfg, task in HF_TASKS.items():
-        c = entry["configs"].get(cfg)
-        if not c:
-            continue
-        pct = round(100.0 * c["solved"] / c["total"], 2) if c["total"] else 0.0
-        lines += [
-            "- dataset:",
-            f"    id: {DATASET}",
-            f"    task_id: {task}",
-            f"    revision: {entry['dataset_commit']}",
-            f"  value: {pct}",
-            f'  date: "{entry["date"]}"',
-            "  source:",
-            f"    url: {entry['issue_url']}",
-            "    name: Eco-Lean Bench leaderboard (kernel-checked)",
-            f'  notes: "{c["solved"]}/{c["total"]} theorems, k={entry.get("k") or "?"}, bench {entry["bench_version"]}"',
-        ]
-    return "\n".join(lines) + "\n"
+def eval_results_yaml(entry: dict, credits: dict | None = None) -> str:
+    """The `.eval_results/eco-lean-bench.yaml` for the submitter's own Hugging Face model repo (eval_results.py, V1-V3)."""
+    return eval_results.yaml_text(entry, credits)
 
 
 def hf_model(entry: dict) -> str | None:
@@ -87,7 +68,7 @@ def hf_model(entry: dict) -> str | None:
     return m.group(1)
 
 
-def result(entry: dict, hf_listed: bool = False) -> str:
+def result(entry: dict, hf_listed: bool = False, credits: dict | None = None) -> str:
     fz = entry["configs"]["frozen"]
     ex = entry["configs"].get("extracted")
     bd = fz.get("by_depth", {})
@@ -107,18 +88,24 @@ def result(entry: dict, hf_listed: bool = False) -> str:
         "",
         f"The row is on the [leaderboard]({BOARD_URL}). To take it down, ask here and a maintainer adds the `elb-withdrawn` label.",
     ]
-    model = hf_model(entry)
-    if model and hf_listed:
+    try:
+        snippet = eval_results_yaml(entry, credits)
+    except (ValueError, KeyError):
+        snippet = ""
+    if snippet:
+        model = hf_model(entry)
+        where = f"[{model}](https://huggingface.co/{model})" if model else "your model's repository on the Hub"
         lines += [
             "",
-            f"**On Hugging Face:** add this as `.eval_results/eco-lean-bench.yaml` in [{model}](https://huggingface.co/{model}) "
-            f"(or open a pull request there with it) and the score shows on the model page and on the "
-            f"[benchmark's leaderboard](https://huggingface.co/datasets/{DATASET}).",
-            "",
-            "```yaml",
-            eval_results_yaml(entry).rstrip("\n"),
-            "```",
+            f"**Show this score on Hugging Face.** Open a pull request on {where} that adds the file below as "
+            f"`{eval_results.FILE}`. You open that pull request on your own model repo; this workflow never writes "
+            f"to any other repository.",
         ]
+        if not hf_listed:
+            lines += ["", "The Hub shows the score on the model page and the "
+                          f"[benchmark leaderboard](https://huggingface.co/datasets/{DATASET}) once it lists "
+                          "Eco-Lean Bench as a benchmark; until then the file has no effect."]
+        lines += ["", "```yaml", snippet.rstrip("\n"), "```"]
     return _with_footer("\n".join(lines))
 
 

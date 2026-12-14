@@ -77,3 +77,23 @@ def benchmark_listed() -> bool:
         return any(str(t).startswith("benchmark:") for t in tags)
     except Exception:  # noqa: BLE001
         return False
+
+
+def task_targets(sha: str) -> dict[str, list[dict]]:
+    """{scorer config: task rows} of data/tasks.jsonl and data/extracted.jsonl at dataset commit ``sha``.
+    Raises on any failure; callers decide what a missing task list means."""
+    if not SHA_RE.match(sha):
+        raise ValueError("task_targets needs a full commit SHA")
+    out = {}
+    for cfg, name in (("frozen", "tasks.jsonl"), ("extracted", "extracted.jsonl")):
+        text = _get(FILES + sha + "/data/" + name, timeout=120).decode("utf-8")
+        out[cfg] = [json.loads(l) for l in text.splitlines() if l.strip()]
+    return out
+
+
+def changelog(sha: str) -> str:
+    """CHANGELOG.md at ``sha`` ("" when it cannot be read)."""
+    try:
+        return _get(FILES + sha + "/CHANGELOG.md", timeout=60).decode("utf-8")
+    except Exception:  # noqa: BLE001
+        return ""

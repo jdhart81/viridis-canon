@@ -1,0 +1,141 @@
+{
+  "affiliation": "Viridis Research",
+  "archive_sha256": {
+    "extracted": "cb0e3b435c99f80940971b7883eefa4b5cb357dae3f02c056bbb00c99bfc289b",
+    "frozen": "61d04d6a48572dde82ee6c105549edafcc6a28528e51986d79b31d847b37571d"
+  },
+  "bench_version": "0.18.0",
+  "configs": {
+    "extracted": {
+      "by_depth": {
+        "elementary": {
+          "solved": 3,
+          "total": 41
+        },
+        "substantial": {
+          "solved": 0,
+          "total": 67
+        }
+      },
+      "solved": 3,
+      "tasks_solved": {
+        "ELB-X-DENDRITIC": 0,
+        "ELB-X-FHT": 0,
+        "ELB-X-HDFM": 0,
+        "ELB-X-PLASMA": 3
+      },
+      "total": 108
+    },
+    "frozen": {
+      "by_depth": {
+        "elementary": {
+          "solved": 20,
+          "total": 293
+        },
+        "substantial": {
+          "solved": 0,
+          "total": 46
+        }
+      },
+      "solved": 20,
+      "tasks_solved": {
+        "ELB-123": 1,
+        "ELB-124": 0,
+        "ELB-125": 0,
+        "ELB-126": 0,
+        "ELB-127": 0,
+        "ELB-128": 0,
+        "ELB-129": 0,
+        "ELB-130": 0,
+        "ELB-131": 0,
+        "ELB-132": 0,
+        "ELB-133": 1,
+        "ELB-135": 0,
+        "ELB-136": 0,
+        "ELB-137": 1,
+        "ELB-138": 1,
+        "ELB-139": 0,
+        "ELB-140": 0,
+        "ELB-145": 1,
+        "ELB-147": 0,
+        "ELB-148": 0,
+        "ELB-149": 0,
+        "ELB-150": 0,
+        "ELB-151": 0,
+        "ELB-152": 0,
+        "ELB-153": 0,
+        "ELB-154": 0,
+        "ELB-155": 1,
+        "ELB-156": 1,
+        "ELB-157": 0,
+        "ELB-158": 1,
+        "ELB-159": 0,
+        "ELB-160": 0,
+        "ELB-161": 0,
+        "ELB-162": 0,
+        "ELB-163": 0,
+        "ELB-164": 0,
+        "ELB-165": 1,
+        "ELB-166": 1,
+        "ELB-169": 0,
+        "ELB-171": 1,
+        "ELB-172": 1,
+        "ELB-173": 3,
+        "ELB-174": 4,
+        "ELB-175": 0,
+        "ELB-176": 0,
+        "ELB-178": 1,
+        "ELB-E-P1-BitQuad": 0,
+        "ELB-E-P1-Bridge": 0,
+        "ELB-E-P1-Insertion": 0,
+        "ELB-E-P10-InventoryPartition": 0,
+        "ELB-E-P11-WaterBalance": 0,
+        "ELB-E-P12-StoichiometricCeiling": 0,
+        "ELB-E-P2-Afforestation": 0,
+        "ELB-E-P2-CarbonContinuity": 0,
+        "ELB-E-P2-DecisionInformationCapacity": 0,
+        "ELB-E-P2-Harmonization": 0,
+        "ELB-E-P2-Restoration": 0,
+        "ELB-E-P2-Tempo": 0,
+        "ELB-E-P29-LikeForLikeCover": 0,
+        "ELB-E-P29-StandingRatchet": 0,
+        "ELB-E-P3-CascadedRecovery": 0,
+        "ELB-E-P3-CyclicSymbiosis": 0,
+        "ELB-E-P3-LoopMassBalance": 0,
+        "ELB-E-P3-RecoveryWorkFloor": 0,
+        "ELB-E-P5-CompensationUnderCeiling": 0,
+        "ELB-E-P5-UnrestrictedBoundFalse": 0,
+        "ELB-E-P6-MinimalNetwork": 0,
+        "ELB-E-P6-SerialParallel": 0,
+        "ELB-E-P6-SingleFailureRobust": 0,
+        "ELB-E-P7-HabitatThreshold": 0,
+        "ELB-E-P8-LandEquivalentRatio": 0,
+        "ELB-E-P9-SoilTurnover": 0
+      },
+      "total": 339
+    }
+  },
+  "dataset_commit": "4b247309bb059023e2ff73ade1b4de188255d75b",
+  "dataset_revision": "main",
+  "date": "2026-12-13",
+  "issue": 238,
+  "issue_url": "https://github.com/jdhart81/viridis-canon/issues/238",
+  "k": 1,
+  "model_link": "https://github.com/jdhart81/viridis-canon/blob/main/bench/eco_lean_bench/leaderboard/make_probe_fixture.py",
+  "paper_link": "",
+  "pins": [
+    "leanprover/lean4:v4.28.0 / 8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+  ],
+  "schema": "eco-lean-bench-leaderboard-entry/1",
+  "scorer_sha256": "e5f49a3837dd5b20e29b3428dc3e6a0ba737f9debf2d821237901e968049b1db",
+  "solved_after_cutoff": null,
+  "submitter_type": "other",
+  "system": "One-tactic probe (baseline)",
+  "tasks_sha256": {
+    "extracted": "80b021aac3f2f58973cb0d5cc730dc64673435e1c75fc3f3454ed074e9fe7027",
+    "frozen": "8b682701c0d173fc1fc21bd5a76a47c0eb7d689a962b849f518eca6069ef49dc"
+  },
+  "training_cutoff": "unknown",
+  "workflow_run_id": "49145870529",
+  "workflow_run_url": "https://github.com/jdhart81/viridis-canon/actions/runs/49145870529"
+}

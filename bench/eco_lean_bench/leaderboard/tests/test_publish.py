@@ -128,6 +128,14 @@ class Publish(unittest.TestCase):
         self.listed.start()
         self.addCleanup(self.version.stop)
         self.addCleanup(self.listed.stop)
+        # Offline by default: no task lists, so no credit record and no open-targets list (B4 keeps the board).
+        for name in ("resolve", "task_targets"):
+            m = mock.patch.object(publish._hf, name, side_effect=OSError("offline in tests"))
+            m.start()
+            self.addCleanup(m.stop)
+        m = mock.patch.object(publish._hf, "changelog", return_value="")
+        m.start()
+        self.addCleanup(m.stop)
 
     def artifacts(self, rec, res):
         d = self.tmp / "a"

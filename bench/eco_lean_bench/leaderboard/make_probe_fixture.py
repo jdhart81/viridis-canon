@@ -8,8 +8,8 @@ challenge is copied with each target the probe closed proved by
 `by <tactic from the probe file>`; every other target stays `sorry`. Tasks
 whose probe closed nothing get no file (they would score 0 either way and only
 cost CI time). Output: <out>/frozen/*.lean and <out>/extracted/*.lean, plus
-<out>/expected.json with the probe's own counts (L12: 20/339 and 3/108 for
-bench 0.18.0). The fixture is generated at CI time and never committed (L10).
+<out>/expected.json with the probe's own counts (L12: 20 default and 3 extracted solved,
+since bench 0.18.0). The fixture is generated at CI time and never committed (L10).
 """
 from __future__ import annotations
 

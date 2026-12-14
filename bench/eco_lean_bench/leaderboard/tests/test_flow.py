@@ -92,11 +92,13 @@ class ProbeFlow(unittest.TestCase):
                 raw = score_pin.score_phase(json.loads((work / "state.json").read_text()))
                 results.append(score_pin.finish(state, raw, "99", "https://github.com/x/actions/runs/99"))
         entry = build_entry.build(rec, results, "99", "https://github.com/x/actions/runs/99", "2026-12-13")
-        self.assertEqual((entry["configs"]["frozen"]["solved"], entry["configs"]["frozen"]["total"]), (20, 339))
-        self.assertEqual((entry["configs"]["extracted"]["solved"], entry["configs"]["extracted"]["total"]), (3, 108))
+        total = {c: sum(m["target_count"] for m in rec["plan"]["tasks"][c].values()) for c in ("frozen", "extracted")}
+        self.assertEqual((entry["configs"]["frozen"]["solved"], entry["configs"]["frozen"]["total"]), (20, total["frozen"]))
+        self.assertEqual((entry["configs"]["extracted"]["solved"], entry["configs"]["extracted"]["total"]),
+                         (3, total["extracted"]))
         board = render.build_board([entry], set(), entry["bench_version"])
         self.assertEqual(board["entries"][0]["rank"], 1)
-        self.assertIn("20/339", render.markdown(board))
+        self.assertIn(f"20/{total['frozen']}", render.markdown(board))
 
 
 if __name__ == "__main__":

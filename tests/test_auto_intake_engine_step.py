@@ -30,6 +30,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STEP = ROOT / "tools" / "auto_intake" / "engine_step.sh"
 CRED = re.compile(r"TOKEN|SECRET|PASSWORD|API_KEY|PRIVATE_KEY|CREDENTIAL")
+# Every input the step reads from its environment. Base.setUp drops all of them from the copied
+# environment, so a test sees only what it sets itself: the nightly that runs these tests sets
+# AI_DECISIONS, and the copy once sent the I3 hold line to the engine's decision log instead of
+# the test's alert file (canon intake blocked 2026-12-14..15). EnvIsolation keeps this list
+# complete against the script.
+ENGINE_INPUTS = ("PHASE", "STEPS", "CANON", "CANON_REPO", "OS_REPO", "SITE_REPO", "SITE", "VIRIDISOS",
+                 "RESEARCH", "AI_IN", "AI_OUT", "AI_ALERTS", "AI_DECISIONS", "DRAFT", "SINCE",
+                 "STALL_HOURS", "NOW_EPOCH", "GIT_REMOTE_BASE", "DIGEST_WAIT", "DIGEST_POLL")
 
 FAKE_GH = r"""#!/usr/bin/env bash
 # Minimal gh stand-in: answers only what engine_step.sh asks.
@@ -142,8 +150,9 @@ class Base(unittest.TestCase):
                         PATH=f"{bindir}:{os.environ['PATH']}", FAKE_LOG=str(self.log),
                         GIT_REMOTE_BASE="file://" + str(self.tmp / "gh"), AI_ALERTS=str(self.alerts),
                         DIGEST_WAIT="0", DIGEST_POLL="1")
-        for k in ("PHASE", "STEPS", "SITE", "VIRIDISOS", "RESEARCH", "AI_IN", "AI_OUT"):
-            self.env.pop(k, None)
+        for k in ENGINE_INPUTS:
+            if k not in ("AI_ALERTS", "GIT_REMOTE_BASE", "DIGEST_WAIT", "DIGEST_POLL"):  # set just above
+                self.env.pop(k, None)
 
     def origin(self, repo, files):
         """bare origin at <tmp>/gh/<repo>.git with one commit of files; returns (origin, clone)"""
@@ -171,6 +180,31 @@ class Base(unittest.TestCase):
 
     def alert_text(self):
         return self.alerts.read_text() if self.alerts.exists() else ""
+
+
+class EnvIsolation(Base):
+    """The tests' environment never carries an engine input from the shell that runs them."""
+
+    SCRIPT_ONLY = {"HOME", "CLAUDE_CODE_OAUTH_TOKEN"}  # HOME is set above; the token matches CRED
+
+    def test_every_input_the_step_reads_is_listed(self):
+        read = set(re.findall(r"\$\{([A-Z][A-Z0-9_]*)[:?]", STEP.read_text()))
+        self.assertEqual(read - self.SCRIPT_ONLY - set(ENGINE_INPUTS), set(),
+                         "add these to ENGINE_INPUTS so setUp drops them")
+
+    def test_inputs_set_in_the_shell_do_not_reach_the_tests(self):
+        leaked = {k: "/leaked-from-the-shell" for k in ENGINE_INPUTS}
+        saved = {k: os.environ.get(k) for k in leaked}
+        os.environ.update(leaked)
+        try:
+            self.setUp()
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+        self.assertEqual({k for k, v in self.env.items() if v == "/leaked-from-the-shell"}, set())
 
 
 class Release(Base):

@@ -17,6 +17,8 @@ Invariants checked:
   AI-11 ViridisOS and the site are judged on origin/main as fetch left it, so a refresh the sweep
      merged after the engine checked out is not redone or reported as a failure; a failing test
      run names its failing suites in the alert and shows their output in the step log
+  AI-14 a night on which the drafter is given a candidate and leaves nothing (no package and no
+     decline) is an ALERT naming the statement; a failed draft is reported once, not twice
 """
 import datetime
 import os
@@ -571,6 +573,54 @@ class OsRefresh(Base):
         self.assertIn("  | AssertionError: beta broke", out.stdout)
         self.assertNotIn("test_alpha.py", out.stdout.split("failing part")[1])
         self.assertFalse((self.tmp / "out" / "viridisos").exists())
+
+
+CANON_CORE_STUB = """import json, sys
+args = sys.argv[1:]
+if args[:2] == ["auto-intake", "plan"]:
+    print(json.dumps({"candidates": ["P10.InventoryPartition"], "held": [], "held_after_entry": []}))
+elif args[:2] == ["auto-intake", "note"]:
+    print("note")
+else:
+    sys.exit("stub: unexpected " + " ".join(args))
+"""
+
+
+class Draft(Base):  # AI-14 (2026-12-16: P10.InventoryPartition drafted nothing and the night read as clean)
+    def build(self, draft_body):
+        _, canon = self.origin("jdhart81/viridis-canon", {
+            "canon_core/__init__.py": "", "canon_core/__main__.py": CANON_CORE_STUB,
+            "os/research_statements.json": "{}\n"})
+        _, vos = self.origin("jdhart81/viridisos", {"README": "x\n"})
+        research = self.tmp / "research"
+        research.mkdir(exist_ok=True)
+        draft = self.tmp / "draft.sh"
+        draft.write_text("#!/usr/bin/env bash\n" + draft_body)
+        draft.chmod(0o755)
+        (self.tmp / "in").mkdir(exist_ok=True)
+        (self.tmp / "in" / "open-heads").write_text("")
+        out = self.run_step("build", "C", CANON=str(canon), VIRIDISOS=str(vos), RESEARCH=str(research),
+                            AI_IN=str(self.tmp / "in"), AI_OUT=str(self.tmp / "out"), DRAFT=str(draft))
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        return out
+
+    def test_a_draft_that_leaves_nothing_is_an_alert(self):
+        out = self.build("exit 0\n")
+        self.assertIn("the drafter left nothing for P10.InventoryPartition", self.alert_text())
+        self.assertIn("ALERT: the drafter left nothing", out.stdout)
+        self.assertFalse((self.tmp / "out" / "canon").exists())
+
+    def test_a_failed_draft_is_reported_once(self):
+        self.build("exit 1\n")
+        text = self.alert_text()
+        self.assertIn("draft for P10.InventoryPartition failed; nothing kept", text)
+        self.assertNotIn("left nothing", text)
+
+    def test_a_recorded_decline_is_not_an_alert(self):
+        out = self.build('echo \'{"declined": true}\' > os/research_statements.json\n')
+        self.assertEqual(self.alert_text(), "", out.stdout)
+        self.assertIn("prepared the decline of P10.InventoryPartition", out.stdout)
+        self.assertTrue((self.tmp / "out" / "canon" / "patch").read_text())
 
 
 class Publish(Base):

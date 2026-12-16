@@ -251,7 +251,7 @@ phase_build() {
   : "${AI_IN:?}" "${AI_OUT:?}"
   mkdir -p "$AI_OUT"
   AI_ALERTS="${AI_ALERTS:-$AI_OUT/alerts}"
-  local leaked d f branch latest pkg
+  local leaked d f branch latest pkg drafted
   leaked=$(env | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' \
            | grep -E 'TOKEN|SECRET|PASSWORD|API_KEY|PRIVATE_KEY|CREDENTIAL' | grep -vx 'CLAUDE_CODE_OAUTH_TOKEN' || true)
   if [ -n "$leaked" ]; then
@@ -362,7 +362,8 @@ for h in d.get("held", []) + d.get("held_after_entry", []): print(h["log"])' "$p
       pushd "$CANON" >/dev/null
       git checkout -q -B "$branch" origin/main
       export STATEMENT INDEX RESEARCH
-      if ! CLAUDE_CODE_OAUTH_TOKEN="$claude_token" ${DRAFT:?}; then alert "draft for $STATEMENT failed; nothing kept"; git reset -q --hard && git clean -qfd; fi
+      drafted=yes
+      if ! CLAUDE_CODE_OAUTH_TOKEN="$claude_token" ${DRAFT:?}; then alert "draft for $STATEMENT failed; nothing kept"; git reset -q --hard && git clean -qfd; drafted=no; fi
       pkg=$(git status --porcelain --untracked-files=all | awk '{print $2}' | grep -oE '^research/[a-z0-9-]+/' | sort -u | head -1 || true)
       if [ -n "$pkg" ]; then
         if python3 -m canon_core auto-intake verify --index "$INDEX" --research-root "$RESEARCH" --package "$pkg" \
@@ -383,6 +384,12 @@ for h in d.get("held", []) + d.get("held_after_entry", []): print(h["log"])' "$p
         git add os/research_statements.json \
           && emit canon "$branch" "$CANON" "$(python3 -m canon_core auto-intake note --since "$SINCE")" \
           && log "prepared the decline of $STATEMENT"
+      elif [ "$drafted" = yes ]; then
+        # AI-14: the drafter may stop when it cannot pass verify (DRAFTING.md); that night must not be silent
+        # (2026-12-16: P10.InventoryPartition drafted nothing and the night read as clean). The alert keeps the
+        # engine's "Auto-intake needs attention" issue open, so a second such night in a row turns its daily
+        # systems check red.
+        alert "the drafter left nothing for $STATEMENT (no package and no decline); it stays first in line for the next night"
       fi
       git reset -q --hard && git clean -qfd && git checkout -q --detach origin/main
       popd >/dev/null

@@ -403,7 +403,9 @@ for h in d.get("held", []) + d.get("held_after_entry", []): print(h["log"])' "$p
 # ============================================================================== publish (token)
 # Paths each change may touch. Anything else, a symlink, a submodule, a rename or (outside the
 # site bundle) a deletion refuses the whole change. File contents are left to each repo's CI.
-CANON_FIXED='os/research_statements.json os/families.json os/research_intake.json os/core.json os/admissions.json formalization.yaml README.md docs/overview/index.html'
+# The generated files apply rebuilds (canon_core.auto_intake._regenerate) belong here too: formalization.json
+# joined formalization.yaml on 2026-12-13 (PR #240) and was missing until 2026-12-17, which refused P10.InventoryPartition.
+CANON_FIXED='os/research_statements.json os/families.json os/research_intake.json os/core.json os/admissions.json formalization.yaml formalization.json README.md docs/overview/index.html'
 
 check_patch() {  # check_patch <kind> <clone> <patch>; prints "ok <fid>" or the reason
   local kind="$1" repo_dir="$2" patch="$3" summary paths p fid="" ids

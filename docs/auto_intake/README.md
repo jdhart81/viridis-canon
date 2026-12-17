@@ -52,7 +52,7 @@ Allowed paths, checked before a patch is applied (`check_patch`):
 
 - canon: one `research/<id>/`, `tests/test_os_auto_<id>.py`, `os/research_statements.json`,
   `os/families.json`, `os/research_intake.json`, `os/core.json`, `os/admissions.json`,
-  `formalization.yaml`, `README.md`, `docs/overview/index.html`; a decline only the ledger;
+  `formalization.yaml`, `formalization.json`, `README.md`, `docs/overview/index.html`; a decline only the ledger;
   no deletions
 - viridisos: `runtime/canon_auto_kernels.json` only
 - site: `os-bundle/` only

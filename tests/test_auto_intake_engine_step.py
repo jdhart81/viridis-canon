@@ -682,6 +682,24 @@ class Publish(Base):
         self.assertEqual(msg, "auto-intake: P3.CascadedRecovery enters as cascaded-recovery")
         self.assertEqual(self.alert_text(), "")
 
+    def test_entry_with_the_regenerated_files_is_published(self):  # 2026-12-17: formalization.json was refused
+        generated = ("formalization.yaml", "formalization.json", "docs/overview/index.html")
+        self.canon_change(lambda c: self.entry(c, generated))
+        self.publish()
+        self.assertEqual(self.alert_text(), "")
+        self.assertIn("pr-created", self.log.read_text())
+
+    def test_every_file_the_entry_regenerates_is_allowed(self):
+        """Each output of the generators apply runs (canon_core.auto_intake._regenerate) is in CANON_FIXED,
+        so a new generated file cannot silently refuse every entry again."""
+        fixed = set(re.search(r"^CANON_FIXED='([^']*)'", STEP.read_text(), re.M).group(1).split())
+        outputs = {"README.md"}
+        for tool in ("tools/build_formalization_yaml.py", "tools/build_overview.py"):
+            for expr in re.findall(r"^OUT\w* = ROOT / (.+)$", (ROOT / tool).read_text(), re.M):
+                outputs.add("/".join(re.findall(r'"([^"]+)"', expr)))
+        self.assertIn("formalization.json", outputs)
+        self.assertEqual(sorted(outputs - fixed), [])
+
     def test_decline_touching_only_the_ledger_is_published(self):
         self.canon_change(lambda c: self.write(c, "os/research_statements.json", '{"P3": "declined"}\n'))
         self.publish()

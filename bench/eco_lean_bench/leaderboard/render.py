@@ -51,6 +51,7 @@ def row(e: dict) -> dict:
     return {
         "issue": e["issue"], "issue_url": safe_url(e["issue_url"]), "system": e["system"],
         "model_link": safe_url(e.get("model_link", "")), "affiliation": e.get("affiliation", ""),
+        "team": e.get("team", ""), "submitter": e.get("submitter", ""), "probe": e.get("probe") is True,
         "submitter_type": e.get("submitter_type", ""), "date": e["date"], "bench_version": e["bench_version"],
         "frozen": {"solved": fz["solved"], "total": fz["total"]},
         "extracted": {"solved": ex["solved"], "total": ex["total"]} if ex else None,

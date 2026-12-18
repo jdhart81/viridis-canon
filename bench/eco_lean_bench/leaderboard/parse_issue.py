@@ -25,6 +25,7 @@ FIELDS = {
     "Model or code link": "model_link",
     "Submitter type": "submitter_type",
     "Affiliation (optional, shown publicly)": "affiliation",
+    "Team or lab name (shown on the board)": "team",
     "Training cutoff": "training_cutoff",
     "Attempts per theorem (k)": "k",
     "Dataset revision": "dataset_revision",
@@ -88,6 +89,7 @@ def parse_body(body: str) -> dict:
             errors.append(f"missing required field: {key.replace('_', ' ')}")
     sub["system"] = clean_text(s.get("system", ""), 100)
     sub["affiliation"] = clean_text(s.get("affiliation", ""), 100)
+    sub["team"] = clean_text(s.get("team", ""), 100)
     for key in ("model_link", "paper_link"):
         raw = s.get(key, "").strip()
         sub[key] = ""

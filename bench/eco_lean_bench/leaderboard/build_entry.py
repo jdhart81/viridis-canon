@@ -118,6 +118,7 @@ def build(intake: dict, results: list[dict], run_id: str, run_url: str, date: st
     entry = {
         "schema": ENTRY_SCHEMA, "issue": int(sub.get("issue") or 0), "issue_url": sub.get("issue_url") or "",
         "system": sub["system"], "model_link": sub.get("model_link", ""), "affiliation": sub.get("affiliation", ""),
+        "team": sub.get("team", ""), "submitter": sub.get("submitter", ""),
         "submitter_type": sub.get("submitter_type", ""), "training_cutoff": cutoff, "k": sub.get("k"),
         "paper_link": sub.get("paper_link", ""), "dataset_revision": sub.get("dataset_revision", ""),
         "date": date, "bench_version": plan["bench_version"], "dataset_commit": plan["dataset_commit"],
@@ -128,6 +129,7 @@ def build(intake: dict, results: list[dict], run_id: str, run_url: str, date: st
         "solved_after_cutoff": after if cutoff != "unknown" else None,
     }
     if intake.get("mode") == "probe":
+        entry["probe"] = True                       # never ranked on the dataset card (card.py C2)
         entry["issue_url"] = entry["issue_url"] or "https://github.com/jdhart81/viridis-canon"
     check_entry(entry)                                                                     # L2
     return entry

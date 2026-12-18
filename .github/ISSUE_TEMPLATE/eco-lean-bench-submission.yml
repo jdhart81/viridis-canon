@@ -43,6 +43,13 @@ body:
     validations:
       required: false
   - type: input
+    id: team
+    attributes:
+      label: Team or lab name (shown on the board)
+      description: Optional. Left empty, the board shows your affiliation, or else your GitHub handle.
+    validations:
+      required: false
+  - type: input
     id: training_cutoff
     attributes:
       label: Training cutoff

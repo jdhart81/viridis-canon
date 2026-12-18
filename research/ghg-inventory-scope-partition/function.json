@@ -1,0 +1,354 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "ghg-inventory-scope-partition",
+  "kind": "decision_kernel",
+  "name": "GHG inventory: scope totals that add up to the total",
+  "version": "0.1.0",
+  "summary": "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total is guaranteed nonnegative and monotone in the factors.",
+  "decision_family": "governance-coordination",
+  "line": "GHG inventory accounting",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.25178581",
+  "lean": {
+    "module": "ViridisStatements.P10.InventoryPartition",
+    "sources": [
+      {
+        "path": "research/ghg-inventory-scope-partition/lean/Statement.lean.txt",
+        "sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff"
+      },
+      {
+        "path": "research/ghg-inventory-scope-partition/lean/Proof.lean.txt",
+        "sha256": "be3d1d0f1690c15ea539ce87ae8fc3c28b83860bf107ed44e49e0a9da333e2c9"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-12-08_P10 P10.InventoryPartition (statement 84bb6f0fe49f, candidate be3d1d0f1690)"
+  },
+  "inputs": [
+    {
+      "name": "amounts",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 1000,
+      "unit": "activity unit per activity (e.g. kWh, L, t)",
+      "help": "Activity amount of each activity, in that activity's own unit; one entry per activity, in the same order as factors and scopes. A negative amount (a refund) is accepted, but then the total is no longer guaranteed monotone in the factors."
+    },
+    {
+      "name": "factors",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 1000,
+      "unit": "kg CO2e per activity unit",
+      "help": "Emission factor of each activity: emissions per unit of that activity's amount, assumed not to depend on the amount."
+    },
+    {
+      "name": "scopes",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3
+      },
+      "maxItems": 1000,
+      "unit": "scope label (1, 2 or 3)",
+      "help": "Scope each activity is reported under: 1, 2 or 3. The kernel does not check that the label is correct for the activity."
+    },
+    {
+      "name": "unit_scale",
+      "required": true,
+      "type": "number",
+      "unit": "output unit per kg CO2e",
+      "help": "Factor applied to every emission factor to report in another unit, e.g. 0.001 for tonnes CO2e; 1 keeps kg CO2e."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "total",
+      "unit": "kg CO2e"
+    },
+    {
+      "name": "scope_1_total",
+      "unit": "kg CO2e"
+    },
+    {
+      "name": "scope_2_total",
+      "unit": "kg CO2e"
+    },
+    {
+      "name": "scope_3_total",
+      "unit": "kg CO2e"
+    },
+    {
+      "name": "activity_emissions",
+      "unit": "kg CO2e per activity"
+    },
+    {
+      "name": "scaled_total",
+      "unit": "output unit (unit_scale times kg CO2e)"
+    },
+    {
+      "name": "nonnegative_guaranteed"
+    },
+    {
+      "name": "monotone_in_factors"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "same_activities",
+      "statement": "Amounts, factors and scope labels are given for the same finite list of activities.",
+      "check": "len(amounts) == len(factors) and len(factors) == len(scopes)"
+    },
+    {
+      "id": "three_scopes",
+      "statement": "Every activity carries one scope label among Scope 1, 2 and 3 (Fin 3 in Lean).",
+      "check": "all(s == 1 or s == 2 or s == 3 for s in scopes)"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "amounts": [
+        1000,
+        100
+      ],
+      "factors": [
+        0.4,
+        2.7
+      ],
+      "scopes": [
+        2,
+        1
+      ],
+      "unit_scale": 0.001
+    },
+    "expected_outputs": {
+      "total": 670.0,
+      "scope_1_total": 270.0,
+      "scope_2_total": 400.0,
+      "scope_3_total": 0.0,
+      "activity_emissions": [
+        400.0,
+        270.0
+      ],
+      "scaled_total": 0.67,
+      "nonnegative_guaranteed": true,
+      "monotone_in_factors": true
+    }
+  },
+  "scope": "One inventory over a finite list of activities, each with an amount, an emission factor and a Scope 1, 2 or 3 label, where emissions are amount times factor summed over activities.",
+  "boundary": "Exact arithmetic of the amount-times-factor inventory only. It does not establish any emission factor, any activity datum, that a scope label is correct, that the inventory is complete or free of double counting, or that emissions are in fact linear in the amount (assumed, not tested); it is not empirical validation, Viridis review, assurance, a GHG Protocol or regulatory conformity finding, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P10.InventoryPartition",
+    "research_run": "runs/2026-12-08_P10",
+    "statement_sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff",
+    "candidate_sha256": "be3d1d0f1690c15ea539ce87ae8fc3c28b83860bf107ed44e49e0a9da333e2c9",
+    "statement_text": "Let total s a f = sum over i in s of a i * f i for a finite set s of activities and real amounts a and factors f. For every type of activities with decidable equality: (1) for every s, a, f and scope : activities -> Fin 3, total s a f = sum over j : Fin 3 of total (s filtered to scope i = j) a f; (2) for disjoint s and t, total (s union t) a f = total s a f + total t a f; (3) if 0 <= a i and 0 <= f i for all i in s then 0 <= total s a f, and if 0 <= a i and f i <= f' i for all i in s then total s a f <= total s a f'; (4) for every real u, total s a (u * f) = u * total s a f.",
+    "statement_conformance": [
+      {
+        "part": "definition",
+        "statement": "each activity's emissions are a i * f i and the total is their sum",
+        "check": "len(activity_emissions) == len(amounts) and all(approx_eq(activity_emissions[i], amounts[i] * factors[i]) for i in range(len(amounts))) and approx_eq(total, sum([amounts[i] * factors[i] for i in range(len(amounts))]), sum([abs(amounts[i] * factors[i]) for i in range(len(amounts))]))"
+      },
+      {
+        "part": "1",
+        "statement": "the total equals the sum of the Scope 1, 2 and 3 totals, each the total over the activities with that label",
+        "check": "approx_eq(total, scope_1_total + scope_2_total + scope_3_total, sum([abs(amounts[i] * factors[i]) for i in range(len(amounts))])) and all(approx_eq([scope_1_total, scope_2_total, scope_3_total][j - 1], sum([amounts[i] * factors[i] if scopes[i] == j else 0 for i in range(len(amounts))]), sum([abs(amounts[i] * factors[i]) for i in range(len(amounts))])) for j in [1, 2, 3])"
+      },
+      {
+        "part": "2",
+        "statement": "for disjoint sets of activities the total of the union is the sum of the totals (every split of the list into a prefix and the rest)",
+        "check": "all(approx_eq(total, sum([amounts[i] * factors[i] for i in range(k)]) + sum([amounts[i] * factors[i] for i in range(k, len(amounts))]), sum([abs(amounts[i] * factors[i]) for i in range(len(amounts))])) for k in range(int(len(amounts) + 1)))"
+      },
+      {
+        "part": "3a",
+        "statement": "nonnegative amounts and factors give a nonnegative total",
+        "check": "nonnegative_guaranteed == (all(x >= 0 for x in amounts) and all(y >= 0 for y in factors)) and ((not nonnegative_guaranteed) or (total >= 0 and scope_1_total >= 0 and scope_2_total >= 0 and scope_3_total >= 0))"
+      },
+      {
+        "part": "3b",
+        "statement": "with nonnegative amounts, raising any factor never lowers the total and lowering it never raises the total",
+        "check": "monotone_in_factors == all(x >= 0 for x in amounts) and ((not monotone_in_factors) or all(approx_le(total, sum([amounts[i] * (factors[i] + d) for i in range(len(amounts))]), sum([abs(amounts[i]) * (abs(factors[i]) + 10) for i in range(len(amounts))])) and approx_le(sum([amounts[i] * (factors[i] - d) for i in range(len(amounts))]), total, sum([abs(amounts[i]) * (abs(factors[i]) + 10) for i in range(len(amounts))])) for d in [0, 0.5, 1, 10]))"
+      },
+      {
+        "part": "4",
+        "statement": "scaling every factor by u scales the total by u",
+        "check": "approx_eq(scaled_total, unit_scale * total, abs(unit_scale) * sum([abs(amounts[i] * factors[i]) for i in range(len(amounts))])) and approx_eq(scaled_total, sum([amounts[i] * (unit_scale * factors[i]) for i in range(len(amounts))]), abs(unit_scale) * sum([abs(amounts[i] * factors[i]) for i in range(len(amounts))]))"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "amounts": [
+          1000,
+          100
+        ],
+        "factors": [
+          0.4,
+          2.7
+        ],
+        "scopes": [
+          2,
+          1
+        ],
+        "unit_scale": 1
+      },
+      {
+        "amounts": [
+          -1
+        ],
+        "factors": [
+          2
+        ],
+        "scopes": [
+          1
+        ],
+        "unit_scale": 1
+      },
+      {
+        "amounts": [
+          -1
+        ],
+        "factors": [
+          1
+        ],
+        "scopes": [
+          1
+        ],
+        "unit_scale": 1
+      },
+      {
+        "amounts": [],
+        "factors": [],
+        "scopes": [],
+        "unit_scale": 1
+      },
+      {
+        "amounts": [
+          250,
+          12.5,
+          4000,
+          3
+        ],
+        "factors": [
+          0.233,
+          -1.8,
+          0.05,
+          310
+        ],
+        "scopes": [
+          2,
+          1,
+          3,
+          3
+        ],
+        "unit_scale": -2
+      },
+      {
+        "amounts": [
+          7,
+          7,
+          7
+        ],
+        "factors": [
+          1.5,
+          0,
+          2.25
+        ],
+        "scopes": [
+          3,
+          3,
+          3
+        ],
+        "unit_scale": 0
+      }
+    ],
+    "negative_controls": [
+      {
+        "amounts": [
+          1000,
+          100
+        ],
+        "factors": [
+          0.4,
+          2.7
+        ],
+        "scopes": [
+          2,
+          4
+        ],
+        "unit_scale": 1
+      },
+      {
+        "amounts": [
+          1000,
+          100
+        ],
+        "factors": [
+          0.4,
+          2.7
+        ],
+        "scopes": [
+          0,
+          1
+        ],
+        "unit_scale": 1
+      },
+      {
+        "amounts": [
+          1000,
+          100
+        ],
+        "factors": [
+          0.4
+        ],
+        "scopes": [
+          2,
+          1
+        ],
+        "unit_scale": 1
+      },
+      {
+        "amounts": [
+          1000
+        ],
+        "factors": [
+          0.4
+        ],
+        "scopes": [
+          1.5
+        ],
+        "unit_scale": 1
+      }
+    ],
+    "strengthens": null,
+    "lean_witnesses": "1000 kWh at 2/5 (Scope 2) and 100 L at 27/10 (Scope 1) -> total 670 kg, Scope 1 270, Scope 2 400, Scope 3 0; with u = 1/1000 the total is 67/100 t; amount -1 with factor 1 -> -1 and factor 2 -> -2 (monotonicity premise fails, reported as monotone_in_factors false); scope labels outside 1..3 and mismatched lists are refused.",
+    "epistemic": {
+      "status": "CONDITIONALLY_PROVED",
+      "premises": [
+        {
+          "id": "M-LinearEmissionFactor",
+          "kind": "modelling",
+          "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+        }
+      ],
+      "promote": false
+    }
+  }
+}

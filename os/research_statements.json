@@ -64,6 +64,37 @@
       "rollback": null
     },
     {
+      "statement": "P10.InventoryPartition",
+      "class": "A",
+      "status": "LIVE",
+      "function_id": "ghg-inventory-scope-partition",
+      "strengthens": null,
+      "service": "GHG inventory accounting (Scope 1, 2 and 3)",
+      "buyer_decision": "What an organisation reports as its total emissions and its Scope 1, 2 and 3 totals from its activity data, and whether those totals reconcile and convert units consistently.",
+      "proven": "For any activities with real amounts and factors, the total (sum of amount times factor) equals the sum of its Scope 1, 2 and 3 totals, adds over disjoint sets of activities, scales by u when every factor is scaled by u, is nonnegative when amounts and factors are, and does not fall when factors rise if amounts are nonnegative.",
+      "assumed": "Each activity's emissions are its amount times a factor that does not depend on the amount; the amounts, factors and scope labels supplied are the real ones and each activity is listed once. This premise is untested.",
+      "reason": "A new callable kernel for the arithmetic core of a GHG inventory; no live kernel covers it (class A).",
+      "run_dir": "runs/2026-12-08_P10",
+      "doi": "10.5281/zenodo.25178581",
+      "statement_sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff",
+      "decided_at": "2026-12-18T08:07:01Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-18T08:07:03Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function ghg-inventory-scope-partition",
+      "epistemic": {
+        "status": "CONDITIONALLY_PROVED",
+        "premises": [
+          {
+            "id": "M-LinearEmissionFactor",
+            "kind": "modelling",
+            "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+          }
+        ],
+        "promote": false
+      }
+    },
+    {
       "statement": "P2.Afforestation",
       "class": "RECERT",
       "status": "DECLINED",

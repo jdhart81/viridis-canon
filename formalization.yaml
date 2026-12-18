@@ -12,7 +12,7 @@
 schema: "viridis-formalization/1"
 toolchain: "leanprover/lean4:v4.28.0"
 mathlib_rev: "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-result_count: 51
+result_count: 52
 results:
   - id: "afforestation"
     title: "Afforestation — seeding efficiency and the 8× edge-hostility lever"
@@ -398,6 +398,27 @@ results:
     verification:
       provider: "CANON_CI_SPINE_BUILD"
       receipt: null
+      certificate: null
+      depth: null
+      claim_inventory: null
+  - id: "ghg-inventory-scope-partition"
+    title: "GHG inventory: scope totals that add up to the total"
+    summary: "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total is guaranteed nonnegative and monotone in the factors."
+    kind: "decision_kernel"
+    tier: "admitted"
+    state: "READY"
+    paper: "https://doi.org/10.5281/zenodo.25178581"
+    manifest: "research/ghg-inventory-scope-partition/function.json"
+    empirical_validation: "NOT_VALIDATED"
+    lean:
+      module: "ViridisStatements.P10.InventoryPartition"
+      theorems: ["main"]
+      sources:
+        - {path: "research/ghg-inventory-scope-partition/lean/Statement.lean.txt", sha256: "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff"}
+        - {path: "research/ghg-inventory-scope-partition/lean/Proof.lean.txt", sha256: "be3d1d0f1690c15ea539ce87ae8fc3c28b83860bf107ed44e49e0a9da333e2c9"}
+    verification:
+      provider: "VIRIDIS_ENGINE_LEAN"
+      receipt: "jdhart81/viridis-research runs/2026-12-08_P10 P10.InventoryPartition (statement 84bb6f0fe49f, candidate be3d1d0f1690)"
       certificate: null
       depth: null
       claim_inventory: null

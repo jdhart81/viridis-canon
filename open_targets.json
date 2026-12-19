@@ -1,5 +1,5 @@
 {
-  "bench_version": "0.24.0",
+  "bench_version": "0.25.0",
   "closed": [
     {
       "closed_by": [
@@ -5724,16 +5724,16 @@
   ],
   "counts": {
     "default": {
-      "open": 87,
-      "total": 345
+      "open": 88,
+      "total": 346
     },
     "extracted": {
       "open": 59,
       "total": 108
     }
   },
-  "dataset_commit": "f0e11a7fb18ddd529f17eb2c707a3f02a866ea3b",
-  "generated_at": "2026-12-19T02:02:11Z",
+  "dataset_commit": "2522ca390ada2b6c83bf6fafbe81576310743fb1",
+  "generated_at": "2026-12-19T13:33:56Z",
   "open": [
     {
       "attempted_by": [
@@ -6590,6 +6590,14 @@
       "first_release": "0.22.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P7-SpeciesArea"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
+      "first_release": "0.25.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P8-LightBudget"
     },
     {
       "attempted_by": [],

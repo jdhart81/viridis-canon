@@ -1,5 +1,5 @@
 {
-  "bench_version": "0.20.0",
+  "bench_version": "0.24.0",
   "closed": [
     {
       "closed_by": [
@@ -5724,16 +5724,16 @@
   ],
   "counts": {
     "default": {
-      "open": 83,
-      "total": 341
+      "open": 87,
+      "total": 345
     },
     "extracted": {
       "open": 59,
       "total": 108
     }
   },
-  "dataset_commit": "9de5080fdb67c803303b3a30d825a3a24ad01d35",
-  "generated_at": "2026-12-14T23:40:06Z",
+  "dataset_commit": "f0e11a7fb18ddd529f17eb2c707a3f02a866ea3b",
+  "generated_at": "2026-12-19T02:02:11Z",
   "open": [
     {
       "attempted_by": [
@@ -6411,6 +6411,14 @@
       "attempted_by": [],
       "config": "default",
       "depth": "elementary",
+      "first_release": "0.23.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P10-FactorInterval"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
       "first_release": "0.13.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P10-InventoryPartition"
@@ -6478,6 +6486,14 @@
       "first_release": "0.8.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P2-Tempo"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
+      "first_release": "0.21.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P27-BitBudget"
     },
     {
       "attempted_by": [],
@@ -6566,6 +6582,22 @@
       "first_release": "0.12.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P7-HabitatThreshold"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
+      "first_release": "0.22.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P7-SpeciesArea"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
+      "first_release": "0.24.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P9-EquivalentSoilMass"
     },
     {
       "attempted_by": [],

@@ -25,14 +25,17 @@
       "latest_version": false,
       "model_link": "https://huggingface.co/Goedel-LM/Goedel-Prover-V2-8B",
       "paper_link": "https://huggingface.co/datasets/jdhart81/eco-lean-bench-baselines",
+      "probe": false,
       "rank": null,
       "solved_after_cutoff": null,
+      "submitter": "",
       "submitter_type": "other",
       "substantial": {
         "solved": 4,
         "total": 47
       },
       "system": "Goedel-Prover-V2-8B (baseline, pass@8)",
+      "team": "",
       "training_cutoff": "unknown",
       "workflow_run_url": "https://github.com/jdhart81/viridis-canon/actions/runs/49232923917"
     },
@@ -59,14 +62,17 @@
       "latest_version": false,
       "model_link": "https://huggingface.co/project-numina/Kimina-Prover-Distill-8B",
       "paper_link": "https://huggingface.co/datasets/jdhart81/eco-lean-bench-baselines",
+      "probe": false,
       "rank": null,
       "solved_after_cutoff": null,
+      "submitter": "",
       "submitter_type": "other",
       "substantial": {
         "solved": 0,
         "total": 47
       },
       "system": "Kimina-Prover-Distill-8B (baseline, pass@8)",
+      "team": "",
       "training_cutoff": "unknown",
       "workflow_run_url": "https://github.com/jdhart81/viridis-canon/actions/runs/49243420113"
     },
@@ -93,14 +99,17 @@
       "latest_version": false,
       "model_link": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-7B",
       "paper_link": "https://huggingface.co/datasets/jdhart81/eco-lean-bench-baselines",
+      "probe": false,
       "rank": null,
       "solved_after_cutoff": null,
+      "submitter": "",
       "submitter_type": "other",
       "substantial": {
         "solved": 7,
         "total": 47
       },
       "system": "DeepSeek-Prover-V2-7B (baseline, pass@8)",
+      "team": "",
       "training_cutoff": "unknown",
       "workflow_run_url": "https://github.com/jdhart81/viridis-canon/actions/runs/49232923764"
     },
@@ -127,21 +136,24 @@
       "latest_version": false,
       "model_link": "https://github.com/jdhart81/viridis-canon/blob/main/bench/eco_lean_bench/leaderboard/make_probe_fixture.py",
       "paper_link": "",
+      "probe": false,
       "rank": null,
       "solved_after_cutoff": null,
+      "submitter": "",
       "submitter_type": "other",
       "substantial": {
         "solved": 0,
         "total": 46
       },
       "system": "One-tactic probe (baseline)",
+      "team": "",
       "training_cutoff": "unknown",
       "workflow_run_url": "https://github.com/jdhart81/viridis-canon/actions/runs/49145870529"
     }
   ],
   "findings_url": "https://viridisconservation.com/findings?utm_source=github&utm_medium=leaderboard&utm_campaign=eco-lean-bench",
   "form_url": "https://github.com/jdhart81/viridis-canon/issues/new?template=eco-lean-bench-submission.yml",
-  "generated_at": "2026-12-14T23:40:06Z",
-  "latest_bench_version": "0.20.0",
+  "generated_at": "2026-12-19T02:02:11Z",
+  "latest_bench_version": "0.24.0",
   "schema": "eco-lean-bench-leaderboard/1"
 }

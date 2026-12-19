@@ -67,7 +67,7 @@ No GitHub account, or results you can't post yet? Open a [Discussion](https://hu
 
 ### Using Eco-Lean Bench?
 
-Teaching with it, training on it, or using it as a held-out set? Say hello in the [Who's using Eco-Lean Bench](https://huggingface.co/datasets/viridis-research/eco-lean-bench/discussions) thread (one line is enough), and we'll list your lab below and tell you first when new tasks land.
+Teaching with it, training on it, or using it as a held-out set? Say hello in the [Who's using Eco-Lean Bench](https://huggingface.co/datasets/viridis-research/eco-lean-bench/discussions/3) thread (one line is enough), and we'll list your lab below and tell you first when new tasks land.
 
 <!-- users:start -->
 """

@@ -95,6 +95,37 @@
       }
     },
     {
+      "statement": "P11.WaterBalance",
+      "class": "A",
+      "status": "LIVE",
+      "function_id": "catchment-water-balance",
+      "strengthens": null,
+      "service": "Catchment water accounting (water budget and runoff ratio)",
+      "buyer_decision": "Whether a catchment's reported precipitation, evaporation and runoff over a period are consistent with its storage change, and whether a claimed runoff or water yield can exceed the precipitation received when storage did not fall.",
+      "proven": "For any real precipitation, evaporation, runoff and storage sequences with storage changing by precipitation minus evaporation minus runoff each period, the storage change over n periods is the sum of the net fluxes; unchanged storage forces total runoff to equal total precipitation minus total evaporation; and storage that did not fall together with nonnegative evaporation forces total runoff to be at most total precipitation, so the runoff ratio is at most 1 when precipitation is positive.",
+      "assumed": "The catchment is closed: it exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), and the period values supplied are the real ones in one unit. This premise is untested.",
+      "reason": "A new callable kernel for the arithmetic core of a catchment water budget; no live kernel covers it (class A).",
+      "run_dir": "runs/2026-12-11_P11",
+      "doi": "10.5281/zenodo.25178646",
+      "statement_sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c",
+      "decided_at": "2026-12-19T08:04:55Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-19T08:04:57Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function catchment-water-balance",
+      "epistemic": {
+        "status": "CONDITIONALLY_PROVED",
+        "premises": [
+          {
+            "id": "M-ClosedCatchment",
+            "kind": "physical",
+            "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+          }
+        ],
+        "promote": false
+      }
+    },
+    {
       "statement": "P2.Afforestation",
       "class": "RECERT",
       "status": "DECLINED",

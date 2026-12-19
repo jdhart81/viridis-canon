@@ -120,6 +120,13 @@
       "warrant_verdict": "ADMITTED",
       "evidence": "Research statement P10.InventoryPartition PROVEN in jdhart81/viridis-research runs/2026-12-08_P10 (statement sha256 84bb6f0fe49f, DOI 10.5281/zenodo.25178581); auto-intake gates, conformance tests, canon tests and the OS build passed.",
       "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function ghg-inventory-scope-partition"
+    },
+    {
+      "id": "catchment-water-balance",
+      "tier": "admitted",
+      "warrant_verdict": "ADMITTED",
+      "evidence": "Research statement P11.WaterBalance PROVEN in jdhart81/viridis-research runs/2026-12-11_P11 (statement sha256 ae3985eef6d9, DOI 10.5281/zenodo.25178646); auto-intake gates, conformance tests, canon tests and the OS build passed.",
+      "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function catchment-water-balance"
     }
   ]
 }

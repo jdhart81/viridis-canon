@@ -1,0 +1,12 @@
+{
+  "statement": "P11.WaterBalance",
+  "function_id": "catchment-water-balance",
+  "class": "A",
+  "family": "continuity-monitoring",
+  "service": "Catchment water accounting (water budget and runoff ratio)",
+  "strengthens": null,
+  "buyer_decision": "Whether a catchment's reported precipitation, evaporation and runoff over a period are consistent with its storage change, and whether a claimed runoff or water yield can exceed the precipitation received when storage did not fall.",
+  "proven": "For any real precipitation, evaporation, runoff and storage sequences with storage changing by precipitation minus evaporation minus runoff each period, the storage change over n periods is the sum of the net fluxes; unchanged storage forces total runoff to equal total precipitation minus total evaporation; and storage that did not fall together with nonnegative evaporation forces total runoff to be at most total precipitation, so the runoff ratio is at most 1 when precipitation is positive.",
+  "assumed": "The catchment is closed: it exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), and the period values supplied are the real ones in one unit. This premise is untested.",
+  "reason": "A new callable kernel for the arithmetic core of a catchment water budget; no live kernel covers it (class A)."
+}

@@ -1,0 +1,43 @@
+name: eco-lean-bench freshness
+
+# After each scheduled dataset release (the engine's bench workflow runs at 23:37 and
+# 11:37 UTC), check whether the leaderboard branch is behind the dataset, and if it is,
+# start the leaderboard workflow's own re-render. That keeps open_targets.json on the
+# current bench version, which the dataset card's open-targets block needs (engine B18).
+# This workflow scores nothing and writes nothing itself (freshness.py F1-F2); the
+# leaderboard workflow keeps L8 (no schedule of its own).
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+    - cron: "17 12 * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: elb-freshness
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: bench/eco_lean_bench/leaderboard
+
+      - name: Compare the leaderboard branch with the dataset
+        id: fresh
+        run: echo "state=$(python3 -I bench/eco_lean_bench/leaderboard/freshness.py)" >> "$GITHUB_OUTPUT"
+
+      - name: Start the leaderboard re-render
+        if: steps.fresh.outputs.state == 'stale'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run eco-lean-bench-leaderboard.yml --repo "$GITHUB_REPOSITORY" --ref main

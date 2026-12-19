@@ -12,7 +12,7 @@
 schema: "viridis-formalization/1"
 toolchain: "leanprover/lean4:v4.28.0"
 mathlib_rev: "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-result_count: 52
+result_count: 53
 results:
   - id: "afforestation"
     title: "Afforestation — seeding efficiency and the 8× edge-hostility lever"
@@ -158,6 +158,27 @@ results:
       certificate: "certificates/Run-120"
       depth: "substantial"
       claim_inventory: "certificates/Run-120/SEALED_CLAIM_INVENTORY.json"
+  - id: "catchment-water-balance"
+    title: "Catchment water balance: storage change, closure and the runoff bound"
+    summary: "Runs a catchment's storage forward from period precipitation, evaporation and runoff, reports the storage change and flux totals, and says when total runoff must equal precipitation minus evaporation and when it cannot exceed precipitation (runoff ratio at most 1)."
+    kind: "decision_kernel"
+    tier: "admitted"
+    state: "READY"
+    paper: "https://doi.org/10.5281/zenodo.25178646"
+    manifest: "research/catchment-water-balance/function.json"
+    empirical_validation: "NOT_VALIDATED"
+    lean:
+      module: "ViridisStatements.P11.WaterBalance"
+      theorems: ["main"]
+      sources:
+        - {path: "research/catchment-water-balance/lean/Statement.lean.txt", sha256: "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c"}
+        - {path: "research/catchment-water-balance/lean/Proof.lean.txt", sha256: "6ee1497366be4e4ee0da4595530ee852972bcc6e0f7c855faedd935a167e75ce"}
+    verification:
+      provider: "VIRIDIS_ENGINE_LEAN"
+      receipt: "jdhart81/viridis-research runs/2026-12-11_P11 P11.WaterBalance (statement ae3985eef6d9, candidate 6ee1497366be)"
+      certificate: null
+      depth: null
+      claim_inventory: null
   - id: "codc-synchrony-dividend-identity"
     title: "The Corridor Overlap Duality Certificate: An exact synchrony-diversification tradeoff for two shared habitat paths"
     summary: "For two finite fixed paths under independent physical-edge survival, Q_A Q_B equals Q_union Q_intersection."

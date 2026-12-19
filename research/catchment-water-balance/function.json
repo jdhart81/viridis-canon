@@ -1,0 +1,407 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "catchment-water-balance",
+  "kind": "decision_kernel",
+  "name": "Catchment water balance: storage change, closure and the runoff bound",
+  "version": "0.1.0",
+  "summary": "Runs a catchment's storage forward from period precipitation, evaporation and runoff, reports the storage change and flux totals, and says when total runoff must equal precipitation minus evaporation and when it cannot exceed precipitation (runoff ratio at most 1).",
+  "decision_family": "continuity-monitoring",
+  "line": "Catchment water accounting",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.25178646",
+  "lean": {
+    "module": "ViridisStatements.P11.WaterBalance",
+    "sources": [
+      {
+        "path": "research/catchment-water-balance/lean/Statement.lean.txt",
+        "sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c"
+      },
+      {
+        "path": "research/catchment-water-balance/lean/Proof.lean.txt",
+        "sha256": "6ee1497366be4e4ee0da4595530ee852972bcc6e0f7c855faedd935a167e75ce"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-12-11_P11 P11.WaterBalance (statement ae3985eef6d9, candidate 6ee1497366be)"
+  },
+  "inputs": [
+    {
+      "name": "precipitation",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 1000,
+      "unit": "mm over the catchment per period (any one depth or volume unit used for all inputs)",
+      "help": "Precipitation P_i received in each period, in period order; one entry per period, aligned with evaporation and runoff."
+    },
+    {
+      "name": "evaporation",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 1000,
+      "unit": "mm over the catchment per period",
+      "help": "Evaporation (evapotranspiration) E_i lost in each period. A negative entry (net condensation) is accepted, but then the runoff bound is not guaranteed."
+    },
+    {
+      "name": "runoff",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 1000,
+      "unit": "mm over the catchment per period",
+      "help": "Runoff Q_i leaving through the gauge in each period."
+    },
+    {
+      "name": "initial_storage",
+      "required": true,
+      "type": "number",
+      "unit": "mm over the catchment",
+      "help": "Storage S_0 (soil water, groundwater, snow, lakes) at the start of period 0, measured from any fixed reference level."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "periods",
+      "unit": "periods"
+    },
+    {
+      "name": "storage_path",
+      "unit": "mm, storage S_0 to S_n"
+    },
+    {
+      "name": "storage_change",
+      "unit": "mm"
+    },
+    {
+      "name": "total_precipitation",
+      "unit": "mm"
+    },
+    {
+      "name": "total_evaporation",
+      "unit": "mm"
+    },
+    {
+      "name": "total_runoff",
+      "unit": "mm"
+    },
+    {
+      "name": "storage_unchanged"
+    },
+    {
+      "name": "runoff_bound_applies"
+    },
+    {
+      "name": "runoff_ratio",
+      "unit": "fraction (null when total precipitation is not positive)"
+    },
+    {
+      "name": "runoff_ratio_bound_applies"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "balance_over_aligned_periods",
+      "statement": "Storage obeys S(i+1) = S(i) + P(i) - E(i) - Q(i) in every period (Balance in Lean), with one precipitation, evaporation and runoff value per period; the kernel builds the storage path from initial_storage by this recursion.",
+      "check": "len(precipitation) == len(evaporation) and len(evaporation) == len(runoff)"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "precipitation": [
+        10,
+        8,
+        6
+      ],
+      "evaporation": [
+        4,
+        4,
+        4
+      ],
+      "runoff": [
+        5,
+        4,
+        3
+      ],
+      "initial_storage": 20
+    },
+    "expected_outputs": {
+      "periods": 3,
+      "storage_path": [
+        20.0,
+        21.0,
+        21.0,
+        20.0
+      ],
+      "storage_change": 0.0,
+      "total_precipitation": 24.0,
+      "total_evaporation": 12.0,
+      "total_runoff": 12.0,
+      "storage_unchanged": true,
+      "runoff_bound_applies": true,
+      "runoff_ratio": 0.5,
+      "runoff_ratio_bound_applies": true
+    }
+  },
+  "scope": "One catchment over a finite run of periods, with precipitation, evaporation and runoff per period in one unit and storage that changes by precipitation minus evaporation minus runoff.",
+  "boundary": "Exact arithmetic of the water-balance identity only. It does not establish any measured precipitation, evaporation, runoff or storage, does not estimate any term of the balance, and does not establish that the catchment is closed (no inter-basin transfer, groundwater flow past the gauge or abstraction), which is assumed and untested; it is not empirical validation, Viridis review, a hydrological model, a water-rights or allocation determination, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P11.WaterBalance",
+    "research_run": "runs/2026-12-11_P11",
+    "statement_sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c",
+    "candidate_sha256": "6ee1497366be4e4ee0da4595530ee852972bcc6e0f7c855faedd935a167e75ce",
+    "statement_text": "For all real sequences P, E, Q, S indexed by the natural numbers with S(i+1) = S(i) + P(i) - E(i) - Q(i) for every i, and every n, with sums over i < n: (1) S(n) - S(0) = sum of (P(i) - E(i) - Q(i)); (2) if S(n) = S(0) then sum Q = sum P - sum E; (3) if S(0) <= S(n) and 0 <= E(i) for every i < n then sum Q <= sum P; (4) under the hypotheses of (3) and 0 < sum P, (sum Q) / (sum P) <= 1.",
+    "statement_conformance": [
+      {
+        "part": "definition",
+        "statement": "the storage path starts at S(0) and obeys S(i+1) = S(i) + P(i) - E(i) - Q(i); the totals are the sums of P, E and Q over the n periods",
+        "check": "periods == len(precipitation) and len(storage_path) == periods + 1 and approx_eq(storage_path[0], initial_storage, abs(initial_storage) + sum([abs(precipitation[i]) + abs(evaporation[i]) + abs(runoff[i]) for i in range(periods)])) and all(approx_eq(storage_path[i + 1], storage_path[i] + precipitation[i] - evaporation[i] - runoff[i], abs(initial_storage) + sum([abs(precipitation[j]) + abs(evaporation[j]) + abs(runoff[j]) for j in range(periods)])) for i in range(periods)) and approx_eq(total_precipitation, sum(precipitation), sum([abs(x) for x in precipitation])) and approx_eq(total_evaporation, sum(evaporation), sum([abs(x) for x in evaporation])) and approx_eq(total_runoff, sum(runoff), sum([abs(x) for x in runoff]))"
+      },
+      {
+        "part": "1",
+        "statement": "S(n) - S(0) equals the sum over the periods of P(i) - E(i) - Q(i)",
+        "check": "approx_eq(storage_change, storage_path[periods] - storage_path[0], abs(initial_storage) + sum([abs(precipitation[i]) + abs(evaporation[i]) + abs(runoff[i]) for i in range(periods)])) and approx_eq(storage_change, sum([precipitation[i] - evaporation[i] - runoff[i] for i in range(periods)]), abs(initial_storage) + sum([abs(precipitation[i]) + abs(evaporation[i]) + abs(runoff[i]) for i in range(periods)]))"
+      },
+      {
+        "part": "2",
+        "statement": "if storage is unchanged, S(n) = S(0), then total runoff equals total precipitation minus total evaporation",
+        "check": "(not storage_unchanged) or (approx_eq(storage_path[periods], storage_path[0], abs(initial_storage) + sum([abs(precipitation[i]) + abs(evaporation[i]) + abs(runoff[i]) for i in range(periods)])) and approx_eq(total_runoff, total_precipitation - total_evaporation, sum([abs(precipitation[i]) + abs(evaporation[i]) + abs(runoff[i]) for i in range(periods)])))"
+      },
+      {
+        "part": "3",
+        "statement": "if storage did not fall, S(0) <= S(n), and every period's evaporation is nonnegative, then total runoff is at most total precipitation",
+        "check": "runoff_bound_applies == (storage_change >= 0 and all(e >= 0 for e in evaporation)) and ((not runoff_bound_applies) or approx_le(total_runoff, total_precipitation, sum([abs(precipitation[i]) + abs(evaporation[i]) + abs(runoff[i]) for i in range(periods)])))"
+      },
+      {
+        "part": "4",
+        "statement": "under the hypotheses of part 3 and positive total precipitation, the runoff ratio (total runoff) / (total precipitation) is at most 1",
+        "check": "runoff_ratio_bound_applies == (runoff_bound_applies and total_precipitation > 0) and ((runoff_ratio is None) == (not (total_precipitation > 0))) and ((not runoff_ratio_bound_applies) or (approx_eq(runoff_ratio, total_runoff / total_precipitation) and approx_le(runoff_ratio, 1)))"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "precipitation": [
+          10,
+          8,
+          6
+        ],
+        "evaporation": [
+          4,
+          4,
+          4
+        ],
+        "runoff": [
+          5,
+          4,
+          3
+        ],
+        "initial_storage": 20
+      },
+      {
+        "precipitation": [
+          10,
+          8,
+          6,
+          0,
+          0
+        ],
+        "evaporation": [
+          4,
+          4,
+          4,
+          0,
+          0
+        ],
+        "runoff": [
+          5,
+          4,
+          3,
+          0,
+          0
+        ],
+        "initial_storage": 20
+      },
+      {
+        "precipitation": [
+          5
+        ],
+        "evaporation": [
+          0
+        ],
+        "runoff": [
+          8
+        ],
+        "initial_storage": 10
+      },
+      {
+        "precipitation": [],
+        "evaporation": [],
+        "runoff": [],
+        "initial_storage": 5
+      },
+      {
+        "precipitation": [
+          2
+        ],
+        "evaporation": [
+          -1
+        ],
+        "runoff": [
+          2.5
+        ],
+        "initial_storage": 0
+      },
+      {
+        "precipitation": [
+          100,
+          50
+        ],
+        "evaporation": [
+          30,
+          20
+        ],
+        "runoff": [
+          40,
+          10
+        ],
+        "initial_storage": 0
+      },
+      {
+        "precipitation": [
+          812.4,
+          95.1,
+          0.3
+        ],
+        "evaporation": [
+          400.2,
+          120.7,
+          30
+        ],
+        "runoff": [
+          300.9,
+          60.05,
+          2.5
+        ],
+        "initial_storage": 1500
+      },
+      {
+        "precipitation": [
+          0,
+          -2
+        ],
+        "evaporation": [
+          1,
+          0
+        ],
+        "runoff": [
+          -4,
+          0
+        ],
+        "initial_storage": -3
+      }
+    ],
+    "negative_controls": [
+      {
+        "precipitation": [
+          10,
+          8,
+          6
+        ],
+        "evaporation": [
+          4,
+          4
+        ],
+        "runoff": [
+          5,
+          4,
+          3
+        ],
+        "initial_storage": 20
+      },
+      {
+        "precipitation": [
+          10,
+          8,
+          6
+        ],
+        "evaporation": [
+          4,
+          4,
+          4
+        ],
+        "runoff": [
+          5,
+          4,
+          3,
+          2
+        ],
+        "initial_storage": 20
+      },
+      {
+        "precipitation": [
+          10,
+          8,
+          6
+        ],
+        "evaporation": [
+          4,
+          4,
+          4
+        ],
+        "runoff": [
+          5,
+          4,
+          3
+        ]
+      },
+      {
+        "precipitation": [
+          10,
+          "8",
+          6
+        ],
+        "evaporation": [
+          4,
+          4,
+          4
+        ],
+        "runoff": [
+          5,
+          4,
+          3
+        ],
+        "initial_storage": 20
+      }
+    ],
+    "strengthens": null,
+    "lean_witnesses": "P = 10, 8, 6, E = 4, 4, 4, Q = 5, 4, 3 from S(0) = 20: storage 20, 21, 21, 20, unchanged, total runoff 12 = 24 - 12; the same data extended by zero fluxes keep storage at 20; storage falling from 10 to 7 with P = 5, E = 0, Q = 8 gives runoff 8 above precipitation 5 (part 3 premise fails, reported as runoff_bound_applies false); misaligned period lists are refused.",
+    "epistemic": {
+      "status": "CONDITIONALLY_PROVED",
+      "premises": [
+        {
+          "id": "M-ClosedCatchment",
+          "kind": "physical",
+          "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+        }
+      ],
+      "promote": false
+    }
+  }
+}

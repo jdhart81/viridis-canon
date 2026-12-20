@@ -1,5 +1,5 @@
 {
-  "bench_version": "0.25.0",
+  "bench_version": "0.26.0",
   "closed": [
     {
       "closed_by": [
@@ -8768,16 +8768,16 @@
   ],
   "counts": {
     "default": {
-      "open": 13,
-      "total": 346
+      "open": 14,
+      "total": 347
     },
     "extracted": {
       "open": 12,
       "total": 108
     }
   },
-  "dataset_commit": "2522ca390ada2b6c83bf6fafbe81576310743fb1",
-  "generated_at": "2026-12-20T05:13:22Z",
+  "dataset_commit": "9dbd1faa5f06abcffdf4708466be05469a47108d",
+  "generated_at": "2026-12-20T17:21:49Z",
   "open": [
     {
       "attempted_by": [
@@ -8939,6 +8939,14 @@
       "first_release": "0.4.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P1-Insertion"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
+      "first_release": "0.26.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P11-BudykoFu"
     },
     {
       "attempted_by": [],

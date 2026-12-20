@@ -8,7 +8,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -28,7 +29,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -46,7 +48,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -67,7 +70,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -87,7 +91,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -108,7 +113,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -126,7 +132,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -144,7 +151,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -179,7 +187,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -214,8 +223,43 @@
     },
     {
       "closed_by": [
+        257
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 257,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/257",
+        "system": "Gemini 4 Carbon (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run124.PaperFormalization.witness_C2",
+      "task_id": "ELB-124"
+    },
+    {
+      "closed_by": [
+        257
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 257,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/257",
+        "system": "Gemini 4 Carbon (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run124.PaperFormalization.witness_C3",
+      "task_id": "ELB-124"
+    },
+    {
+      "closed_by": [
         241,
-        255
+        255,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -235,7 +279,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -271,7 +316,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -289,7 +335,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -306,7 +353,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -344,7 +392,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -361,8 +410,26 @@
     },
     {
       "closed_by": [
+        257
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 257,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/257",
+        "system": "Gemini 4 Carbon (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run126.PaperFormalization.forbidden_proxy_capacity_ceiling",
+      "task_id": "ELB-126"
+    },
+    {
+      "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -379,8 +446,26 @@
     },
     {
       "closed_by": [
+        257
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 257,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/257",
+        "system": "Gemini 4 Carbon (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run126.PaperFormalization.perfect_invariance_target_proxy_collapse",
+      "task_id": "ELB-126"
+    },
+    {
+      "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -399,7 +484,8 @@
       "closed_by": [
         241,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -417,7 +503,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -435,7 +522,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -471,7 +559,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -489,7 +578,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -507,7 +597,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -525,7 +616,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -544,7 +636,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -580,7 +673,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -615,7 +709,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -634,7 +729,8 @@
       "closed_by": [
         241,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -670,7 +766,8 @@
     {
       "closed_by": [
         241,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -691,7 +788,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -712,7 +810,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -733,7 +832,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -753,7 +853,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -774,7 +875,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -792,7 +894,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -809,8 +912,26 @@
     },
     {
       "closed_by": [
+        257
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 257,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/257",
+        "system": "Gemini 4 Carbon (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.DScore.WeightCharter.strict_rank_stability",
+      "task_id": "ELB-132"
+    },
+    {
+      "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -827,7 +948,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -864,7 +986,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -885,7 +1008,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -907,7 +1031,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -926,7 +1051,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -945,7 +1071,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -966,7 +1093,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -987,7 +1115,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1008,7 +1137,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1029,7 +1159,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1086,7 +1217,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1107,7 +1239,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1126,7 +1259,8 @@
       "closed_by": [
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1162,7 +1296,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1182,7 +1317,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1200,7 +1336,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1238,7 +1375,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1258,7 +1396,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1276,7 +1415,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1295,7 +1435,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1313,7 +1454,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1331,7 +1473,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1350,7 +1493,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1368,7 +1512,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1386,7 +1531,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1406,7 +1552,8 @@
         238,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1427,7 +1574,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1446,7 +1594,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1482,7 +1631,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1500,7 +1650,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1522,7 +1673,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1541,7 +1693,8 @@
       "closed_by": [
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1562,7 +1715,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1583,7 +1737,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1601,7 +1756,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1622,7 +1778,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1643,7 +1800,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1664,7 +1822,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1685,7 +1844,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1722,7 +1882,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1743,7 +1904,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1764,7 +1926,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1785,7 +1948,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1806,7 +1970,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1827,7 +1992,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1845,7 +2011,8 @@
     {
       "closed_by": [
         243,
-        255
+        255,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1884,7 +2051,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1906,7 +2074,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1927,7 +2096,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1948,7 +2118,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1967,7 +2138,8 @@
       "closed_by": [
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -1987,7 +2159,8 @@
         241,
         242,
         243,
-        255
+        255,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2008,7 +2181,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2048,7 +2222,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2067,7 +2242,8 @@
       "closed_by": [
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2087,7 +2263,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2105,7 +2282,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2165,7 +2343,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2185,7 +2364,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2205,7 +2385,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2226,7 +2407,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2246,7 +2428,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2267,7 +2450,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2287,7 +2471,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2308,7 +2493,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2347,7 +2533,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2367,7 +2554,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2388,7 +2576,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2409,7 +2598,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2430,7 +2620,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2451,7 +2642,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2470,7 +2662,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2491,7 +2684,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2512,7 +2706,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2533,7 +2728,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2554,7 +2750,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2575,7 +2772,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2596,7 +2794,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2614,7 +2813,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2649,10 +2849,28 @@
     },
     {
       "closed_by": [
+        257
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 257,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/257",
+        "system": "Gemini 4 Carbon (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.HDFM.TwoRouteStewardship.bottleneck_deficit_left",
+      "task_id": "ELB-152"
+    },
+    {
+      "closed_by": [
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2673,7 +2891,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2691,7 +2910,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2711,7 +2931,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2731,7 +2952,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2749,7 +2971,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2769,7 +2992,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2790,7 +3014,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2811,7 +3036,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2832,7 +3058,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2853,7 +3080,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2872,7 +3100,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2893,7 +3122,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2914,7 +3144,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2956,7 +3187,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2977,7 +3209,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -2999,7 +3232,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3019,7 +3253,8 @@
         241,
         242,
         243,
-        255
+        255,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3040,7 +3275,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3060,7 +3296,8 @@
         241,
         242,
         243,
-        255
+        255,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3081,7 +3318,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3102,7 +3340,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3123,7 +3362,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3145,7 +3385,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3166,7 +3407,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3187,7 +3429,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3208,7 +3451,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3229,7 +3473,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3250,7 +3495,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3271,7 +3517,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3292,7 +3539,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3313,7 +3561,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3334,7 +3583,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3443,7 +3693,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3482,7 +3733,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3503,7 +3755,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3525,7 +3778,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3564,7 +3818,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3584,7 +3839,8 @@
         241,
         242,
         243,
-        255
+        255,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3605,7 +3861,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3626,7 +3883,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3647,7 +3905,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3668,7 +3927,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3689,7 +3949,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3710,7 +3971,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3731,7 +3993,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3752,7 +4015,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3773,7 +4037,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3794,7 +4059,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3815,7 +4081,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3836,7 +4103,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3857,7 +4125,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3877,7 +4146,8 @@
         241,
         242,
         243,
-        255
+        255,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3898,7 +4168,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3919,7 +4190,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3957,7 +4229,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3978,7 +4251,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -3999,7 +4273,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4020,7 +4295,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4041,7 +4317,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4062,7 +4339,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4083,7 +4361,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4104,7 +4383,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4125,7 +4405,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4166,7 +4447,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4187,7 +4469,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4208,7 +4491,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4229,7 +4513,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4250,7 +4535,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4271,7 +4557,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4292,7 +4579,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4333,7 +4621,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4354,7 +4643,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4374,7 +4664,8 @@
         241,
         242,
         243,
-        255
+        255,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4395,7 +4686,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4416,7 +4708,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4437,7 +4730,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4458,7 +4752,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4479,7 +4774,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4539,7 +4835,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4577,7 +4874,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4597,7 +4895,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4618,7 +4917,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4639,7 +4939,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4660,7 +4961,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4720,7 +5022,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4760,7 +5063,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4781,7 +5085,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4803,7 +5108,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4824,7 +5130,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4845,7 +5152,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4866,7 +5174,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4887,7 +5196,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4908,7 +5218,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4929,7 +5240,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4950,7 +5262,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4971,7 +5284,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -4992,7 +5306,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5014,7 +5329,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5035,7 +5351,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5056,7 +5373,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5077,7 +5395,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5098,7 +5417,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5138,7 +5458,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5159,7 +5480,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5180,7 +5502,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5201,7 +5524,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5222,7 +5546,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5243,7 +5568,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5265,7 +5591,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5286,7 +5613,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5307,7 +5635,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5328,7 +5657,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5350,7 +5680,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5371,7 +5702,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5393,7 +5725,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5414,7 +5747,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5435,7 +5769,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5457,7 +5792,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5479,7 +5815,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5501,7 +5838,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5523,7 +5861,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5545,7 +5884,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5566,7 +5906,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5588,7 +5929,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5609,7 +5951,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5630,7 +5973,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5651,7 +5995,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5672,7 +6017,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5693,7 +6039,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5714,7 +6061,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5753,7 +6101,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5793,7 +6142,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5814,7 +6164,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5836,7 +6187,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5857,7 +6209,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5896,7 +6249,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5914,7 +6268,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5935,7 +6290,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5956,7 +6312,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -5991,7 +6348,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6009,7 +6367,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6027,7 +6386,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6046,7 +6406,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6063,7 +6424,8 @@
     },
     {
       "closed_by": [
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6081,7 +6443,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6099,7 +6462,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6117,7 +6481,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6135,7 +6500,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6170,7 +6536,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6206,7 +6573,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6240,7 +6608,8 @@
     },
     {
       "closed_by": [
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6258,7 +6627,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6295,7 +6665,8 @@
       "closed_by": [
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6313,7 +6684,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6333,7 +6705,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6367,7 +6740,8 @@
     },
     {
       "closed_by": [
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6403,7 +6777,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6440,7 +6815,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6457,7 +6833,8 @@
     },
     {
       "closed_by": [
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6475,7 +6852,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -6511,7 +6889,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6532,7 +6911,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6552,7 +6932,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6571,7 +6952,8 @@
       "closed_by": [
         241,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6588,8 +6970,26 @@
     },
     {
       "closed_by": [
+        257
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 257,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/257",
+        "system": "Gemini 4 Carbon (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.EcoChain.DendriticCorridor.adjacency_multiplier_props",
+      "task_id": "ELB-X-DENDRITIC"
+    },
+    {
+      "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6609,7 +7009,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6630,7 +7031,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6651,7 +7053,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6690,7 +7093,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6710,7 +7114,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6729,7 +7134,8 @@
       "closed_by": [
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6748,7 +7154,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6785,7 +7192,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6820,7 +7228,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6839,7 +7248,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6859,7 +7269,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6876,7 +7287,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6896,7 +7308,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6913,7 +7326,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6948,7 +7362,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6966,7 +7381,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6984,7 +7400,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7020,7 +7437,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7037,7 +7455,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7054,7 +7473,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7071,7 +7491,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7088,7 +7509,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7105,7 +7527,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7123,7 +7546,8 @@
     {
       "closed_by": [
         243,
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7158,7 +7582,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7193,7 +7618,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7211,7 +7637,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7229,7 +7656,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7265,7 +7693,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7283,7 +7712,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7303,7 +7733,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7322,7 +7753,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7339,7 +7771,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7375,7 +7808,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7393,7 +7827,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7412,7 +7847,8 @@
       "closed_by": [
         241,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7430,7 +7866,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7482,7 +7919,8 @@
     },
     {
       "closed_by": [
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7504,7 +7942,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7525,7 +7964,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7545,7 +7985,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7565,7 +8006,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7586,7 +8028,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7606,7 +8049,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7626,7 +8070,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7647,7 +8092,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7668,7 +8114,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7687,7 +8134,8 @@
       "closed_by": [
         241,
         242,
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7707,7 +8155,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7728,7 +8177,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7746,7 +8196,8 @@
     {
       "closed_by": [
         242,
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7763,7 +8214,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7780,7 +8232,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7797,7 +8250,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7814,7 +8268,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7834,7 +8289,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7854,7 +8310,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7875,7 +8332,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7895,7 +8353,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7915,7 +8374,8 @@
         241,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7935,7 +8395,8 @@
         238,
         241,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7952,7 +8413,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7969,7 +8431,8 @@
     },
     {
       "closed_by": [
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7988,7 +8451,8 @@
       "closed_by": [
         241,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8006,7 +8470,8 @@
     {
       "closed_by": [
         241,
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8025,7 +8490,8 @@
       "closed_by": [
         241,
         242,
-        255
+        255,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8044,7 +8510,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8064,7 +8531,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8082,7 +8550,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8100,7 +8569,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8120,7 +8590,8 @@
         241,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8140,7 +8611,8 @@
         238,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8158,7 +8630,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8176,7 +8649,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8194,7 +8668,8 @@
     {
       "closed_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8213,7 +8688,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8232,7 +8708,8 @@
       "closed_by": [
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8252,7 +8729,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8271,7 +8749,8 @@
       "closed_by": [
         241,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -8289,16 +8768,16 @@
   ],
   "counts": {
     "default": {
-      "open": 19,
+      "open": 13,
       "total": 346
     },
     "extracted": {
-      "open": 13,
+      "open": 12,
       "total": 108
     }
   },
   "dataset_commit": "2522ca390ada2b6c83bf6fafbe81576310743fb1",
-  "generated_at": "2026-12-20T04:57:07Z",
+  "generated_at": "2026-12-20T05:13:22Z",
   "open": [
     {
       "attempted_by": [
@@ -8307,7 +8786,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -8319,7 +8799,8 @@
       "attempted_by": [
         241,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -8329,59 +8810,10 @@
     },
     {
       "attempted_by": [
-        241,
-        255,
-        256
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run124.PaperFormalization.witness_C2",
-      "task_id": "ELB-124"
-    },
-    {
-      "attempted_by": [
-        241,
-        255,
-        256
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run124.PaperFormalization.witness_C3",
-      "task_id": "ELB-124"
-    },
-    {
-      "attempted_by": [
-        241,
         242,
         255,
-        256
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run126.PaperFormalization.forbidden_proxy_capacity_ceiling",
-      "task_id": "ELB-126"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        255,
-        256
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run126.PaperFormalization.perfect_invariance_target_proxy_collapse",
-      "task_id": "ELB-126"
-    },
-    {
-      "attempted_by": [
-        242,
-        255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -8392,7 +8824,8 @@
     {
       "attempted_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "substantial",
@@ -8402,25 +8835,13 @@
     },
     {
       "attempted_by": [
-        241,
-        242,
-        255,
-        256
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.DScore.WeightCharter.strict_rank_stability",
-      "task_id": "ELB-132"
-    },
-    {
-      "attempted_by": [
         238,
         241,
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -8434,7 +8855,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -8448,21 +8870,8 @@
         242,
         243,
         255,
-        256
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.2.0",
-      "target": "Viridis.HDFM.TwoRouteStewardship.bottleneck_deficit_left",
-      "task_id": "ELB-152"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243,
-        255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -8476,7 +8885,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -8490,7 +8900,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -8504,7 +8915,8 @@
         242,
         243,
         255,
-        256
+        256,
+        257
       ],
       "config": "default",
       "depth": "elementary",
@@ -8542,21 +8954,8 @@
         242,
         243,
         255,
-        256
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "Viridis.EcoChain.DendriticCorridor.adjacency_multiplier_props",
-      "task_id": "ELB-X-DENDRITIC"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243,
-        255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8567,7 +8966,8 @@
     {
       "attempted_by": [
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8580,7 +8980,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8593,7 +8994,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8606,7 +9008,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8619,7 +9022,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8632,7 +9036,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8645,7 +9050,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8658,7 +9064,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8671,7 +9078,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8684,7 +9092,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8697,7 +9106,8 @@
         241,
         242,
         255,
-        256
+        256,
+        257
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -8712,7 +9122,8 @@
     242,
     243,
     255,
-    256
+    256,
+    257
   ],
   "schema": "eco-lean-bench-open-targets/1"
 }

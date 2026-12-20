@@ -45,6 +45,43 @@
       "dataset_commit": "2522ca390ada2b6c83bf6fafbe81576310743fb1",
       "date": "2026-12-20",
       "elementary": {
+        "solved": 250,
+        "total": 299
+      },
+      "extracted": {
+        "solved": 85,
+        "total": 108
+      },
+      "frozen": {
+        "solved": 282,
+        "total": 346
+      },
+      "issue": 257,
+      "issue_url": "https://github.com/jdhart81/viridis-canon/issues/257",
+      "k": 1,
+      "latest_version": true,
+      "model_link": "https://ai.google.dev/gemini-api/docs/models",
+      "paper_link": "https://github.com/jdhart81/viridis-canon/tree/e7da2ca642369352d70bccc8639aaa8ef5ad8a13",
+      "probe": false,
+      "rank": 2,
+      "solved_after_cutoff": null,
+      "submitter": "jdhart81",
+      "submitter_type": "other",
+      "substantial": {
+        "solved": 32,
+        "total": 47
+      },
+      "system": "Gemini 4 Carbon (frontier, pass@1)",
+      "team": "Viridis Research",
+      "training_cutoff": "unknown",
+      "workflow_run_url": "https://github.com/jdhart81/viridis-canon/actions/runs/50582536421"
+    },
+    {
+      "affiliation": "Viridis Research",
+      "bench_version": "0.25.0",
+      "dataset_commit": "2522ca390ada2b6c83bf6fafbe81576310743fb1",
+      "date": "2026-12-20",
+      "elementary": {
         "solved": 241,
         "total": 299
       },
@@ -63,7 +100,7 @@
       "model_link": "https://platform.openai.com/docs/models",
       "paper_link": "https://github.com/jdhart81/viridis-canon/tree/e7da2ca642369352d70bccc8639aaa8ef5ad8a13",
       "probe": false,
-      "rank": 2,
+      "rank": 3,
       "solved_after_cutoff": null,
       "submitter": "jdhart81",
       "submitter_type": "other",
@@ -227,7 +264,7 @@
   ],
   "findings_url": "https://viridisconservation.com/findings?utm_source=github&utm_medium=leaderboard&utm_campaign=eco-lean-bench",
   "form_url": "https://github.com/jdhart81/viridis-canon/issues/new?template=eco-lean-bench-submission.yml",
-  "generated_at": "2026-12-20T04:57:07Z",
+  "generated_at": "2026-12-20T05:13:22Z",
   "latest_bench_version": "0.25.0",
   "schema": "eco-lean-bench-leaderboard/1"
 }

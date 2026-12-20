@@ -1,0 +1,152 @@
+{
+  "affiliation": "Viridis Research",
+  "archive_sha256": {
+    "extracted": "d5dd96fd11b9e79dbeef843351841a324f1992844734faa400e5a00d0c3106b7",
+    "frozen": "572d522f99e9695ff33f1d1faff41a1a89175a98963478fc2e384a6b24cb996c"
+  },
+  "bench_version": "0.25.0",
+  "configs": {
+    "extracted": {
+      "by_depth": {
+        "elementary": {
+          "solved": 41,
+          "total": 41
+        },
+        "substantial": {
+          "solved": 44,
+          "total": 67
+        }
+      },
+      "solved": 85,
+      "tasks_solved": {
+        "ELB-X-DENDRITIC": 7,
+        "ELB-X-FHT": 23,
+        "ELB-X-HDFM": 5,
+        "ELB-X-IB": 9,
+        "ELB-X-PLASMA": 41
+      },
+      "total": 108
+    },
+    "frozen": {
+      "by_depth": {
+        "elementary": {
+          "solved": 250,
+          "total": 299
+        },
+        "substantial": {
+          "solved": 32,
+          "total": 47
+        }
+      },
+      "solved": 282,
+      "tasks_solved": {
+        "ELB-123": 6,
+        "ELB-124": 6,
+        "ELB-125": 4,
+        "ELB-126": 5,
+        "ELB-127": 4,
+        "ELB-128": 4,
+        "ELB-129": 1,
+        "ELB-130": 3,
+        "ELB-131": 5,
+        "ELB-132": 5,
+        "ELB-133": 6,
+        "ELB-135": 3,
+        "ELB-136": 6,
+        "ELB-137": 9,
+        "ELB-138": 6,
+        "ELB-139": 6,
+        "ELB-140": 5,
+        "ELB-145": 6,
+        "ELB-147": 5,
+        "ELB-148": 4,
+        "ELB-149": 6,
+        "ELB-150": 5,
+        "ELB-151": 7,
+        "ELB-152": 5,
+        "ELB-153": 7,
+        "ELB-154": 7,
+        "ELB-155": 8,
+        "ELB-156": 9,
+        "ELB-157": 2,
+        "ELB-158": 8,
+        "ELB-159": 11,
+        "ELB-160": 8,
+        "ELB-161": 8,
+        "ELB-162": 7,
+        "ELB-163": 6,
+        "ELB-164": 6,
+        "ELB-165": 7,
+        "ELB-166": 4,
+        "ELB-169": 7,
+        "ELB-171": 4,
+        "ELB-172": 4,
+        "ELB-173": 6,
+        "ELB-174": 5,
+        "ELB-175": 5,
+        "ELB-176": 4,
+        "ELB-178": 6,
+        "ELB-E-P1-BitQuad": 0,
+        "ELB-E-P1-Bridge": 0,
+        "ELB-E-P1-Insertion": 0,
+        "ELB-E-P10-FactorInterval": 1,
+        "ELB-E-P10-InventoryPartition": 1,
+        "ELB-E-P11-WaterBalance": 1,
+        "ELB-E-P12-StoichiometricCeiling": 1,
+        "ELB-E-P13-CommonsDilemma": 1,
+        "ELB-E-P2-Afforestation": 1,
+        "ELB-E-P2-CarbonContinuity": 1,
+        "ELB-E-P2-DecisionInformationCapacity": 0,
+        "ELB-E-P2-Harmonization": 1,
+        "ELB-E-P2-Restoration": 1,
+        "ELB-E-P2-Tempo": 0,
+        "ELB-E-P27-BitBudget": 1,
+        "ELB-E-P29-KindSeparatedCover": 0,
+        "ELB-E-P29-LikeForLikeCover": 1,
+        "ELB-E-P29-StandingRatchet": 0,
+        "ELB-E-P3-CascadedRecovery": 1,
+        "ELB-E-P3-CyclicSymbiosis": 1,
+        "ELB-E-P3-LoopMassBalance": 0,
+        "ELB-E-P3-RecoveryWorkFloor": 1,
+        "ELB-E-P5-CompensationUnderCeiling": 1,
+        "ELB-E-P5-UnrestrictedBoundFalse": 1,
+        "ELB-E-P6-MinimalNetwork": 0,
+        "ELB-E-P6-SerialParallel": 1,
+        "ELB-E-P6-SingleFailureRobust": 0,
+        "ELB-E-P7-HabitatThreshold": 1,
+        "ELB-E-P7-SpeciesArea": 0,
+        "ELB-E-P8-LandEquivalentRatio": 1,
+        "ELB-E-P8-LightBudget": 1,
+        "ELB-E-P9-EquivalentSoilMass": 1,
+        "ELB-E-P9-SoilTurnover": 0
+      },
+      "total": 346
+    }
+  },
+  "dataset_commit": "2522ca390ada2b6c83bf6fafbe81576310743fb1",
+  "dataset_revision": "main",
+  "date": "2026-12-20",
+  "issue": 257,
+  "issue_url": "https://github.com/jdhart81/viridis-canon/issues/257",
+  "k": 1,
+  "model_link": "https://ai.google.dev/gemini-api/docs/models",
+  "paper_link": "https://github.com/jdhart81/viridis-canon/tree/e7da2ca642369352d70bccc8639aaa8ef5ad8a13",
+  "pins": [
+    "leanprover/lean4:v4.24.0 / f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "leanprover/lean4:v4.28.0 / 8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+  ],
+  "schema": "eco-lean-bench-leaderboard-entry/1",
+  "scorer_sha256": "8880421d2c07bc49514806f71d299039206a48acae5541fa96d2b8b543707c8f",
+  "solved_after_cutoff": null,
+  "submitter": "jdhart81",
+  "submitter_type": "other",
+  "system": "Gemini 4 Carbon (frontier, pass@1)",
+  "tasks_sha256": {
+    "extracted": "80b021aac3f2f58973cb0d5cc730dc64673435e1c75fc3f3454ed074e9fe7027",
+    "frozen": "495082c164d827eeeb919901d2d7bf13cc28dbb60fc474d6bcb300da04f2d66e"
+  },
+  "team": "Viridis Research",
+  "training_cutoff": "unknown",
+  "workflow_run_id": "50582536421",
+  "workflow_run_url": "https://github.com/jdhart81/viridis-canon/actions/runs/50582536421"
+}

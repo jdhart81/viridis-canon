@@ -1,0 +1,35 @@
+name: eco-lean-bench waiting
+
+# The leaderboard workflow scores one submission at a time (L8) and GitHub keeps only one more
+# run in line, so a third submission arriving in that window is dropped silently. Every two
+# hours this workflow finds such submissions and tells the submitter how to start scoring
+# (waiting.py W1-W3). It scores nothing and changes no label or branch.
+
+on:
+  schedule:
+    - cron: "43 */2 * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: elb-waiting
+  cancel-in-progress: false
+
+jobs:
+  notice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: bench/eco_lean_bench/leaderboard
+
+      - name: Tell submitters whose scoring never started
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I bench/eco_lean_bench/leaderboard/waiting.py

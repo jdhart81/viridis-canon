@@ -126,6 +126,42 @@
       }
     },
     {
+      "statement": "P12.StoichiometricCeiling",
+      "class": "A",
+      "status": "LIVE",
+      "function_id": "nitrogen-carbon-ceiling",
+      "strengthens": null,
+      "service": "Nitrogen-limited carbon gain screening (stoichiometric ceiling)",
+      "buyer_decision": "Whether adding nitrogen to a stand (fertiliser, nitrogen-fixing interplanting) can raise its carbon gain at all, and the most extra carbon a given nitrogen addition could buy before the other limits on growth take over.",
+      "proven": "For a C:N ratio r > 0, nitrogen N >= 0, carbon potential Cpot >= 0 and added nitrogen d >= 0, with carbon gain defined as min(Cpot, r * N): the gain is at most r * N and at most Cpot; adding d raises it by between 0 and r * d; if r * (N + d) <= Cpot it rises by exactly r * d; and if Cpot <= r * N it does not rise at all.",
+      "assumed": "New biomass is built at a fixed C:N ratio that does not change with nitrogen supply, and carbon gain is the sharp minimum of r times nitrogen and the carbon potential set by the other limits, with no co-limitation. Both premises are untested, and the ratio, nitrogen and carbon potential supplied are taken as the real ones.",
+      "reason": "A new callable kernel for the nitrogen ceiling on carbon gain and the marginal carbon from added nitrogen; no live kernel covers it (class A).",
+      "run_dir": "runs/2026-12-12_P12",
+      "doi": "10.5281/zenodo.25178675",
+      "statement_sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
+      "decided_at": "2026-12-20T08:07:54Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-20T08:07:56Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function nitrogen-carbon-ceiling",
+      "epistemic": {
+        "status": "CONDITIONALLY_PROVED",
+        "premises": [
+          {
+            "id": "M-FixedCN",
+            "kind": "empirical",
+            "text": "New biomass in a stand is built at a carbon-to-nitrogen ratio r that does not change when the stand's nitrogen supply changes."
+          },
+          {
+            "id": "M-LiebigMin",
+            "kind": "modelling",
+            "text": "A stand's carbon gain equals the minimum of r times available nitrogen and a carbon potential set by the other limits, so it rises one-for-one (times r) with nitrogen until a sharp kink and is flat beyond it, with no co-limitation."
+          }
+        ],
+        "promote": false
+      }
+    },
+    {
       "statement": "P2.Afforestation",
       "class": "RECERT",
       "status": "DECLINED",

@@ -1,13 +1,13 @@
-"""_hf._get H1: passing Hub failures are retried, real ones are not."""
+"""_hf._get H1: passing Hub failures are retried, real ones are not. (unittest only: CI has no pytest.)"""
 from __future__ import annotations
 
 import io
 import sys
+import unittest
 import urllib.error
 from email.message import Message
 from pathlib import Path
-
-import pytest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import _hf  # noqa: E402
@@ -28,47 +28,47 @@ def http(code, retry_after=None):
     return urllib.error.HTTPError("https://huggingface.co/x", code, "x", h, None)
 
 
-def patch(monkeypatch, outcomes):
-    calls, sleeps = [], []
+class HfRetry(unittest.TestCase):
+    def run_get(self, outcomes):
+        calls, sleeps = [], []
 
-    def urlopen(req, timeout=0):
-        calls.append(req.full_url)
-        o = outcomes[min(len(calls) - 1, len(outcomes) - 1)]
-        if isinstance(o, Exception):
-            raise o
-        return Resp(o)
-    monkeypatch.setattr(_hf.urllib.request, "urlopen", urlopen)
-    monkeypatch.setattr(_hf.time, "sleep", sleeps.append)
-    return calls, sleeps
+        def urlopen(req, timeout=0):
+            calls.append(req.full_url)
+            o = outcomes[min(len(calls) - 1, len(outcomes) - 1)]
+            if isinstance(o, Exception):
+                raise o
+            return Resp(o)
+        with mock.patch.object(_hf.urllib.request, "urlopen", urlopen), \
+                mock.patch.object(_hf.time, "sleep", sleeps.append):
+            try:
+                return _hf._get("https://huggingface.co/x"), calls, sleeps
+            except Exception as e:  # noqa: BLE001
+                return e, calls, sleeps
+
+    def test_h1_429_then_success(self):
+        out, calls, sleeps = self.run_get([http(429, 7), http(503), b"ok"])
+        self.assertEqual((out, len(calls), sleeps), (b"ok", 3, [7.0, 10.0]))   # Retry-After, then backoff
+
+    def test_h1_retry_after_is_capped(self):
+        out, _, sleeps = self.run_get([http(429, 99999), b"ok"])
+        self.assertEqual((out, sleeps), (b"ok", [_hf.MAX_WAIT]))
+
+    def test_h1_timeouts_and_dropped_connections_retry(self):
+        out, calls, _ = self.run_get([TimeoutError(), urllib.error.URLError("reset"), b"ok"])
+        self.assertEqual((out, len(calls)), (b"ok", 3))
+
+    def test_h1_real_errors_are_raised_at_once(self):
+        for code in (400, 401, 403, 404):
+            with self.subTest(code=code):
+                out, calls, sleeps = self.run_get([http(code)])
+                self.assertIsInstance(out, urllib.error.HTTPError)
+                self.assertEqual((out.code, len(calls), sleeps), (code, 1, []))
+
+    def test_h1_gives_up_with_the_last_error(self):
+        out, calls, sleeps = self.run_get([http(429)])
+        self.assertIsInstance(out, urllib.error.HTTPError)
+        self.assertEqual((out.code, len(calls), len(sleeps)), (429, _hf.TRIES, _hf.TRIES - 1))
 
 
-def test_h1_429_then_success(monkeypatch):
-    calls, sleeps = patch(monkeypatch, [http(429, 7), http(503), b"ok"])
-    assert _hf._get("https://huggingface.co/x") == b"ok"
-    assert len(calls) == 3 and sleeps == [7.0, 10.0]             # Retry-After, then backoff
-
-
-def test_h1_retry_after_is_capped(monkeypatch):
-    _, sleeps = patch(monkeypatch, [http(429, 99999), b"ok"])
-    _hf._get("https://huggingface.co/x")
-    assert sleeps == [_hf.MAX_WAIT]
-
-
-def test_h1_timeouts_and_dropped_connections_retry(monkeypatch):
-    calls, _ = patch(monkeypatch, [TimeoutError(), urllib.error.URLError("reset"), b"ok"])
-    assert _hf._get("https://huggingface.co/x") == b"ok" and len(calls) == 3
-
-
-@pytest.mark.parametrize("code", [400, 401, 403, 404])
-def test_h1_real_errors_are_raised_at_once(monkeypatch, code):
-    calls, sleeps = patch(monkeypatch, [http(code)])
-    with pytest.raises(urllib.error.HTTPError) as e:
-        _hf._get("https://huggingface.co/x")
-    assert e.value.code == code and len(calls) == 1 and sleeps == []
-
-
-def test_h1_gives_up_with_the_last_error(monkeypatch):
-    calls, sleeps = patch(monkeypatch, [http(429)])
-    with pytest.raises(urllib.error.HTTPError) as e:
-        _hf._get("https://huggingface.co/x")
-    assert e.value.code == 429 and len(calls) == _hf.TRIES and len(sleeps) == _hf.TRIES - 1
+if __name__ == "__main__":
+    unittest.main()

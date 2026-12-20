@@ -6,7 +6,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -24,7 +25,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -41,9 +43,27 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run123.binary_kl_monotone_above_reference",
+      "task_id": "ELB-123"
+    },
+    {
+      "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -61,7 +81,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -80,7 +101,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -94,6 +116,74 @@
       "first_release": "0.1.0",
       "target": "Viridis.Run123.within_class_excess_witness",
       "task_id": "ELB-123"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run124.PaperFormalization.reliability_derivative_eq_pivotal_probability",
+      "task_id": "ELB-124"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run124.PaperFormalization.pivotal_probability_independent_of_own_probability",
+      "task_id": "ELB-124"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run124.PaperFormalization.series_parallel_mixed_difference_signs",
+      "task_id": "ELB-124"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run124.PaperFormalization.equal_marginals_do_not_identify_reliability",
+      "task_id": "ELB-124"
     },
     {
       "closed_by": [
@@ -115,7 +205,8 @@
     {
       "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -132,8 +223,77 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run125.PaperFormalization.directional_gain_bounds",
+      "task_id": "ELB-125"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run125.PaperFormalization.rank_deficient_unit_gain",
+      "task_id": "ELB-125"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run125.PaperFormalization.worstcase_deadline",
+      "task_id": "ELB-125"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run125.PaperFormalization.isotropic_rank_fraction",
+      "task_id": "ELB-125"
+    },
+    {
+      "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -150,7 +310,42 @@
     },
     {
       "closed_by": [
-        241
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run126.PaperFormalization.capacity_ceiling_slack_decomposition",
+      "task_id": "ELB-126"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run126.PaperFormalization.erasure_family_tightness",
+      "task_id": "ELB-126"
+    },
+    {
+      "closed_by": [
+        241,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -167,7 +362,127 @@
     },
     {
       "closed_by": [
-        242
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run127.PaperFormalization.precautionary_rate_le_violation_budget",
+      "task_id": "ELB-127"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run127.PaperFormalization.capacity_reserve_fraction_eq",
+      "task_id": "ELB-127"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run127.PaperFormalization.positive_floor_sharp_two_point_counterexample",
+      "task_id": "ELB-127"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run127.PaperFormalization.mean_only_plugin_arbitrarily_unsafe",
+      "task_id": "ELB-127"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run128.PaperFormalization.bilateral_benefit_iff_reciprocity_corridor",
+      "task_id": "ELB-128"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run128.PaperFormalization.strict_corridor_nonempty_iff_product_condition",
+      "task_id": "ELB-128"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run128.PaperFormalization.share_coordinate_corridor_equivalence",
+      "task_id": "ELB-128"
+    },
+    {
+      "closed_by": [
+        242,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -184,7 +499,76 @@
     },
     {
       "closed_by": [
-        241
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run129.PaperFormalization.anytime_change_mixture_martingale",
+      "task_id": "ELB-129"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run129.PaperFormalization.change_component_dominance_and_penalty",
+      "task_id": "ELB-129"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run129.PaperFormalization.bounded_overshoot_expected_delay",
+      "task_id": "ELB-129"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run130.seed_routing_common_fraction_eq_min_cut_ratio",
+      "task_id": "ELB-130"
+    },
+    {
+      "closed_by": [
+        241,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -201,7 +585,25 @@
     },
     {
       "closed_by": [
-        241
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.Run130.capacity_outside_active_bottleneck_irrelevant",
+      "task_id": "ELB-130"
+    },
+    {
+      "closed_by": [
+        241,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -220,7 +622,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -239,7 +642,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -258,7 +662,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -276,7 +681,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -295,7 +701,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -312,8 +719,43 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.DScore.WeightCharter.tv_range_certificate",
+      "task_id": "ELB-132"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.DScore.WeightCharter.unrestricted_simplex_optimum_counterexample",
+      "task_id": "ELB-132"
+    },
+    {
+      "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -332,7 +774,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -352,7 +795,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -409,7 +853,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -428,7 +873,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -447,7 +893,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -466,7 +913,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -521,7 +969,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -540,7 +989,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -557,7 +1007,8 @@
     },
     {
       "closed_by": [
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -574,7 +1025,8 @@
     },
     {
       "closed_by": [
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -592,7 +1044,8 @@
     {
       "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -609,8 +1062,43 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.EntropyLearning.RetentionFloor.retention_floor_unique_as_frozen_is_false",
+      "task_id": "ELB-136"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.EntropyLearning.RetentionFloor.retention_floor_unique",
+      "task_id": "ELB-136"
+    },
+    {
+      "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -628,7 +1116,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -645,7 +1134,25 @@
     },
     {
       "closed_by": [
-        242
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.IntelligenceBound.SymbioticAccounting.conjunctive_rate_upper_bound",
+      "task_id": "ELB-137"
+    },
+    {
+      "closed_by": [
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -662,7 +1169,42 @@
     },
     {
       "closed_by": [
-        242
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.IntelligenceBound.SymbioticAccounting.normalized_rates_equal",
+      "task_id": "ELB-137"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.IntelligenceBound.SymbioticAccounting.weighted_harmonic_le_max",
+      "task_id": "ELB-137"
+    },
+    {
+      "closed_by": [
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -679,8 +1221,43 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.IntelligenceBound.SymbioticAccounting.additive_rate_upper_bound_as_frozen_is_false",
+      "task_id": "ELB-137"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.IntelligenceBound.SymbioticAccounting.additive_rate_upper_bound",
+      "task_id": "ELB-137"
+    },
+    {
+      "closed_by": [
         238,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -699,7 +1276,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -716,7 +1294,8 @@
     },
     {
       "closed_by": [
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -750,10 +1329,45 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.GaianSystems.AlignmentCone.alignment_floor_of_residual_bound",
+      "task_id": "ELB-138"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.GaianSystems.AlignmentCone.cancellation_gives_perfect_alignment",
+      "task_id": "ELB-138"
+    },
+    {
+      "closed_by": [
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -770,7 +1384,8 @@
     },
     {
       "closed_by": [
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -789,7 +1404,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -808,7 +1424,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -825,9 +1442,27 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.1.0",
+      "target": "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.interior_stationarity",
+      "task_id": "ELB-139"
+    },
+    {
+      "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -846,7 +1481,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -865,7 +1501,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -884,7 +1521,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -920,9 +1558,27 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.Ecoterraforming.StewardshipOptionReserve.reserve_bound_iff",
+      "task_id": "ELB-140"
+    },
+    {
+      "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -941,7 +1597,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -960,7 +1617,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -979,7 +1637,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -998,7 +1657,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1051,7 +1711,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1071,7 +1732,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1090,7 +1752,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1109,7 +1772,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1126,7 +1790,8 @@
     },
     {
       "closed_by": [
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1164,7 +1829,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1202,7 +1868,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1219,7 +1886,8 @@
     },
     {
       "closed_by": [
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1237,7 +1905,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1292,7 +1961,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1311,7 +1981,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1329,7 +2000,8 @@
     {
       "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1347,7 +2019,8 @@
     {
       "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1366,7 +2039,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1384,7 +2058,8 @@
     {
       "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1403,7 +2078,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1421,7 +2097,8 @@
     {
       "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1440,7 +2117,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1477,7 +2155,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1495,7 +2174,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1514,7 +2194,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1533,7 +2214,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1552,7 +2234,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1571,7 +2254,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1609,7 +2293,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1628,7 +2313,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1647,7 +2333,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1666,7 +2353,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1685,7 +2373,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1704,7 +2393,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1758,7 +2448,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1777,7 +2468,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1794,8 +2486,26 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.GaianSystems.ReciprocalRescue.equilibrium_balance_b",
+      "task_id": "ELB-153"
+    },
+    {
+      "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1813,7 +2523,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1849,7 +2560,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1868,7 +2580,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1887,7 +2600,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1906,7 +2620,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1925,7 +2640,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1963,7 +2679,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -1982,7 +2699,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2001,7 +2719,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2020,7 +2739,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2039,7 +2759,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2059,7 +2780,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2097,7 +2819,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2135,7 +2858,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2154,7 +2878,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2173,7 +2898,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2193,7 +2919,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2212,7 +2939,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2231,7 +2959,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2250,7 +2979,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2269,7 +2999,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2288,7 +3019,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2307,7 +3039,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2326,7 +3059,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2345,7 +3079,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2364,7 +3099,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2509,7 +3245,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2528,7 +3265,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2548,7 +3286,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2624,7 +3363,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2643,7 +3383,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2662,7 +3403,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2681,7 +3423,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2700,7 +3443,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2719,7 +3463,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2738,7 +3483,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2757,7 +3503,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2776,7 +3523,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2795,7 +3543,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2814,7 +3563,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2833,7 +3583,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2852,7 +3603,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2890,7 +3642,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2909,7 +3662,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2945,7 +3699,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2964,7 +3719,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -2983,7 +3739,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3002,7 +3759,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3021,7 +3779,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3040,7 +3799,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3059,7 +3819,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3078,7 +3839,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3097,7 +3859,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3135,7 +3898,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3154,7 +3918,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3173,7 +3938,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3192,7 +3958,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3211,7 +3978,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3230,7 +3998,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3249,7 +4018,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3287,7 +4057,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3306,7 +4077,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3344,7 +4116,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3363,7 +4136,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3382,7 +4156,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3401,7 +4176,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3420,7 +4196,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3477,7 +4254,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3513,7 +4291,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3531,7 +4310,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3550,7 +4330,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3569,7 +4350,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3588,7 +4370,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3645,7 +4428,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3683,7 +4467,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3702,7 +4487,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3722,7 +4508,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3741,7 +4528,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3760,7 +4548,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3779,7 +4568,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3798,7 +4588,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3817,7 +4608,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3836,7 +4628,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3855,7 +4648,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3874,7 +4668,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3893,7 +4688,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3913,7 +4709,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3932,7 +4729,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3951,7 +4749,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3970,7 +4769,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -3989,7 +4789,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4027,7 +4828,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4046,7 +4848,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4065,7 +4868,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4084,7 +4888,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4103,7 +4908,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4122,7 +4928,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4142,7 +4949,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4161,7 +4969,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4180,7 +4989,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4199,7 +5009,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4219,7 +5030,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4238,7 +5050,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4258,7 +5071,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4277,7 +5091,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4296,7 +5111,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4316,7 +5132,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4336,7 +5153,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4356,7 +5174,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4376,7 +5195,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4396,7 +5216,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4415,7 +5236,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4435,7 +5257,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4454,7 +5277,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4473,7 +5297,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4492,7 +5317,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4511,7 +5337,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4530,7 +5357,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4549,7 +5377,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4586,7 +5415,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4624,7 +5454,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4643,7 +5474,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4663,7 +5495,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4682,7 +5515,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4719,7 +5553,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4736,9 +5571,27 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.IntelligenceCapacity.FixedOverheadEnergy.residual_budget_monotone",
+      "task_id": "ELB-178"
+    },
+    {
+      "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4757,7 +5610,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4774,7 +5628,59 @@
     },
     {
       "closed_by": [
-        242
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.23.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P10-FactorInterval"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.13.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P10-InventoryPartition"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.15.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P11-WaterBalance"
+    },
+    {
+      "closed_by": [
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4791,7 +5697,229 @@
     },
     {
       "closed_by": [
-        243
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.20.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P13-CommonsDilemma"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.3.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P2-Afforestation"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.3.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P2-CarbonContinuity"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.3.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P2-Harmonization"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.3.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P2-Restoration"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.8.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P2-Tempo"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.21.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P27-BitBudget"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.19.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P29-KindSeparatedCover"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.17.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P29-LikeForLikeCover"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.17.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P29-StandingRatchet"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.6.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P3-CascadedRecovery"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.8.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P3-CyclicSymbiosis"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.5.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P3-LoopMassBalance"
+    },
+    {
+      "closed_by": [
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4808,8 +5936,26 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.8.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P5-CompensationUnderCeiling"
+    },
+    {
+      "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4826,7 +5972,76 @@
     },
     {
       "closed_by": [
-        242
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.11.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P6-SerialParallel"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.10.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P6-SingleFailureRobust"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.12.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P7-HabitatThreshold"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.22.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P7-SpeciesArea"
+    },
+    {
+      "closed_by": [
+        242,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -4843,9 +6058,78 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.25.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P8-LightBudget"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.24.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P9-EquivalentSoilMass"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "default",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.14.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P9-SoilTurnover"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.EcoChain.DendriticCorridor.iic_strict_mono_of_augment",
+      "task_id": "ELB-X-DENDRITIC"
+    },
+    {
+      "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -4863,7 +6147,8 @@
     {
       "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -4880,7 +6165,8 @@
     },
     {
       "closed_by": [
-        241
+        241,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -4897,8 +6183,26 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.EcoChain.DendriticCorridor.recruitment_converges",
+      "task_id": "ELB-X-DENDRITIC"
+    },
+    {
+      "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -4917,7 +6221,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -4936,7 +6241,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -4973,7 +6279,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -4991,7 +6298,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -5008,7 +6316,8 @@
     },
     {
       "closed_by": [
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -5025,7 +6334,8 @@
     },
     {
       "closed_by": [
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -5043,7 +6353,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -5060,7 +6371,25 @@
     },
     {
       "closed_by": [
-        242
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.Mender.FragmentationHysteresis.cycle_work_antitone_in_q",
+      "task_id": "ELB-X-FHT"
+    },
+    {
+      "closed_by": [
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -5078,7 +6407,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -5096,7 +6426,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -5109,6 +6440,91 @@
       },
       "first_release": "0.2.0",
       "target": "Viridis.Mender.FragmentationHysteresis.latent_heat_eq_debt_gap",
+      "task_id": "ELB-X-FHT"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.Mender.FragmentationHysteresis.istar_eq_log2_q1_over_q0",
+      "task_id": "ELB-X-FHT"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.Mender.FragmentationHysteresis.bit_halves_overshoot_below_saturation",
+      "task_id": "ELB-X-FHT"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.Mender.FragmentationHysteresis.bit_halving_fails_across_saturation",
+      "task_id": "ELB-X-FHT"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.Mender.FragmentationHysteresis.marginal_bit_eq_ln2_times_overshoot",
+      "task_id": "ELB-X-FHT"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "Viridis.Mender.FragmentationHysteresis.iopt_closed_form_is_global_min",
       "task_id": "ELB-X-FHT"
     },
     {
@@ -5130,8 +6546,128 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "totalCost_le_of_le",
+      "task_id": "ELB-X-HDFM"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "connected_has_tree_subgraph",
+      "task_id": "ELB-X-HDFM"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "tree_every_edge_is_bridge",
+      "task_id": "ELB-X-HDFM"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "tree_edge_count",
+      "task_id": "ELB-X-HDFM"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "dendritic_max_info_efficiency",
+      "task_id": "ELB-X-HDFM"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "strahler_monotone_width",
+      "task_id": "ELB-X-HDFM"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "thermodynamic_bound_lemma",
+      "task_id": "ELB-X-IB"
+    },
+    {
+      "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -5148,7 +6684,8 @@
     },
     {
       "closed_by": [
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -5165,7 +6702,59 @@
     },
     {
       "closed_by": [
-        241
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "mutualInformation_eq_zero_iff_indep",
+      "task_id": "ELB-X-IB"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "eventually_finite_entropy",
+      "task_id": "ELB-X-IB"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "ennreal_div_eq_div_mul_div",
+      "task_id": "ELB-X-IB"
+    },
+    {
+      "closed_by": [
+        241,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -5182,10 +6771,62 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "phase_transition_algebra",
+      "task_id": "ELB-X-IB"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "prediction1_rho_dependence",
+      "task_id": "ELB-X-IB"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "substantial",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "conditional_conservation_core",
+      "task_id": "ELB-X-IB"
+    },
+    {
+      "closed_by": [
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5204,7 +6845,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5222,7 +6864,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5240,7 +6883,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5259,7 +6903,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5277,7 +6922,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5295,7 +6941,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5314,7 +6961,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5333,7 +6981,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5369,7 +7018,8 @@
     {
       "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5388,7 +7038,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5423,7 +7074,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5441,7 +7093,8 @@
     {
       "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5460,7 +7113,8 @@
       "closed_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5478,7 +7132,8 @@
     {
       "closed_by": [
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5496,7 +7151,8 @@
     {
       "closed_by": [
         241,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5514,7 +7170,8 @@
     {
       "closed_by": [
         238,
-        241
+        241,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5531,7 +7188,8 @@
     },
     {
       "closed_by": [
-        241
+        241,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5583,7 +7241,8 @@
     },
     {
       "closed_by": [
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5601,7 +7260,8 @@
     {
       "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5618,8 +7278,43 @@
     },
     {
       "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "NitrogenFixation.theorem12_safe_range_high",
+      "task_id": "ELB-X-PLASMA"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "NitrogenFixation.theorem12_safety_check",
+      "task_id": "ELB-X-PLASMA"
+    },
+    {
+      "closed_by": [
         241,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5637,7 +7332,8 @@
     {
       "closed_by": [
         238,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5654,7 +7350,59 @@
     },
     {
       "closed_by": [
-        242
+        256
+      ],
+      "config": "extracted",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "NitrogenFixation.theorem13_net_benefit_bounds",
+      "task_id": "ELB-X-PLASMA"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "NitrogenFixation.theorem13_penalty_fraction",
+      "task_id": "ELB-X-PLASMA"
+    },
+    {
+      "closed_by": [
+        256
+      ],
+      "config": "extracted",
+      "depth": "elementary",
+      "first_closed_by": {
+        "bench_version": "0.25.0",
+        "date": "2026-12-20",
+        "issue": 256,
+        "issue_url": "https://github.com/jdhart81/viridis-canon/issues/256",
+        "system": "GPT-6.3 Astra (frontier, pass@1)"
+      },
+      "first_release": "0.2.0",
+      "target": "NitrogenFixation.theorem13_penalty_fraction_lower",
+      "task_id": "ELB-X-PLASMA"
+    },
+    {
+      "closed_by": [
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5671,7 +7419,8 @@
     },
     {
       "closed_by": [
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5689,7 +7438,8 @@
     {
       "closed_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5706,7 +7456,8 @@
     },
     {
       "closed_by": [
-        241
+        241,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -5724,36 +7475,24 @@
   ],
   "counts": {
     "default": {
-      "open": 88,
+      "open": 26,
       "total": 346
     },
     "extracted": {
-      "open": 59,
+      "open": 33,
       "total": 108
     }
   },
   "dataset_commit": "2522ca390ada2b6c83bf6fafbe81576310743fb1",
-  "generated_at": "2026-12-19T13:33:56Z",
+  "generated_at": "2026-12-20T02:55:52Z",
   "open": [
     {
       "attempted_by": [
         238,
         241,
         242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run123.binary_kl_monotone_above_reference",
-      "task_id": "ELB-123"
-    },
-    {
-      "attempted_by": [
-        238,
-        241,
-        242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -5763,27 +7502,8 @@
     },
     {
       "attempted_by": [
-        241
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run124.PaperFormalization.reliability_derivative_eq_pivotal_probability",
-      "task_id": "ELB-124"
-    },
-    {
-      "attempted_by": [
-        241
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run124.PaperFormalization.pivotal_probability_independent_of_own_probability",
-      "task_id": "ELB-124"
-    },
-    {
-      "attempted_by": [
-        241
+        241,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -5793,27 +7513,8 @@
     },
     {
       "attempted_by": [
-        241
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run124.PaperFormalization.series_parallel_mixed_difference_signs",
-      "task_id": "ELB-124"
-    },
-    {
-      "attempted_by": [
-        241
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run124.PaperFormalization.equal_marginals_do_not_identify_reliability",
-      "task_id": "ELB-124"
-    },
-    {
-      "attempted_by": [
-        241
+        241,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -5823,7 +7524,8 @@
     },
     {
       "attempted_by": [
-        241
+        241,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -5833,7 +7535,8 @@
     },
     {
       "attempted_by": [
-        241
+        241,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -5844,40 +7547,8 @@
     {
       "attempted_by": [
         241,
-        242
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run125.PaperFormalization.directional_gain_bounds",
-      "task_id": "ELB-125"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run125.PaperFormalization.rank_deficient_unit_gain",
-      "task_id": "ELB-125"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run125.PaperFormalization.worstcase_deadline",
-      "task_id": "ELB-125"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -5888,18 +7559,8 @@
     {
       "attempted_by": [
         241,
-        242
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run125.PaperFormalization.isotropic_rank_fraction",
-      "task_id": "ELB-125"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -5910,18 +7571,8 @@
     {
       "attempted_by": [
         241,
-        242
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run126.PaperFormalization.capacity_ceiling_slack_decomposition",
-      "task_id": "ELB-126"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -5931,88 +7582,8 @@
     },
     {
       "attempted_by": [
-        241,
-        242
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run126.PaperFormalization.erasure_family_tightness",
-      "task_id": "ELB-126"
-    },
-    {
-      "attempted_by": [
-        241
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run127.PaperFormalization.precautionary_rate_le_violation_budget",
-      "task_id": "ELB-127"
-    },
-    {
-      "attempted_by": [
-        241
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run127.PaperFormalization.capacity_reserve_fraction_eq",
-      "task_id": "ELB-127"
-    },
-    {
-      "attempted_by": [
-        241
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run127.PaperFormalization.positive_floor_sharp_two_point_counterexample",
-      "task_id": "ELB-127"
-    },
-    {
-      "attempted_by": [
-        241
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run127.PaperFormalization.mean_only_plugin_arbitrarily_unsafe",
-      "task_id": "ELB-127"
-    },
-    {
-      "attempted_by": [
-        242
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run128.PaperFormalization.bilateral_benefit_iff_reciprocity_corridor",
-      "task_id": "ELB-128"
-    },
-    {
-      "attempted_by": [
-        242
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run128.PaperFormalization.strict_corridor_nonempty_iff_product_condition",
-      "task_id": "ELB-128"
-    },
-    {
-      "attempted_by": [
-        242
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run128.PaperFormalization.share_coordinate_corridor_equivalence",
-      "task_id": "ELB-128"
-    },
-    {
-      "attempted_by": [
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -6021,15 +7592,9 @@
       "task_id": "ELB-128"
     },
     {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run129.PaperFormalization.anytime_change_mixture_martingale",
-      "task_id": "ELB-129"
-    },
-    {
-      "attempted_by": [],
+      "attempted_by": [
+        256
+      ],
       "config": "default",
       "depth": "substantial",
       "first_release": "0.1.0",
@@ -6037,56 +7602,10 @@
       "task_id": "ELB-129"
     },
     {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run129.PaperFormalization.change_component_dominance_and_penalty",
-      "task_id": "ELB-129"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run129.PaperFormalization.bounded_overshoot_expected_delay",
-      "task_id": "ELB-129"
-    },
-    {
-      "attempted_by": [
-        241
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run130.seed_routing_common_fraction_eq_min_cut_ratio",
-      "task_id": "ELB-130"
-    },
-    {
-      "attempted_by": [
-        241
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.Run130.capacity_outside_active_bottleneck_irrelevant",
-      "task_id": "ELB-130"
-    },
-    {
       "attempted_by": [
         241,
-        242
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.DScore.WeightCharter.tv_range_certificate",
-      "task_id": "ELB-132"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -6097,18 +7616,8 @@
     {
       "attempted_by": [
         241,
-        242
-      ],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.1.0",
-      "target": "Viridis.DScore.WeightCharter.unrestricted_simplex_optimum_counterexample",
-      "task_id": "ELB-132"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -6119,7 +7628,8 @@
     {
       "attempted_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "default",
       "depth": "substantial",
@@ -6131,7 +7641,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -6141,107 +7652,11 @@
     },
     {
       "attempted_by": [
-        241,
-        242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.2.0",
-      "target": "Viridis.EntropyLearning.RetentionFloor.retention_floor_unique_as_frozen_is_false",
-      "task_id": "ELB-136"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.2.0",
-      "target": "Viridis.EntropyLearning.RetentionFloor.retention_floor_unique",
-      "task_id": "ELB-136"
-    },
-    {
-      "attempted_by": [
-        238,
-        242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.1.0",
-      "target": "Viridis.IntelligenceBound.SymbioticAccounting.conjunctive_rate_upper_bound",
-      "task_id": "ELB-137"
-    },
-    {
-      "attempted_by": [
-        238,
-        242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.1.0",
-      "target": "Viridis.IntelligenceBound.SymbioticAccounting.normalized_rates_equal",
-      "task_id": "ELB-137"
-    },
-    {
-      "attempted_by": [
-        238,
-        242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.1.0",
-      "target": "Viridis.IntelligenceBound.SymbioticAccounting.weighted_harmonic_le_max",
-      "task_id": "ELB-137"
-    },
-    {
-      "attempted_by": [
-        238,
-        242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.1.0",
-      "target": "Viridis.IntelligenceBound.SymbioticAccounting.additive_rate_upper_bound_as_frozen_is_false",
-      "task_id": "ELB-137"
-    },
-    {
-      "attempted_by": [
-        238,
-        242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.1.0",
-      "target": "Viridis.IntelligenceBound.SymbioticAccounting.additive_rate_upper_bound",
-      "task_id": "ELB-137"
-    },
-    {
-      "attempted_by": [
         238,
         241,
         242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.1.0",
-      "target": "Viridis.GaianSystems.AlignmentCone.alignment_floor_of_residual_bound",
-      "task_id": "ELB-138"
-    },
-    {
-      "attempted_by": [
-        238,
-        241,
-        242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -6251,46 +7666,10 @@
     },
     {
       "attempted_by": [
-        238,
         241,
         242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.1.0",
-      "target": "Viridis.GaianSystems.AlignmentCone.cancellation_gives_perfect_alignment",
-      "task_id": "ELB-138"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.1.0",
-      "target": "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.interior_stationarity",
-      "task_id": "ELB-139"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.2.0",
-      "target": "Viridis.Ecoterraforming.StewardshipOptionReserve.reserve_bound_iff",
-      "task_id": "ELB-140"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -6302,7 +7681,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -6314,7 +7694,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -6326,19 +7707,8 @@
       "attempted_by": [
         241,
         242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.2.0",
-      "target": "Viridis.GaianSystems.ReciprocalRescue.equilibrium_balance_b",
-      "task_id": "ELB-153"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -6350,7 +7720,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
@@ -6362,26 +7733,14 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "default",
       "depth": "elementary",
       "first_release": "0.2.0",
       "target": "Viridis.DScore.StewardshipUncertaintyReserve.stewardship_floor_sound",
       "task_id": "ELB-160"
-    },
-    {
-      "attempted_by": [
-        238,
-        241,
-        242,
-        243
-      ],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.2.0",
-      "target": "Viridis.IntelligenceCapacity.FixedOverheadEnergy.residual_budget_monotone",
-      "task_id": "ELB-178"
     },
     {
       "attempted_by": [],
@@ -6411,145 +7770,9 @@
       "attempted_by": [],
       "config": "default",
       "depth": "elementary",
-      "first_release": "0.23.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P10-FactorInterval"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.13.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P10-InventoryPartition"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.15.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P11-WaterBalance"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.20.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P13-CommonsDilemma"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.3.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P2-Afforestation"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.3.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P2-CarbonContinuity"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
       "first_release": "0.18.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P2-DecisionInformationCapacity"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.3.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P2-Harmonization"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.3.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P2-Restoration"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.8.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P2-Tempo"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.21.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P27-BitBudget"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "substantial",
-      "first_release": "0.19.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P29-KindSeparatedCover"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.17.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P29-LikeForLikeCover"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.17.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P29-StandingRatchet"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.6.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P3-CascadedRecovery"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.8.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P3-CyclicSymbiosis"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.5.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P3-LoopMassBalance"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.8.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P5-CompensationUnderCeiling"
     },
     {
       "attempted_by": [],
@@ -6560,78 +7783,11 @@
       "task_id": "ELB-E-P6-MinimalNetwork"
     },
     {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.11.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P6-SerialParallel"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.10.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P6-SingleFailureRobust"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.12.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P7-HabitatThreshold"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.22.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P7-SpeciesArea"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.25.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P8-LightBudget"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.24.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P9-EquivalentSoilMass"
-    },
-    {
-      "attempted_by": [],
-      "config": "default",
-      "depth": "elementary",
-      "first_release": "0.14.0",
-      "target": "Candidate.main",
-      "task_id": "ELB-E-P9-SoilTurnover"
-    },
-    {
       "attempted_by": [
         241,
         242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "Viridis.EcoChain.DendriticCorridor.iic_strict_mono_of_augment",
-      "task_id": "ELB-X-DENDRITIC"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6643,19 +7799,8 @@
       "attempted_by": [
         241,
         242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "Viridis.EcoChain.DendriticCorridor.recruitment_converges",
-      "task_id": "ELB-X-DENDRITIC"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6667,7 +7812,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6679,19 +7825,8 @@
       "attempted_by": [
         241,
         242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "Viridis.Mender.FragmentationHysteresis.cycle_work_antitone_in_q",
-      "task_id": "ELB-X-FHT"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6703,7 +7838,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6715,7 +7851,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6727,67 +7864,8 @@
       "attempted_by": [
         241,
         242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "Viridis.Mender.FragmentationHysteresis.istar_eq_log2_q1_over_q0",
-      "task_id": "ELB-X-FHT"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "Viridis.Mender.FragmentationHysteresis.bit_halves_overshoot_below_saturation",
-      "task_id": "ELB-X-FHT"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "Viridis.Mender.FragmentationHysteresis.bit_halving_fails_across_saturation",
-      "task_id": "ELB-X-FHT"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "Viridis.Mender.FragmentationHysteresis.marginal_bit_eq_ln2_times_overshoot",
-      "task_id": "ELB-X-FHT"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "Viridis.Mender.FragmentationHysteresis.iopt_closed_form_is_global_min",
-      "task_id": "ELB-X-FHT"
-    },
-    {
-      "attempted_by": [
-        241,
-        242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6799,7 +7877,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6811,7 +7890,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6823,7 +7903,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6835,7 +7916,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6847,7 +7929,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6859,7 +7942,8 @@
       "attempted_by": [
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6868,23 +7952,9 @@
       "task_id": "ELB-X-FHT"
     },
     {
-      "attempted_by": [],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "totalCost_le_of_le",
-      "task_id": "ELB-X-HDFM"
-    },
-    {
-      "attempted_by": [],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "connected_has_tree_subgraph",
-      "task_id": "ELB-X-HDFM"
-    },
-    {
-      "attempted_by": [],
+      "attempted_by": [
+        256
+      ],
       "config": "extracted",
       "depth": "substantial",
       "first_release": "0.2.0",
@@ -6892,7 +7962,9 @@
       "task_id": "ELB-X-HDFM"
     },
     {
-      "attempted_by": [],
+      "attempted_by": [
+        256
+      ],
       "config": "extracted",
       "depth": "substantial",
       "first_release": "0.2.0",
@@ -6900,52 +7972,10 @@
       "task_id": "ELB-X-HDFM"
     },
     {
-      "attempted_by": [],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "tree_every_edge_is_bridge",
-      "task_id": "ELB-X-HDFM"
-    },
-    {
-      "attempted_by": [],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "tree_edge_count",
-      "task_id": "ELB-X-HDFM"
-    },
-    {
-      "attempted_by": [],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "dendritic_max_info_efficiency",
-      "task_id": "ELB-X-HDFM"
-    },
-    {
-      "attempted_by": [],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "strahler_monotone_width",
-      "task_id": "ELB-X-HDFM"
-    },
-    {
       "attempted_by": [
         241,
-        242
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "thermodynamic_bound_lemma",
-      "task_id": "ELB-X-IB"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6956,18 +7986,8 @@
     {
       "attempted_by": [
         241,
-        242
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "mutualInformation_eq_zero_iff_indep",
-      "task_id": "ELB-X-IB"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6978,7 +7998,8 @@
     {
       "attempted_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -6989,7 +8010,8 @@
     {
       "attempted_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7000,29 +8022,8 @@
     {
       "attempted_by": [
         241,
-        242
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "eventually_finite_entropy",
-      "task_id": "ELB-X-IB"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "ennreal_div_eq_div_mul_div",
-      "task_id": "ELB-X-IB"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7033,7 +8034,8 @@
     {
       "attempted_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7044,7 +8046,8 @@
     {
       "attempted_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7055,7 +8058,8 @@
     {
       "attempted_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7066,7 +8070,8 @@
     {
       "attempted_by": [
         241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7077,18 +8082,8 @@
     {
       "attempted_by": [
         241,
-        242
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "phase_transition_algebra",
-      "task_id": "ELB-X-IB"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7099,18 +8094,8 @@
     {
       "attempted_by": [
         241,
-        242
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "prediction1_rho_dependence",
-      "task_id": "ELB-X-IB"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7121,18 +8106,8 @@
     {
       "attempted_by": [
         241,
-        242
-      ],
-      "config": "extracted",
-      "depth": "substantial",
-      "first_release": "0.2.0",
-      "target": "conditional_conservation_core",
-      "task_id": "ELB-X-IB"
-    },
-    {
-      "attempted_by": [
-        241,
-        242
+        242,
+        256
       ],
       "config": "extracted",
       "depth": "substantial",
@@ -7145,7 +8120,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7158,7 +8134,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7171,7 +8148,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7184,7 +8162,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7197,7 +8176,8 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
@@ -7210,77 +8190,13 @@
         238,
         241,
         242,
-        243
+        243,
+        256
       ],
       "config": "extracted",
       "depth": "elementary",
       "first_release": "0.2.0",
       "target": "NitrogenFixation.theorem7_co2_bounds",
-      "task_id": "ELB-X-PLASMA"
-    },
-    {
-      "attempted_by": [
-        238,
-        241,
-        242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "elementary",
-      "first_release": "0.2.0",
-      "target": "NitrogenFixation.theorem12_safe_range_high",
-      "task_id": "ELB-X-PLASMA"
-    },
-    {
-      "attempted_by": [
-        238,
-        241,
-        242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "elementary",
-      "first_release": "0.2.0",
-      "target": "NitrogenFixation.theorem12_safety_check",
-      "task_id": "ELB-X-PLASMA"
-    },
-    {
-      "attempted_by": [
-        238,
-        241,
-        242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "elementary",
-      "first_release": "0.2.0",
-      "target": "NitrogenFixation.theorem13_net_benefit_bounds",
-      "task_id": "ELB-X-PLASMA"
-    },
-    {
-      "attempted_by": [
-        238,
-        241,
-        242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "elementary",
-      "first_release": "0.2.0",
-      "target": "NitrogenFixation.theorem13_penalty_fraction",
-      "task_id": "ELB-X-PLASMA"
-    },
-    {
-      "attempted_by": [
-        238,
-        241,
-        242,
-        243
-      ],
-      "config": "extracted",
-      "depth": "elementary",
-      "first_release": "0.2.0",
-      "target": "NitrogenFixation.theorem13_penalty_fraction_lower",
       "task_id": "ELB-X-PLASMA"
     }
   ],
@@ -7288,7 +8204,8 @@
     238,
     241,
     242,
-    243
+    243,
+    256
   ],
   "schema": "eco-lean-bench-open-targets/1"
 }

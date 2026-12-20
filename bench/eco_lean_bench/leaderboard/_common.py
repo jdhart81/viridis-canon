@@ -39,6 +39,7 @@ MAX_ATTEMPTS = 3                       # L8
 STARTED_MARK = "<!-- elb-leaderboard:started -->"
 LIMIT_MARK = "<!-- elb-leaderboard:limit -->"
 RESULT_MARK = "<!-- elb-leaderboard:result -->"
+WAITING_MARK = "<!-- elb-leaderboard:waiting -->"
 
 
 def sha256(data: bytes) -> str:

@@ -1,0 +1,525 @@
+{
+  "tag": "gemini-4-carbon-pass1",
+  "credited": {
+    "frozen": 282,
+    "extracted": 85
+  },
+  "targets": {
+    "frozen": 346,
+    "extracted": 108
+  },
+  "lean_checks": 434,
+  "tasks": {
+    "extracted/ELB-X-DENDRITIC": [
+      "Viridis.EcoChain.DendriticCorridor.adjacency_multiplier_props",
+      "Viridis.EcoChain.DendriticCorridor.economic_dominance",
+      "Viridis.EcoChain.DendriticCorridor.iic_strict_mono_of_augment",
+      "Viridis.EcoChain.DendriticCorridor.recruitment_converges",
+      "Viridis.EcoChain.DendriticCorridor.sigmoid_lt_one",
+      "Viridis.EcoChain.DendriticCorridor.sigmoid_pos",
+      "Viridis.EcoChain.DendriticCorridor.sigmoid_strictMono"
+    ],
+    "extracted/ELB-X-FHT": [
+      "Viridis.Mender.FragmentationHysteresis.aEff_eq_self_iff",
+      "Viridis.Mender.FragmentationHysteresis.aEff_le_self",
+      "Viridis.Mender.FragmentationHysteresis.bit_halves_overshoot_below_saturation",
+      "Viridis.Mender.FragmentationHysteresis.bit_halving_fails_across_saturation",
+      "Viridis.Mender.FragmentationHysteresis.connective_gain_of_xStar",
+      "Viridis.Mender.FragmentationHysteresis.cycle_work_antitone_in_q",
+      "Viridis.Mender.FragmentationHysteresis.cycle_work_zero_of_q_eq_one",
+      "Viridis.Mender.FragmentationHysteresis.dead_zone_buys_nothing",
+      "Viridis.Mender.FragmentationHysteresis.dead_zone_scales_as_one_over_q",
+      "Viridis.Mender.FragmentationHysteresis.dead_zone_strictAntiOn_q",
+      "Viridis.Mender.FragmentationHysteresis.debt_nonneg_and_zero_iff_perfect",
+      "Viridis.Mender.FragmentationHysteresis.debt_strictAntiOn_q",
+      "Viridis.Mender.FragmentationHysteresis.fht_nonvacuous",
+      "Viridis.Mender.FragmentationHysteresis.iopt_closed_form_is_global_min",
+      "Viridis.Mender.FragmentationHysteresis.istar_eq_log2_q1_over_q0",
+      "Viridis.Mender.FragmentationHysteresis.latent_heat_eq_debt_gap",
+      "Viridis.Mender.FragmentationHysteresis.latent_heat_pos_iff_template_loss",
+      "Viridis.Mender.FragmentationHysteresis.mender_ib_ceiling_never_violated",
+      "Viridis.Mender.FragmentationHysteresis.multiplier_eq_one_over_q",
+      "Viridis.Mender.FragmentationHysteresis.pMin_diverges_at_horizon",
+      "Viridis.Mender.FragmentationHysteresis.pMin_sufficient_at_IB_rate",
+      "Viridis.Mender.FragmentationHysteresis.survey_race_requires_pMin",
+      "Viridis.Mender.FragmentationHysteresis.totalCost_convexOn"
+    ],
+    "extracted/ELB-X-HDFM": [
+      "strahler_monotone_width",
+      "totalCost_le_of_le",
+      "tree_edge_count",
+      "tree_edge_removal_partition",
+      "tree_every_edge_is_bridge"
+    ],
+    "extracted/ELB-X-IB": [
+      "conditional_conservation_core",
+      "ennreal_div_eq_div_mul_div",
+      "eventually_finite_entropy",
+      "finite_memory_dissipation",
+      "indep_self_implies_indep_any",
+      "learning_dissipation_link",
+      "phase_transition_algebra",
+      "thermodynamic_bound_lemma",
+      "thermodynamic_factor_pos_finite"
+    ],
+    "extracted/ELB-X-PLASMA": [
+      "NitrogenFixation.axiom10_consistency",
+      "NitrogenFixation.corollary1_haber_bosch",
+      "NitrogenFixation.corollary1_plasma",
+      "NitrogenFixation.corollary1_plasma_at_T4_cost",
+      "NitrogenFixation.invariant_I2_check",
+      "NitrogenFixation.invariant_I4_check",
+      "NitrogenFixation.invariant_I5_check",
+      "NitrogenFixation.invariant_I5_margin",
+      "NitrogenFixation.lemma1_solar_info_bound",
+      "NitrogenFixation.lemma3_quenching_rate",
+      "NitrogenFixation.theorem10_info_bound_structure",
+      "NitrogenFixation.theorem12_safe_range_high",
+      "NitrogenFixation.theorem12_safe_range_low",
+      "NitrogenFixation.theorem12_safety_check",
+      "NitrogenFixation.theorem13_N2O_penalty_bounds",
+      "NitrogenFixation.theorem13_carbon_benefit",
+      "NitrogenFixation.theorem13_net_benefit_bounds",
+      "NitrogenFixation.theorem13_penalty_fraction",
+      "NitrogenFixation.theorem13_penalty_fraction_lower",
+      "NitrogenFixation.theorem1_min_energy_lower",
+      "NitrogenFixation.theorem1_min_energy_upper",
+      "NitrogenFixation.theorem2_enhancement_exponent_lower",
+      "NitrogenFixation.theorem2_enhancement_exponent_upper",
+      "NitrogenFixation.theorem3a",
+      "NitrogenFixation.theorem3b",
+      "NitrogenFixation.theorem4_annual_bounds",
+      "NitrogenFixation.theorem4_daily_bounds",
+      "NitrogenFixation.theorem4_denom",
+      "NitrogenFixation.theorem4_energy_closure",
+      "NitrogenFixation.theorem4_hourly_bounds",
+      "NitrogenFixation.theorem4_rate_bounds",
+      "NitrogenFixation.theorem4_v1_erratum_factor",
+      "NitrogenFixation.theorem5_partition_sum",
+      "NitrogenFixation.theorem5_stoichiometric_bound",
+      "NitrogenFixation.theorem6_decomp_amplifier",
+      "NitrogenFixation.theorem7_area",
+      "NitrogenFixation.theorem7_carbon_bounds",
+      "NitrogenFixation.theorem7_co2_bounds",
+      "NitrogenFixation.theorem8_linearity",
+      "NitrogenFixation.theorem9_energy_GJ",
+      "NitrogenFixation.theorem9_energy_invested"
+    ],
+    "frozen/ELB-123": [
+      "Viridis.Run123.binary_kl_monotone_above_reference",
+      "Viridis.Run123.equality_iff_reference_conditionals",
+      "Viridis.Run123.kl_chain_rule_habitable_partition",
+      "Viridis.Run123.kl_ge_binary_habitable_mass",
+      "Viridis.Run123.reference_shaped_conditionals_witness",
+      "Viridis.Run123.within_class_excess_witness"
+    ],
+    "frozen/ELB-124": [
+      "Viridis.Run124.PaperFormalization.pivotal_probability_independent_of_own_probability",
+      "Viridis.Run124.PaperFormalization.reliability_derivative_eq_pivotal_probability",
+      "Viridis.Run124.PaperFormalization.series_parallel_mixed_difference_signs",
+      "Viridis.Run124.PaperFormalization.witness_C2",
+      "Viridis.Run124.PaperFormalization.witness_C3",
+      "Viridis.Run124.PaperFormalization.witness_C4"
+    ],
+    "frozen/ELB-125": [
+      "Viridis.Run125.PaperFormalization.rank_deficient_unit_gain",
+      "Viridis.Run125.PaperFormalization.shared_channel_inverse",
+      "Viridis.Run125.PaperFormalization.top_subspace_mean_cost",
+      "Viridis.Run125.PaperFormalization.worstcase_deadline"
+    ],
+    "frozen/ELB-126": [
+      "Viridis.Run126.PaperFormalization.capacity_ceiling_slack_decomposition",
+      "Viridis.Run126.PaperFormalization.erasure_family_tightness",
+      "Viridis.Run126.PaperFormalization.forbidden_proxy_capacity_ceiling",
+      "Viridis.Run126.PaperFormalization.mutual_information_chain_balance",
+      "Viridis.Run126.PaperFormalization.perfect_invariance_target_proxy_collapse"
+    ],
+    "frozen/ELB-127": [
+      "Viridis.Run127.PaperFormalization.cantelli_capacity_certificate",
+      "Viridis.Run127.PaperFormalization.capacity_reserve_fraction_eq",
+      "Viridis.Run127.PaperFormalization.mean_only_plugin_arbitrarily_unsafe",
+      "Viridis.Run127.PaperFormalization.precautionary_rate_le_violation_budget"
+    ],
+    "frozen/ELB-128": [
+      "Viridis.Run128.PaperFormalization.bilateral_benefit_iff_reciprocity_corridor",
+      "Viridis.Run128.PaperFormalization.nash_midpoint_unique_maximizer",
+      "Viridis.Run128.PaperFormalization.share_coordinate_corridor_equivalence",
+      "Viridis.Run128.PaperFormalization.strict_corridor_nonempty_iff_product_condition"
+    ],
+    "frozen/ELB-129": [
+      "Viridis.Run129.PaperFormalization.change_component_dominance_and_penalty"
+    ],
+    "frozen/ELB-130": [
+      "Viridis.Run130.scenario_intersection_certificate_le_each_scenario",
+      "Viridis.Run130.seed_routing_common_fraction_eq_min_cut_ratio",
+      "Viridis.Run130.seed_routing_feasible_iff_cut_conditions"
+    ],
+    "frozen/ELB-131": [
+      "Viridis.Cognition.CognitiveSwitchingHysteresis.band_width_identity",
+      "Viridis.Cognition.CognitiveSwitchingHysteresis.bias_translation",
+      "Viridis.Cognition.CognitiveSwitchingHysteresis.closed_loop_area_identity",
+      "Viridis.Cognition.CognitiveSwitchingHysteresis.directional_cost_recovery",
+      "Viridis.Cognition.CognitiveSwitchingHysteresis.threshold_order"
+    ],
+    "frozen/ELB-132": [
+      "Viridis.DScore.WeightCharter.charter_nonvacuous",
+      "Viridis.DScore.WeightCharter.strict_rank_stability",
+      "Viridis.DScore.WeightCharter.tv_range_certificate",
+      "Viridis.DScore.WeightCharter.unrestricted_simplex_optimum_counterexample",
+      "Viridis.DScore.WeightCharter.unrestricted_simplex_optimum_max"
+    ],
+    "frozen/ELB-133": [
+      "Viridis.HDFM.CorridorOverlapDuality.additive_shared_cost_saving",
+      "Viridis.HDFM.CorridorOverlapDuality.availability_penalty_eq_synchrony_dividend",
+      "Viridis.HDFM.CorridorOverlapDuality.corridor_overlap_nonvacuous",
+      "Viridis.HDFM.CorridorOverlapDuality.overlap_tradeoff_nonnegative",
+      "Viridis.HDFM.CorridorOverlapDuality.overlap_tradeoff_strict",
+      "Viridis.HDFM.CorridorOverlapDuality.synchrony_dividend_identity"
+    ],
+    "frozen/ELB-135": [
+      "Viridis.Applications.SufficientSanitization.entropy_decomposition_deterministic",
+      "Viridis.Applications.SufficientSanitization.relevance_chain_identity",
+      "Viridis.Applications.SufficientSanitization.sufficient_sanitization_nonvacuous"
+    ],
+    "frozen/ELB-136": [
+      "Viridis.EntropyLearning.RetentionFloor.floor_requirement",
+      "Viridis.EntropyLearning.RetentionFloor.hazard_proportional_attains_floor",
+      "Viridis.EntropyLearning.RetentionFloor.retention_floor_nonvacuous",
+      "Viridis.EntropyLearning.RetentionFloor.retention_floor_unique_as_frozen_is_false",
+      "Viridis.EntropyLearning.RetentionFloor.retention_floor_upper_bound",
+      "Viridis.EntropyLearning.RetentionFloor.stationary_availability_balance"
+    ],
+    "frozen/ELB-137": [
+      "Viridis.IntelligenceBound.SymbioticAccounting.additive_rate_upper_bound",
+      "Viridis.IntelligenceBound.SymbioticAccounting.additive_rate_upper_bound_as_frozen_is_false",
+      "Viridis.IntelligenceBound.SymbioticAccounting.conjunctive_rate_upper_bound",
+      "Viridis.IntelligenceBound.SymbioticAccounting.conjunctive_rate_upper_bound_as_frozen_is_false",
+      "Viridis.IntelligenceBound.SymbioticAccounting.normalized_rates_equal",
+      "Viridis.IntelligenceBound.SymbioticAccounting.symbiotic_accounting_nonvacuous",
+      "Viridis.IntelligenceBound.SymbioticAccounting.symbiotic_allocation_attains",
+      "Viridis.IntelligenceBound.SymbioticAccounting.two_partner_closed_form",
+      "Viridis.IntelligenceBound.SymbioticAccounting.weighted_harmonic_le_max"
+    ],
+    "frozen/ELB-138": [
+      "Viridis.GaianSystems.AlignmentCone.aggregate_projection_positive",
+      "Viridis.GaianSystems.AlignmentCone.aggregate_residual_bound",
+      "Viridis.GaianSystems.AlignmentCone.alignment_floor_of_residual_bound",
+      "Viridis.GaianSystems.AlignmentCone.cancellation_gives_perfect_alignment",
+      "Viridis.GaianSystems.AlignmentCone.gaian_alignment_nonvacuous",
+      "Viridis.GaianSystems.AlignmentCone.magnitude_masking_witness"
+    ],
+    "frozen/ELB-139": [
+      "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.clippedAllocation_le_one",
+      "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.clippedAllocation_nonnegative",
+      "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.coordinate_improvement_identity",
+      "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.embodied_burden_lowers_benefit",
+      "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.interior_stationarity",
+      "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.retrofit_allocation_nonvacuous"
+    ],
+    "frozen/ELB-140": [
+      "Viridis.Ecoterraforming.StewardshipOptionReserve.option_value_antitone_cost",
+      "Viridis.Ecoterraforming.StewardshipOptionReserve.option_value_antitone_stage",
+      "Viridis.Ecoterraforming.StewardshipOptionReserve.option_value_identity",
+      "Viridis.Ecoterraforming.StewardshipOptionReserve.reserve_bound_iff",
+      "Viridis.Ecoterraforming.StewardshipOptionReserve.stewardship_option_nonvacuous"
+    ],
+    "frozen/ELB-145": [
+      "Viridis.AIWavefunctionCollapse.SymbioticAgreement.agreement_gain_identity",
+      "Viridis.AIWavefunctionCollapse.SymbioticAgreement.agreement_mass_positive",
+      "Viridis.AIWavefunctionCollapse.SymbioticAgreement.agreement_witness_three_quarters",
+      "Viridis.AIWavefunctionCollapse.SymbioticAgreement.competent_agreement_not_worse",
+      "Viridis.AIWavefunctionCollapse.SymbioticAgreement.copied_agent_no_gain",
+      "Viridis.AIWavefunctionCollapse.SymbioticAgreement.disagreement_probability_identity"
+    ],
+    "frozen/ELB-147": [
+      "Viridis.IntelligenceBound.DutyCycleLedger.aggregate_information_ceiling",
+      "Viridis.IntelligenceBound.DutyCycleLedger.duty_cycle_sharp_witness",
+      "Viridis.IntelligenceBound.DutyCycleLedger.idle_window_forces_zero_information",
+      "Viridis.IntelligenceBound.DutyCycleLedger.redistribution_preserves_aggregate_ceiling",
+      "Viridis.IntelligenceBound.DutyCycleLedger.window_energy_ledger"
+    ],
+    "frozen/ELB-148": [
+      "Viridis.Monitoring.FreshnessReserve.freshness_capacity_equiv",
+      "Viridis.Monitoring.FreshnessReserve.freshness_reserve_sharp_witness",
+      "Viridis.Monitoring.FreshnessReserve.nominal_capacity_exact",
+      "Viridis.Monitoring.FreshnessReserve.reserve_capacity_sufficient"
+    ],
+    "frozen/ELB-149": [
+      "Viridis.Afforestation.SharedFacilitation.full_pool_double_count_identity",
+      "Viridis.Afforestation.SharedFacilitation.isolated_feasible_implies_pooled",
+      "Viridis.Afforestation.SharedFacilitation.pooled_feasible_iff_margin_nonnegative",
+      "Viridis.Afforestation.SharedFacilitation.pooled_margin_identity",
+      "Viridis.Afforestation.SharedFacilitation.shared_facilitation_nonvacuous_witness",
+      "Viridis.Afforestation.SharedFacilitation.transfer_conserves_pooled_margin"
+    ],
+    "frozen/ELB-150": [
+      "Viridis.ThermodynamicEconomics.DualPriceAlignment.dual_acceptance_iff_corridor",
+      "Viridis.ThermodynamicEconomics.DualPriceAlignment.dual_price_mismatch_witness",
+      "Viridis.ThermodynamicEconomics.DualPriceAlignment.dual_price_positive_witness",
+      "Viridis.ThermodynamicEconomics.DualPriceAlignment.two_project_gap_identity",
+      "Viridis.ThermodynamicEconomics.DualPriceAlignment.valuation_gap_identity"
+    ],
+    "frozen/ELB-151": [
+      "Viridis.EntropyLearning.ThermalStepCorridor.gain_nonnegative_corridor",
+      "Viridis.EntropyLearning.ThermalStepCorridor.gain_peak_deficit_identity",
+      "Viridis.EntropyLearning.ThermalStepCorridor.gain_peak_upper_bound",
+      "Viridis.EntropyLearning.ThermalStepCorridor.gain_symmetric_mistuning",
+      "Viridis.EntropyLearning.ThermalStepCorridor.heat_quadratic_scaling",
+      "Viridis.EntropyLearning.ThermalStepCorridor.thermal_corridor_overshoot_witness",
+      "Viridis.EntropyLearning.ThermalStepCorridor.thermal_corridor_positive_witness"
+    ],
+    "frozen/ELB-152": [
+      "Viridis.HDFM.TwoRouteStewardship.allocation_gap_identity",
+      "Viridis.HDFM.TwoRouteStewardship.balance_identity",
+      "Viridis.HDFM.TwoRouteStewardship.bottleneck_deficit_left",
+      "Viridis.HDFM.TwoRouteStewardship.left_bottleneck",
+      "Viridis.HDFM.TwoRouteStewardship.nonmidpoint_balance_witness"
+    ],
+    "frozen/ELB-153": [
+      "Viridis.GaianSystems.ReciprocalRescue.equilibrium_balance_a",
+      "Viridis.GaianSystems.ReciprocalRescue.equilibrium_balance_b",
+      "Viridis.GaianSystems.ReciprocalRescue.no_two_decliner_positive_equilibrium",
+      "Viridis.GaianSystems.ReciprocalRescue.one_sided_rescue_window",
+      "Viridis.GaianSystems.ReciprocalRescue.positive_equilibrium_of_positive_numerators",
+      "Viridis.GaianSystems.ReciprocalRescue.reciprocal_rescue_witness",
+      "Viridis.GaianSystems.ReciprocalRescue.unit_loop_boundary"
+    ],
+    "frozen/ELB-154": [
+      "Viridis.CognitiveModeling.SignedBiasCancellation.cancellation_weight_balance",
+      "Viridis.CognitiveModeling.SignedBiasCancellation.cancellation_weight_interior",
+      "Viridis.CognitiveModeling.SignedBiasCancellation.opposite_error_cancellation",
+      "Viridis.CognitiveModeling.SignedBiasCancellation.pooled_error_at_one",
+      "Viridis.CognitiveModeling.SignedBiasCancellation.pooled_error_at_zero",
+      "Viridis.CognitiveModeling.SignedBiasCancellation.same_sign_nonnegative",
+      "Viridis.CognitiveModeling.SignedBiasCancellation.signed_bias_cancellation_witness"
+    ],
+    "frozen/ELB-155": [
+      "Viridis.Ecoservices.SharedVerificationOverhead.bundled_cost_expansion",
+      "Viridis.Ecoservices.SharedVerificationOverhead.bundled_marginal_floor",
+      "Viridis.Ecoservices.SharedVerificationOverhead.interaction_adjusted_saving",
+      "Viridis.Ecoservices.SharedVerificationOverhead.net_service_nonnegative_iff",
+      "Viridis.Ecoservices.SharedVerificationOverhead.separate_cost_expansion",
+      "Viridis.Ecoservices.SharedVerificationOverhead.shared_verification_saving",
+      "Viridis.Ecoservices.SharedVerificationOverhead.shared_verification_witness",
+      "Viridis.Ecoservices.SharedVerificationOverhead.sharing_strictly_cheaper"
+    ],
+    "frozen/ELB-156": [
+      "Viridis.ThermodynamicSpeedLimits.MonitoringResponseReserve.active_share_floor",
+      "Viridis.ThermodynamicSpeedLimits.MonitoringResponseReserve.balanced_cycle_nonincrease",
+      "Viridis.ThermodynamicSpeedLimits.MonitoringResponseReserve.blind_loss_decomposition",
+      "Viridis.ThermodynamicSpeedLimits.MonitoringResponseReserve.blind_window_definition",
+      "Viridis.ThermodynamicSpeedLimits.MonitoringResponseReserve.late_response_negative_control",
+      "Viridis.ThermodynamicSpeedLimits.MonitoringResponseReserve.residual_reserve_safe_iff",
+      "Viridis.ThermodynamicSpeedLimits.MonitoringResponseReserve.response_delay_monotone",
+      "Viridis.ThermodynamicSpeedLimits.MonitoringResponseReserve.response_delay_penalty",
+      "Viridis.ThermodynamicSpeedLimits.MonitoringResponseReserve.response_reserve_witness"
+    ],
+    "frozen/ELB-157": [
+      "Viridis.IntelligenceBound.SymbioticTransferThreshold.effective_gap_identity",
+      "Viridis.IntelligenceBound.SymbioticTransferThreshold.symbiotic_transfer_witness"
+    ],
+    "frozen/ELB-158": [
+      "Viridis.Applications.DeferenceReserveEqualization.deference_reserve_positive_witness",
+      "Viridis.Applications.DeferenceReserveEqualization.equal_rate_allocation_invariant",
+      "Viridis.Applications.DeferenceReserveEqualization.exchange_gain_identity",
+      "Viridis.Applications.DeferenceReserveEqualization.exchange_preserves_capacity",
+      "Viridis.Applications.DeferenceReserveEqualization.full_first_dominates_split",
+      "Viridis.Applications.DeferenceReserveEqualization.ordered_exchange_reduces_loss",
+      "Viridis.Applications.DeferenceReserveEqualization.residual_loss_decomposition",
+      "Viridis.Applications.DeferenceReserveEqualization.wrong_priority_negative_control"
+    ],
+    "frozen/ELB-159": [
+      "Viridis.ThermodynamicEconomics.SwitchingDissipationPayback.backward_switch_profitable_outside_band",
+      "Viridis.ThermodynamicEconomics.SwitchingDissipationPayback.break_even_iff",
+      "Viridis.ThermodynamicEconomics.SwitchingDissipationPayback.forward_switch_profitable_outside_band",
+      "Viridis.ThermodynamicEconomics.SwitchingDissipationPayback.longer_horizon_not_worse",
+      "Viridis.ThermodynamicEconomics.SwitchingDissipationPayback.no_churn_band",
+      "Viridis.ThermodynamicEconomics.SwitchingDissipationPayback.omitting_transition_overstates_gain",
+      "Viridis.ThermodynamicEconomics.SwitchingDissipationPayback.payback_boundary_zero_gain",
+      "Viridis.ThermodynamicEconomics.SwitchingDissipationPayback.round_trip_net_loss",
+      "Viridis.ThermodynamicEconomics.SwitchingDissipationPayback.switching_gain_identity",
+      "Viridis.ThermodynamicEconomics.SwitchingDissipationPayback.switching_payback_positive_witness",
+      "Viridis.ThermodynamicEconomics.SwitchingDissipationPayback.transition_charge_reduces_gain"
+    ],
+    "frozen/ELB-160": [
+      "Viridis.DScore.StewardshipUncertaintyReserve.lower_corner_exact",
+      "Viridis.DScore.StewardshipUncertaintyReserve.lower_corner_threshold_witness",
+      "Viridis.DScore.StewardshipUncertaintyReserve.lower_score_positive_witness",
+      "Viridis.DScore.StewardshipUncertaintyReserve.reserve_monotone",
+      "Viridis.DScore.StewardshipUncertaintyReserve.reserve_nonnegative",
+      "Viridis.DScore.StewardshipUncertaintyReserve.score_difference_identity",
+      "Viridis.DScore.StewardshipUncertaintyReserve.upper_corner_exact",
+      "Viridis.DScore.StewardshipUncertaintyReserve.zero_uncertainty_recovers_nominal"
+    ],
+    "frozen/ELB-161": [
+      "Viridis.HDFM.ReciprocalCorridorBottleneck.balanced_iff_tight",
+      "Viridis.HDFM.ReciprocalCorridorBottleneck.balanced_positive_witness",
+      "Viridis.HDFM.ReciprocalCorridorBottleneck.imbalance_deficit_witness",
+      "Viridis.HDFM.ReciprocalCorridorBottleneck.left_deficit_decomposition",
+      "Viridis.HDFM.ReciprocalCorridorBottleneck.reciprocal_service_le_left",
+      "Viridis.HDFM.ReciprocalCorridorBottleneck.reciprocal_service_le_right",
+      "Viridis.HDFM.ReciprocalCorridorBottleneck.reciprocal_service_nonnegative",
+      "Viridis.HDFM.ReciprocalCorridorBottleneck.right_deficit_decomposition"
+    ],
+    "frozen/ELB-162": [
+      "Viridis.IntelligenceCapacity.SequentialAlignmentRetention.attribution_sum_invariant",
+      "Viridis.IntelligenceCapacity.SequentialAlignmentRetention.full_retention_witness",
+      "Viridis.IntelligenceCapacity.SequentialAlignmentRetention.partial_retention_witness",
+      "Viridis.IntelligenceCapacity.SequentialAlignmentRetention.retained_le_after_first",
+      "Viridis.IntelligenceCapacity.SequentialAlignmentRetention.retained_nonnegative",
+      "Viridis.IntelligenceCapacity.SequentialAlignmentRetention.serial_loss_decomposition",
+      "Viridis.IntelligenceCapacity.SequentialAlignmentRetention.stage_order_invariant"
+    ],
+    "frozen/ELB-163": [
+      "Viridis.Ecoterraforming.UsefulDissipatedWork.modeled_dissipation_nonnegative",
+      "Viridis.Ecoterraforming.UsefulDissipatedWork.partial_partition_witness",
+      "Viridis.Ecoterraforming.UsefulDissipatedWork.target_floor_witness",
+      "Viridis.Ecoterraforming.UsefulDissipatedWork.uniform_efficiency_bound",
+      "Viridis.Ecoterraforming.UsefulDissipatedWork.useful_nonnegative",
+      "Viridis.Ecoterraforming.UsefulDissipatedWork.work_partition"
+    ],
+    "frozen/ELB-164": [
+      "Viridis.EntropyLearning.RelativeEntropyChangeBudget.balanced_change_witness",
+      "Viridis.EntropyLearning.RelativeEntropyChangeBudget.budget_witness",
+      "Viridis.EntropyLearning.RelativeEntropyChangeBudget.change_partition",
+      "Viridis.EntropyLearning.RelativeEntropyChangeBudget.load_nonnegative",
+      "Viridis.EntropyLearning.RelativeEntropyChangeBudget.modeled_slack_nonnegative",
+      "Viridis.EntropyLearning.RelativeEntropyChangeBudget.uniform_weight_bound"
+    ],
+    "frozen/ELB-165": [
+      "Viridis.Monitoring.PairedDetectorCoverage.coverage_antitone_in_overlap",
+      "Viridis.Monitoring.PairedDetectorCoverage.coverage_definition",
+      "Viridis.Monitoring.PairedDetectorCoverage.coverage_ge_first",
+      "Viridis.Monitoring.PairedDetectorCoverage.coverage_ge_second",
+      "Viridis.Monitoring.PairedDetectorCoverage.gain_over_first",
+      "Viridis.Monitoring.PairedDetectorCoverage.gain_over_second",
+      "Viridis.Monitoring.PairedDetectorCoverage.paired_detector_witness"
+    ],
+    "frozen/ELB-166": [
+      "Viridis.Computation.CheckerAgreement.agreement_with_left_soundness",
+      "Viridis.Computation.CheckerAgreement.agreement_with_right_soundness",
+      "Viridis.Computation.CheckerAgreement.disagreement_exposes_error",
+      "Viridis.Computation.CheckerAgreement.shared_wrong_agreement_witness"
+    ],
+    "frozen/ELB-169": [
+      "Viridis.GaianSystems.SinglePartnerLossReserve.concentrated_total_counterexample",
+      "Viridis.GaianSystems.SinglePartnerLossReserve.loss_budget_guarantee",
+      "Viridis.GaianSystems.SinglePartnerLossReserve.loss_of_a",
+      "Viridis.GaianSystems.SinglePartnerLossReserve.loss_of_b",
+      "Viridis.GaianSystems.SinglePartnerLossReserve.loss_of_c",
+      "Viridis.GaianSystems.SinglePartnerLossReserve.reserve_monotone_new_partner",
+      "Viridis.GaianSystems.SinglePartnerLossReserve.single_partner_loss_witness"
+    ],
+    "frozen/ELB-171": [
+      "Viridis.SpeedLimits.ReservedActivity.reserve_monotone",
+      "Viridis.SpeedLimits.ReservedActivity.reserved_activity_bound",
+      "Viridis.SpeedLimits.ReservedActivity.reserved_activity_witness",
+      "Viridis.SpeedLimits.ReservedActivity.zero_usable_forces_zero"
+    ],
+    "frozen/ELB-172": [
+      "Viridis.ThermodynamicEconomics.StewardshipReserve.reserve_monotone",
+      "Viridis.ThermodynamicEconomics.StewardshipReserve.reserve_preserved",
+      "Viridis.ThermodynamicEconomics.StewardshipReserve.stewardship_reserve_witness",
+      "Viridis.ThermodynamicEconomics.StewardshipReserve.zero_spendable_forces_zero"
+    ],
+    "frozen/ELB-173": [
+      "Viridis.HDFM.SharedCorridorFootprint.combined_covers_left",
+      "Viridis.HDFM.SharedCorridorFootprint.combined_covers_right",
+      "Viridis.HDFM.SharedCorridorFootprint.combined_le_gross",
+      "Viridis.HDFM.SharedCorridorFootprint.left_footprint_contained",
+      "Viridis.HDFM.SharedCorridorFootprint.shared_corridor_witness",
+      "Viridis.HDFM.SharedCorridorFootprint.shared_saving"
+    ],
+    "frozen/ELB-174": [
+      "Viridis.Ecoservices.JointMinimumFloor.agreed_floor_sufficient",
+      "Viridis.Ecoservices.JointMinimumFloor.joint_floor_dominates_left",
+      "Viridis.Ecoservices.JointMinimumFloor.joint_floor_dominates_right",
+      "Viridis.Ecoservices.JointMinimumFloor.joint_floor_iff",
+      "Viridis.Ecoservices.JointMinimumFloor.joint_floor_witness"
+    ],
+    "frozen/ELB-175": [
+      "Viridis.DScore.MeasurementEnergyCeiling.componentwise_energy_ceiling",
+      "Viridis.DScore.MeasurementEnergyCeiling.energy_ceiling_positive_witness",
+      "Viridis.DScore.MeasurementEnergyCeiling.energy_envelope_monotone",
+      "Viridis.DScore.MeasurementEnergyCeiling.energy_envelope_nonnegative",
+      "Viridis.DScore.MeasurementEnergyCeiling.zero_energy_envelope"
+    ],
+    "frozen/ELB-176": [
+      "Viridis.EntropyLearning.ReciprocalDistillationAccounting.mutual_objective_eq_baseline_iff",
+      "Viridis.EntropyLearning.ReciprocalDistillationAccounting.mutual_objective_zero_weight",
+      "Viridis.EntropyLearning.ReciprocalDistillationAccounting.reciprocal_objective_positive_witness",
+      "Viridis.EntropyLearning.ReciprocalDistillationAccounting.reciprocity_penalty_nonnegative"
+    ],
+    "frozen/ELB-178": [
+      "Viridis.IntelligenceCapacity.FixedOverheadEnergy.fixed_overhead_positive_witness",
+      "Viridis.IntelligenceCapacity.FixedOverheadEnergy.overhead_composition",
+      "Viridis.IntelligenceCapacity.FixedOverheadEnergy.payload_energy_bound",
+      "Viridis.IntelligenceCapacity.FixedOverheadEnergy.process_cost_decomposition",
+      "Viridis.IntelligenceCapacity.FixedOverheadEnergy.residual_budget_monotone",
+      "Viridis.IntelligenceCapacity.FixedOverheadEnergy.residual_energy_nonnegative"
+    ],
+    "frozen/ELB-E-P10-FactorInterval": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P10-InventoryPartition": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P11-WaterBalance": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P12-StoichiometricCeiling": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P13-CommonsDilemma": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P2-Afforestation": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P2-CarbonContinuity": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P2-Harmonization": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P2-Restoration": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P27-BitBudget": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P29-LikeForLikeCover": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P3-CascadedRecovery": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P3-CyclicSymbiosis": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P3-RecoveryWorkFloor": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P5-CompensationUnderCeiling": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P5-UnrestrictedBoundFalse": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P6-SerialParallel": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P7-HabitatThreshold": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P8-LandEquivalentRatio": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P8-LightBudget": [
+      "Candidate.main"
+    ],
+    "frozen/ELB-E-P9-EquivalentSoilMass": [
+      "Candidate.main"
+    ]
+  }
+}

@@ -1,8 +1,16 @@
-"""Download the Eco-Lean Bench dataset from the Hugging Face Hub at one commit (stdlib only)."""
+"""Download the Eco-Lean Bench dataset from the Hugging Face Hub at one commit (stdlib only).
+
+H1  A passing Hub failure does not fail a scoring run: HTTP 429/500/502/503/504, a timeout or a
+    dropped connection is tried again (TRIES in all), waiting the Hub's Retry-After when it gives
+    one (capped at MAX_WAIT) and otherwise 5s, 10s, 20s... Any other HTTP status (404, 403...) is
+    raised at once, and the last failure is raised unchanged when every try fails.
+"""
 from __future__ import annotations
 
 import json
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -16,10 +24,35 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 WANTED = ("data/", "scorer/", "probe/")
 
 
+TRIES = 6
+MAX_WAIT = 120
+TRANSIENT = (429, 500, 502, 503, 504)
+
+
+def _wait(attempt: int, err: Exception) -> float:
+    after = getattr(getattr(err, "headers", None), "get", lambda _k: None)("Retry-After")
+    try:
+        return min(MAX_WAIT, max(1.0, float(after)))
+    except (TypeError, ValueError):
+        return min(MAX_WAIT, 5.0 * 2 ** attempt)
+
+
 def _get(url: str, timeout: int = 60) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "eco-lean-bench-leaderboard"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    for attempt in range(TRIES):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:                      # H1
+            if e.code not in TRANSIENT or attempt == TRIES - 1:
+                raise
+            err = e
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt == TRIES - 1:
+                raise
+            err = e
+        time.sleep(_wait(attempt, err))
+    raise AssertionError("unreachable")
 
 
 def resolve(revision: str) -> str:

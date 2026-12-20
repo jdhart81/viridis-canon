@@ -1,0 +1,12 @@
+{
+  "statement": "P12.StoichiometricCeiling",
+  "function_id": "nitrogen-carbon-ceiling",
+  "class": "A",
+  "family": "restoration-design",
+  "service": "Nitrogen-limited carbon gain screening (stoichiometric ceiling)",
+  "strengthens": null,
+  "buyer_decision": "Whether adding nitrogen to a stand (fertiliser, nitrogen-fixing interplanting) can raise its carbon gain at all, and the most extra carbon a given nitrogen addition could buy before the other limits on growth take over.",
+  "proven": "For a C:N ratio r > 0, nitrogen N >= 0, carbon potential Cpot >= 0 and added nitrogen d >= 0, with carbon gain defined as min(Cpot, r * N): the gain is at most r * N and at most Cpot; adding d raises it by between 0 and r * d; if r * (N + d) <= Cpot it rises by exactly r * d; and if Cpot <= r * N it does not rise at all.",
+  "assumed": "New biomass is built at a fixed C:N ratio that does not change with nitrogen supply, and carbon gain is the sharp minimum of r times nitrogen and the carbon potential set by the other limits, with no co-limitation. Both premises are untested, and the ratio, nitrogen and carbon potential supplied are taken as the real ones.",
+  "reason": "A new callable kernel for the nitrogen ceiling on carbon gain and the marginal carbon from added nitrogen; no live kernel covers it (class A)."
+}

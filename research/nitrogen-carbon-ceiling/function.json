@@ -1,0 +1,286 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "nitrogen-carbon-ceiling",
+  "kind": "decision_kernel",
+  "name": "Nitrogen ceiling on carbon gain: the most carbon added nitrogen can buy",
+  "version": "0.1.0",
+  "summary": "Computes a stand's carbon gain as the smaller of its carbon potential and C:N ratio times available nitrogen, the gain after adding nitrogen, the extra carbon and its proven ceiling r times the added nitrogen, and says whether the stand is nitrogen-limited (every added unit carries r units of carbon) or saturated (added nitrogen gives nothing).",
+  "decision_family": "restoration-design",
+  "line": "Nutrient-limited carbon gain",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.25178675",
+  "lean": {
+    "module": "ViridisStatements.P12.StoichiometricCeiling",
+    "sources": [
+      {
+        "path": "research/nitrogen-carbon-ceiling/lean/Statement.lean.txt",
+        "sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197"
+      },
+      {
+        "path": "research/nitrogen-carbon-ceiling/lean/Proof.lean.txt",
+        "sha256": "f1c20b7fbeb6e8bff9497066051bc6a037d747f50373299251158fcbe385ba0d"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-12-12_P12 P12.StoichiometricCeiling (statement 9568fea86f08, candidate f1c20b7fbeb6)"
+  },
+  "inputs": [
+    {
+      "name": "cn_ratio",
+      "required": true,
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "unit": "g C per g N",
+      "help": "Carbon-to-nitrogen ratio r at which the stand builds new biomass; must be above 0."
+    },
+    {
+      "name": "nitrogen",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "unit": "g N per m2 per period (any one area and period used for all inputs)",
+      "help": "Nitrogen N available to the stand for new growth over the period, before any addition."
+    },
+    {
+      "name": "carbon_potential",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "unit": "g C per m2 per period",
+      "help": "Carbon potential Cpot: the carbon gain the other limits (light, water, growing season) would allow if nitrogen were not limiting."
+    },
+    {
+      "name": "added_nitrogen",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "unit": "g N per m2 per period",
+      "help": "Nitrogen d added on top of N (fertiliser, nitrogen-fixing interplanting); 0 or more. Removing nitrogen is outside the statement."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "carbon_gain",
+      "unit": "g C per m2 per period"
+    },
+    {
+      "name": "nitrogen_ceiling",
+      "unit": "g C per m2 per period"
+    },
+    {
+      "name": "carbon_gain_with_added",
+      "unit": "g C per m2 per period"
+    },
+    {
+      "name": "added_carbon",
+      "unit": "g C per m2 per period"
+    },
+    {
+      "name": "added_carbon_bound",
+      "unit": "g C per m2 per period"
+    },
+    {
+      "name": "nitrogen_limited"
+    },
+    {
+      "name": "saturated"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "positive_ratio",
+      "statement": "The C:N ratio r is positive (0 < r).",
+      "check": "cn_ratio > 0"
+    },
+    {
+      "id": "nonnegative_nitrogen",
+      "statement": "Available nitrogen N is nonnegative (0 <= N).",
+      "check": "nitrogen >= 0"
+    },
+    {
+      "id": "nonnegative_potential",
+      "statement": "The carbon potential Cpot is nonnegative (0 <= Cpot).",
+      "check": "carbon_potential >= 0"
+    },
+    {
+      "id": "nonnegative_addition",
+      "statement": "The added nitrogen d is nonnegative (0 <= d).",
+      "check": "added_nitrogen >= 0"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "cn_ratio": 30,
+      "nitrogen": 2,
+      "carbon_potential": 100,
+      "added_nitrogen": 1
+    },
+    "expected_outputs": {
+      "carbon_gain": 60.0,
+      "nitrogen_ceiling": 60.0,
+      "carbon_gain_with_added": 90.0,
+      "added_carbon": 30.0,
+      "added_carbon_bound": 30.0,
+      "nitrogen_limited": true,
+      "saturated": false
+    }
+  },
+  "scope": "One stand over one period, with new biomass built at a fixed C:N ratio and carbon gain equal to the smaller of the carbon potential and the ratio times available nitrogen.",
+  "boundary": "Exact arithmetic of the fixed-ratio, sharp-minimum model only. It does not establish any real C:N ratio, nitrogen stock, carbon potential, nitrogen delivery or retention, or carbon outcome; it does not establish that the ratio stays fixed when nitrogen supply changes or that growth has no co-limitation, which are assumed and untested; it is not empirical validation, Viridis review, a fertilisation recommendation, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P12.StoichiometricCeiling",
+    "research_run": "runs/2026-12-12_P12",
+    "statement_sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
+    "candidate_sha256": "f1c20b7fbeb6e8bff9497066051bc6a037d747f50373299251158fcbe385ba0d",
+    "statement_text": "With gain r N Cpot = min(Cpot, r * N), for all real r, N, Cpot, d with 0 < r, 0 <= N, 0 <= Cpot, 0 <= d: (1) gain r N Cpot <= r * N and gain r N Cpot <= Cpot; (2) 0 <= gain r (N + d) Cpot - gain r N Cpot <= r * d; (3) if r * (N + d) <= Cpot then gain r (N + d) Cpot - gain r N Cpot = r * d; (4) if Cpot <= r * N then gain r (N + d) Cpot = gain r N Cpot.",
+    "statement_conformance": [
+      {
+        "part": "definition",
+        "statement": "gain = min(Cpot, r * N) before and min(Cpot, r * (N + d)) after the addition; the added carbon is their difference and its bound is r * d",
+        "check": "approx_eq(nitrogen_ceiling, cn_ratio * nitrogen) and approx_eq(carbon_gain, min(carbon_potential, cn_ratio * nitrogen)) and approx_eq(carbon_gain_with_added, min(carbon_potential, cn_ratio * (nitrogen + added_nitrogen))) and approx_eq(added_carbon, carbon_gain_with_added - carbon_gain) and approx_eq(added_carbon_bound, cn_ratio * added_nitrogen)"
+      },
+      {
+        "part": "1",
+        "statement": "the carbon gain is at most r * N and at most Cpot",
+        "check": "approx_le(carbon_gain, cn_ratio * nitrogen) and approx_le(carbon_gain, carbon_potential)"
+      },
+      {
+        "part": "2",
+        "statement": "adding d >= 0 of nitrogen raises the gain by at least 0 and at most r * d",
+        "check": "approx_le(0, added_carbon) and approx_le(added_carbon, cn_ratio * added_nitrogen)"
+      },
+      {
+        "part": "3",
+        "statement": "if r * (N + d) <= Cpot, adding d raises the gain by exactly r * d",
+        "check": "nitrogen_limited == (cn_ratio * (nitrogen + added_nitrogen) <= carbon_potential) and ((not nitrogen_limited) or approx_eq(added_carbon, cn_ratio * added_nitrogen))"
+      },
+      {
+        "part": "4",
+        "statement": "if Cpot <= r * N, adding d leaves the gain unchanged",
+        "check": "saturated == (carbon_potential <= cn_ratio * nitrogen) and ((not saturated) or approx_eq(carbon_gain_with_added, carbon_gain))"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "cn_ratio": 30,
+        "nitrogen": 2,
+        "carbon_potential": 100,
+        "added_nitrogen": 1
+      },
+      {
+        "cn_ratio": 30,
+        "nitrogen": 2,
+        "carbon_potential": 100,
+        "added_nitrogen": 3
+      },
+      {
+        "cn_ratio": 30,
+        "nitrogen": 4,
+        "carbon_potential": 100,
+        "added_nitrogen": 1
+      },
+      {
+        "cn_ratio": 30,
+        "nitrogen": 2,
+        "carbon_potential": 100,
+        "added_nitrogen": 0
+      },
+      {
+        "cn_ratio": 30,
+        "nitrogen": 2,
+        "carbon_potential": 90,
+        "added_nitrogen": 1
+      },
+      {
+        "cn_ratio": 30,
+        "nitrogen": 2,
+        "carbon_potential": 60,
+        "added_nitrogen": 1
+      },
+      {
+        "cn_ratio": 25,
+        "nitrogen": 0,
+        "carbon_potential": 0,
+        "added_nitrogen": 2
+      },
+      {
+        "cn_ratio": 12.5,
+        "nitrogen": 3.2,
+        "carbon_potential": 55.7,
+        "added_nitrogen": 0.8
+      },
+      {
+        "cn_ratio": 45,
+        "nitrogen": 1.5,
+        "carbon_potential": 310.25,
+        "added_nitrogen": 10
+      }
+    ],
+    "negative_controls": [
+      {
+        "cn_ratio": 30,
+        "nitrogen": 2,
+        "carbon_potential": 100,
+        "added_nitrogen": -1
+      },
+      {
+        "cn_ratio": 0,
+        "nitrogen": 2,
+        "carbon_potential": 100,
+        "added_nitrogen": 1
+      },
+      {
+        "cn_ratio": 30,
+        "nitrogen": -1,
+        "carbon_potential": 100,
+        "added_nitrogen": 1
+      },
+      {
+        "cn_ratio": 30,
+        "nitrogen": 2,
+        "carbon_potential": -5,
+        "added_nitrogen": 1
+      },
+      {
+        "cn_ratio": 30,
+        "nitrogen": "2",
+        "carbon_potential": 100,
+        "added_nitrogen": 1
+      },
+      {
+        "cn_ratio": 30,
+        "nitrogen": 2,
+        "carbon_potential": 100
+      }
+    ],
+    "strengthens": null,
+    "lean_witnesses": "r = 30, N = 2, Cpot = 100 gives a gain of 60; adding d = 1 gives 90, exactly r * d = 30 more (part 3); adding d = 3 gives 100, a rise of 40 below r * d = 90 (capped); with N = 4 the cap 100 <= 120 binds and adding d = 1 gives nothing (part 4); removing nitrogen (d = -1) lowers the gain from 60 to 30 and is refused.",
+    "epistemic": {
+      "status": "CONDITIONALLY_PROVED",
+      "premises": [
+        {
+          "id": "M-FixedCN",
+          "kind": "empirical",
+          "text": "New biomass in a stand is built at a carbon-to-nitrogen ratio r that does not change when the stand's nitrogen supply changes."
+        },
+        {
+          "id": "M-LiebigMin",
+          "kind": "modelling",
+          "text": "A stand's carbon gain equals the minimum of r times available nitrogen and a carbon potential set by the other limits, so it rises one-for-one (times r) with nitrogen until a sharp kink and is flat beyond it, with no co-limitation."
+        }
+      ],
+      "promote": false
+    }
+  }
+}

@@ -2,7 +2,7 @@
  "schema": "viridis-formalization/1",
  "toolchain": "leanprover/lean4:v4.28.0",
  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
- "result_count": 53,
+ "result_count": 54,
  "results": [
   {
    "id": "afforestation",
@@ -1039,6 +1039,40 @@
    "verification": {
     "provider": "CANON_CI_SPINE_BUILD",
     "receipt": null,
+    "certificate": null,
+    "depth": null,
+    "claim_inventory": null
+   }
+  },
+  {
+   "id": "nitrogen-carbon-ceiling",
+   "title": "Nitrogen ceiling on carbon gain: the most carbon added nitrogen can buy",
+   "summary": "Computes a stand's carbon gain as the smaller of its carbon potential and C:N ratio times available nitrogen, the gain after adding nitrogen, the extra carbon and its proven ceiling r times the added nitrogen, and says whether the stand is nitrogen-limited (every added unit carries r units of carbon) or saturated (added nitrogen gives nothing).",
+   "kind": "decision_kernel",
+   "tier": "admitted",
+   "state": "READY",
+   "paper": "https://doi.org/10.5281/zenodo.25178675",
+   "manifest": "research/nitrogen-carbon-ceiling/function.json",
+   "empirical_validation": "NOT_VALIDATED",
+   "lean": {
+    "module": "ViridisStatements.P12.StoichiometricCeiling",
+    "theorems": [
+     "main"
+    ],
+    "sources": [
+     {
+      "path": "research/nitrogen-carbon-ceiling/lean/Statement.lean.txt",
+      "sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197"
+     },
+     {
+      "path": "research/nitrogen-carbon-ceiling/lean/Proof.lean.txt",
+      "sha256": "f1c20b7fbeb6e8bff9497066051bc6a037d747f50373299251158fcbe385ba0d"
+     }
+    ]
+   },
+   "verification": {
+    "provider": "VIRIDIS_ENGINE_LEAN",
+    "receipt": "jdhart81/viridis-research runs/2026-12-12_P12 P12.StoichiometricCeiling (statement 9568fea86f08, candidate f1c20b7fbeb6)",
     "certificate": null,
     "depth": null,
     "claim_inventory": null

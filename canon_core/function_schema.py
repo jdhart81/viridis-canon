@@ -28,6 +28,10 @@ SCHEMA_URL = "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json"
 MANIFEST_NAME = "function.json"
 TIERS = ("reference", "callable", "admitted")
 KINDS = ("decision_kernel", "theorem_function")
+# The site (jdhart81/viridis-conservation-app, scripts/verify_customer_flow.mjs) shows each
+# summary to customers and refuses these words; a summary that uses one keeps the whole
+# site pinned to an older canon bundle, so the canon refuses it first.
+_SUMMARY_CLAIM_RE = re.compile(r"guarantee|certified|proven in the field|validated", re.IGNORECASE)
 STATES = ("READY", "BLOCKED")
 RECONCILIATION_CODES = ("CANON_CLASSIFICATION", "CANON_RECORD")
 INPUT_TYPES = ("number", "integer", "boolean", "string", "array", "object")
@@ -220,6 +224,9 @@ def validate_manifest(
             err(f"{key} must be a non-empty string")
     if isinstance(manifest["summary"], str) and len(manifest["summary"]) < 20:
         err("summary must be a plain-language sentence")
+    if isinstance(manifest["summary"], str) and _SUMMARY_CLAIM_RE.search(manifest["summary"]):
+        err("summary must not use claim words the site refuses "
+            "(guarantee, certified, proven in the field, validated); say 'always' or state the condition")
     if isinstance(manifest["boundary"], str) and len(manifest["boundary"]) < 20:
         err("boundary must state what the result does not establish")
     if not isinstance(manifest["version"], str) or not _VERSION_RE.match(manifest["version"]):

@@ -424,7 +424,7 @@ results:
       claim_inventory: null
   - id: "ghg-inventory-scope-partition"
     title: "GHG inventory: scope totals that add up to the total"
-    summary: "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total is guaranteed nonnegative and monotone in the factors."
+    summary: "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total is always nonnegative and monotone in the factors."
     kind: "decision_kernel"
     tier: "admitted"
     state: "READY"

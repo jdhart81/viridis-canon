@@ -5,7 +5,7 @@
   "kind": "decision_kernel",
   "name": "GHG inventory: scope totals that add up to the total",
   "version": "0.1.0",
-  "summary": "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total is guaranteed nonnegative and monotone in the factors.",
+  "summary": "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total must be nonnegative and when it cannot fall as the factors rise.",
   "decision_family": "governance-coordination",
   "line": "GHG inventory accounting",
   "tier": "admitted",

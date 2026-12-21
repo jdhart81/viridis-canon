@@ -1,5 +1,5 @@
 {
-  "bench_version": "0.26.0",
+  "bench_version": "0.27.0",
   "closed": [
     {
       "closed_by": [
@@ -8768,16 +8768,16 @@
   ],
   "counts": {
     "default": {
-      "open": 14,
-      "total": 347
+      "open": 15,
+      "total": 348
     },
     "extracted": {
       "open": 12,
       "total": 108
     }
   },
-  "dataset_commit": "9dbd1faa5f06abcffdf4708466be05469a47108d",
-  "generated_at": "2026-12-20T17:21:49Z",
+  "dataset_commit": "1b06cd4e9a2d33fd9b2d89a33f953e8cc09ddef1",
+  "generated_at": "2026-12-21T21:06:04Z",
   "open": [
     {
       "attempted_by": [
@@ -8947,6 +8947,14 @@
       "first_release": "0.26.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P11-BudykoFu"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
+      "first_release": "0.27.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P12-PoolStoichiometry"
     },
     {
       "attempted_by": [],

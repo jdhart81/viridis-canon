@@ -1,0 +1,202 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "budyko-fu-evaporative-fraction",
+  "kind": "decision_kernel",
+  "name": "Fu's Budyko curve: long-term evaporative fraction and its supply and energy limits",
+  "version": "0.1.0",
+  "summary": "Evaluates Fu's form of the Budyko curve at a catchment's aridity index and Fu parameter, giving the long-term evaporative fraction E/P, its complement 1 - E/P, and the Budyko limit min(1, aridity index) that the fraction never exceeds.",
+  "decision_family": "continuity-monitoring",
+  "line": "Catchment water accounting",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.25473952",
+  "lean": {
+    "module": "ViridisStatements.P11.BudykoFu",
+    "sources": [
+      {
+        "path": "research/budyko-fu-evaporative-fraction/lean/Statement.lean.txt",
+        "sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d"
+      },
+      {
+        "path": "research/budyko-fu-evaporative-fraction/lean/Proof.lean.txt",
+        "sha256": "f616a1d2ca3389f870e449d3c233057c5ff8d6dfd573d03785bd34a273377b4e"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-12-20_P11 P11.BudykoFu (statement 3713c5ac3642, candidate f616a1d2ca33)"
+  },
+  "inputs": [
+    {
+      "name": "aridity_index",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "unit": "dimensionless (long-term mean potential evaporation E0 divided by long-term mean precipitation P, same units)",
+      "help": "Aridity index phi = E0 / P of the catchment, 0 or more. Values below 1 are energy-limited (humid), above 1 water-limited (arid)."
+    },
+    {
+      "name": "fu_parameter",
+      "required": true,
+      "type": "number",
+      "minimum": 1,
+      "unit": "dimensionless",
+      "help": "Fu's catchment parameter w, 1 or more, supplied by the caller (for example fitted to the catchment's own record). The kernel does not estimate it."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "evaporative_fraction",
+      "unit": "fraction of long-term precipitation (E/P)"
+    },
+    {
+      "name": "runoff_fraction",
+      "unit": "fraction of long-term precipitation (1 - E/P; read as runoff only under the assumed closed balance)"
+    },
+    {
+      "name": "budyko_limit",
+      "unit": "fraction of long-term precipitation (min of the supply limit 1 and the energy limit phi)"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "aridity_nonnegative",
+      "statement": "The aridity index is nonnegative, 0 <= phi.",
+      "check": "aridity_index >= 0"
+    },
+    {
+      "id": "fu_parameter_at_least_one",
+      "statement": "Fu's parameter is at least 1, 1 <= w.",
+      "check": "fu_parameter >= 1"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "aridity_index": 1,
+      "fu_parameter": 2
+    },
+    "expected_outputs": {
+      "evaporative_fraction": 0.585786437627,
+      "runoff_fraction": 0.414213562373,
+      "budyko_limit": 1.0
+    }
+  },
+  "scope": "One catchment's long-term mean water partition, at a supplied aridity index and Fu parameter, under Fu's form of the Budyko curve.",
+  "boundary": "Real analysis of one formula only, evaluated in floating point. It does not establish that any catchment follows Fu's curve, any value of the aridity index or of w, that w stays constant, or how land cover (forest or otherwise) changes w; it does not establish that the catchment is closed or that its long-term storage change is negligible, which is what reading 1 - E/P as runoff needs. These premises are assumed and untested. It is not empirical validation, Viridis review, a hydrological model calibration, a water-rights or allocation determination, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P11.BudykoFu",
+    "research_run": "runs/2026-12-20_P11",
+    "statement_sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d",
+    "candidate_sha256": "f616a1d2ca3389f870e449d3c233057c5ff8d6dfd573d03785bd34a273377b4e",
+    "statement_text": "Let fu(phi, w) = 1 + phi - (1 + phi^w)^(1/w) with the real power. For all real phi, w with 0 <= phi and 1 <= w: (1) 0 <= fu(phi, w); (2) fu(phi, w) <= phi (energy limit); (3) fu(phi, w) <= 1 (supply limit); and (4) for every real phi >= 0, fu(phi, 1) = 0.",
+    "statement_conformance": [
+      {
+        "part": "definition",
+        "statement": "the evaporative fraction is fu(phi, w) = 1 + phi - (1 + phi^w)^(1/w); the runoff fraction is 1 - fu; the Budyko limit is min(1, phi)",
+        "check": "approx_eq(evaporative_fraction, 1 + aridity_index - pow(1 + pow(aridity_index, fu_parameter), 1 / fu_parameter), 1 + aridity_index) and approx_eq(runoff_fraction, 1 - evaporative_fraction) and approx_eq(budyko_limit, min(1, aridity_index))"
+      },
+      {
+        "part": "1",
+        "statement": "0 <= fu(phi, w)",
+        "check": "approx_le(0, evaporative_fraction) and approx_le(runoff_fraction, 1)"
+      },
+      {
+        "part": "2",
+        "statement": "fu(phi, w) <= phi (energy limit: E <= E0)",
+        "check": "approx_le(evaporative_fraction, aridity_index)"
+      },
+      {
+        "part": "3",
+        "statement": "fu(phi, w) <= 1 (supply limit: E <= P)",
+        "check": "approx_le(evaporative_fraction, 1) and approx_le(0, runoff_fraction) and approx_le(evaporative_fraction, budyko_limit)"
+      },
+      {
+        "part": "4",
+        "statement": "fu(phi, 1) = 0 for every phi >= 0",
+        "check": "fu_parameter != 1 or (evaporative_fraction == 0 and runoff_fraction == 1)"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "aridity_index": 1,
+        "fu_parameter": 2
+      },
+      {
+        "aridity_index": 0,
+        "fu_parameter": 1
+      },
+      {
+        "aridity_index": 0,
+        "fu_parameter": 2.5
+      },
+      {
+        "aridity_index": 3,
+        "fu_parameter": 1
+      },
+      {
+        "aridity_index": 0.5,
+        "fu_parameter": 2.6
+      },
+      {
+        "aridity_index": 2,
+        "fu_parameter": 3.5
+      },
+      {
+        "aridity_index": 10,
+        "fu_parameter": 1.2
+      },
+      {
+        "aridity_index": 0.01,
+        "fu_parameter": 50
+      },
+      {
+        "aridity_index": 0.8,
+        "fu_parameter": 1
+      }
+    ],
+    "negative_controls": [
+      {
+        "aridity_index": 1,
+        "fu_parameter": 0.5
+      },
+      {
+        "aridity_index": -0.2,
+        "fu_parameter": 2
+      },
+      {
+        "aridity_index": 1
+      },
+      {
+        "aridity_index": "1",
+        "fu_parameter": 2
+      }
+    ],
+    "strengthens": null,
+    "lean_witnesses": "phi = 1, w = 2 gives fu = 2 - sqrt 2 (about 0.585786437627), within [0, 1]; phi = 0 gives fu = 0 for every w >= 1; phi = 3, w = 1 gives fu = 0; the negative control w = 1/2, phi = 1 gives fu = -2 < 0 and is refused because w < 1.",
+    "epistemic": {
+      "status": "CONDITIONALLY_PROVED",
+      "premises": [
+        {
+          "id": "E-FuCurve",
+          "kind": "empirical",
+          "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record."
+        },
+        {
+          "id": "M-ClosedCatchment",
+          "kind": "physical",
+          "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+        }
+      ],
+      "promote": false
+    }
+  }
+}

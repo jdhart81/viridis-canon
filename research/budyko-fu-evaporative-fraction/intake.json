@@ -1,0 +1,12 @@
+{
+  "statement": "P11.BudykoFu",
+  "function_id": "budyko-fu-evaporative-fraction",
+  "class": "A",
+  "family": "continuity-monitoring",
+  "service": "Long-term catchment water yield screen (Fu's Budyko curve)",
+  "strengthens": null,
+  "buyer_decision": "What share of a catchment's long-term precipitation Fu's Budyko curve assigns to evaporation and what share is left as water yield, given its aridity index and Fu parameter, and whether a planning figure for evaporation stays within the supply limit (at most the precipitation) and the energy limit (at most the potential evaporation).",
+  "proven": "For every real aridity index phi >= 0 and parameter w >= 1, Fu's evaporative fraction 1 + phi - (1 + phi^w)^(1/w) is nonnegative, at most phi (energy limit) and at most 1 (supply limit); at w = 1 it is 0 for every phi >= 0.",
+  "assumed": "The catchment's long-term mean evaporative fraction follows Fu's curve at its aridity index with one catchment-specific w >= 1 that stays constant over the record, and the catchment is closed (no inter-basin transfer, groundwater flow past the gauge or abstraction), so that 1 minus the evaporative fraction is its long-term runoff share. Both premises are untested; the kernel does not estimate phi or w.",
+  "reason": "A new callable kernel for long-term evaporation and water-yield screening with Fu's Budyko curve; the live catchment-water-balance kernel checks a period water budget and does not cover it (class A)."
+}

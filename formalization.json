@@ -2,7 +2,7 @@
  "schema": "viridis-formalization/1",
  "toolchain": "leanprover/lean4:v4.28.0",
  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
- "result_count": 54,
+ "result_count": 55,
  "results": [
   {
    "id": "afforestation",
@@ -138,6 +138,40 @@
    "verification": {
     "provider": "CANON_CI_SPINE_BUILD",
     "receipt": null,
+    "certificate": null,
+    "depth": null,
+    "claim_inventory": null
+   }
+  },
+  {
+   "id": "budyko-fu-evaporative-fraction",
+   "title": "Fu's Budyko curve: long-term evaporative fraction and its supply and energy limits",
+   "summary": "Evaluates Fu's form of the Budyko curve at a catchment's aridity index and Fu parameter, giving the long-term evaporative fraction E/P, its complement 1 - E/P, and the Budyko limit min(1, aridity index) that the fraction never exceeds.",
+   "kind": "decision_kernel",
+   "tier": "admitted",
+   "state": "READY",
+   "paper": "https://doi.org/10.5281/zenodo.25473952",
+   "manifest": "research/budyko-fu-evaporative-fraction/function.json",
+   "empirical_validation": "NOT_VALIDATED",
+   "lean": {
+    "module": "ViridisStatements.P11.BudykoFu",
+    "theorems": [
+     "main"
+    ],
+    "sources": [
+     {
+      "path": "research/budyko-fu-evaporative-fraction/lean/Statement.lean.txt",
+      "sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d"
+     },
+     {
+      "path": "research/budyko-fu-evaporative-fraction/lean/Proof.lean.txt",
+      "sha256": "f616a1d2ca3389f870e449d3c233057c5ff8d6dfd573d03785bd34a273377b4e"
+     }
+    ]
+   },
+   "verification": {
+    "provider": "VIRIDIS_ENGINE_LEAN",
+    "receipt": "jdhart81/viridis-research runs/2026-12-20_P11 P11.BudykoFu (statement 3713c5ac3642, candidate f616a1d2ca33)",
     "certificate": null,
     "depth": null,
     "claim_inventory": null

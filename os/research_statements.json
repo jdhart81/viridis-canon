@@ -95,6 +95,42 @@
       }
     },
     {
+      "statement": "P11.BudykoFu",
+      "class": "A",
+      "status": "LIVE",
+      "function_id": "budyko-fu-evaporative-fraction",
+      "strengthens": null,
+      "service": "Long-term catchment water yield screen (Fu's Budyko curve)",
+      "buyer_decision": "What share of a catchment's long-term precipitation Fu's Budyko curve assigns to evaporation and what share is left as water yield, given its aridity index and Fu parameter, and whether a planning figure for evaporation stays within the supply limit (at most the precipitation) and the energy limit (at most the potential evaporation).",
+      "proven": "For every real aridity index phi >= 0 and parameter w >= 1, Fu's evaporative fraction 1 + phi - (1 + phi^w)^(1/w) is nonnegative, at most phi (energy limit) and at most 1 (supply limit); at w = 1 it is 0 for every phi >= 0.",
+      "assumed": "The catchment's long-term mean evaporative fraction follows Fu's curve at its aridity index with one catchment-specific w >= 1 that stays constant over the record, and the catchment is closed (no inter-basin transfer, groundwater flow past the gauge or abstraction), so that 1 minus the evaporative fraction is its long-term runoff share. Both premises are untested; the kernel does not estimate phi or w.",
+      "reason": "A new callable kernel for long-term evaporation and water-yield screening with Fu's Budyko curve; the live catchment-water-balance kernel checks a period water budget and does not cover it (class A).",
+      "run_dir": "runs/2026-12-20_P11",
+      "doi": "10.5281/zenodo.25473952",
+      "statement_sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d",
+      "decided_at": "2026-12-21T08:19:07Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-21T08:19:09Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function budyko-fu-evaporative-fraction",
+      "epistemic": {
+        "status": "CONDITIONALLY_PROVED",
+        "premises": [
+          {
+            "id": "E-FuCurve",
+            "kind": "empirical",
+            "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record."
+          },
+          {
+            "id": "M-ClosedCatchment",
+            "kind": "physical",
+            "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+          }
+        ],
+        "promote": false
+      }
+    },
+    {
       "statement": "P11.WaterBalance",
       "class": "A",
       "status": "LIVE",

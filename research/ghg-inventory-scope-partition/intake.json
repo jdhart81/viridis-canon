@@ -7,6 +7,6 @@
   "strengthens": null,
   "buyer_decision": "What an organisation reports as its total emissions and its Scope 1, 2 and 3 totals from its activity data, and whether those totals reconcile and convert units consistently.",
   "proven": "For any activities with real amounts and factors, the total (sum of amount times factor) equals the sum of its Scope 1, 2 and 3 totals, adds over disjoint sets of activities, scales by u when every factor is scaled by u, is nonnegative when amounts and factors are, and does not fall when factors rise if amounts are nonnegative.",
-  "assumed": "Each activity's emissions are its amount times a factor that does not depend on the amount; the amounts, factors and scope labels supplied are the real ones and each activity is listed once. This premise is untested.",
+  "assumed": "Each activity's emissions are its amount times a factor that does not depend on the amount; the amounts, factors and scope labels supplied are the real ones and each activity is listed once. The fixed-factor premise narrowly failed one pre-registered test (viridis-research runs/2026-12-21_P12, claim P12.C2): at the typical unit among 54 Indiana power units in 2020, 10% more electricity came with about 9% more CO2. The arithmetic itself does not rest on that premise and still holds.",
   "reason": "A new callable kernel for the arithmetic core of a GHG inventory; no live kernel covers it (class A)."
 }

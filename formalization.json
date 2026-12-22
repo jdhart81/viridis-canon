@@ -691,7 +691,7 @@
   {
    "id": "ghg-inventory-scope-partition",
    "title": "GHG inventory: scope totals that add up to the total",
-   "summary": "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total must be nonnegative and when it cannot fall as the factors rise.",
+   "summary": "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total must be nonnegative and when it cannot fall as the factors rise. It assumes one fixed emission factor per activity, and that assumption narrowly failed one test: at the typical unit among 54 Indiana power units in 2020, 10% more electricity came with about 9% more CO2. The arithmetic still holds.",
    "kind": "decision_kernel",
    "tier": "admitted",
    "state": "READY",

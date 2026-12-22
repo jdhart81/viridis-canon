@@ -141,6 +141,13 @@
       "warrant_verdict": "ADMITTED",
       "evidence": "Research statement P11.BudykoFu PROVEN in jdhart81/viridis-research runs/2026-12-20_P11 (statement sha256 3713c5ac3642, DOI 10.5281/zenodo.25473952); auto-intake gates, conformance tests, canon tests and the OS build passed.",
       "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function budyko-fu-evaporative-fraction"
+    },
+    {
+      "id": "commons-dilemma-free-riding",
+      "tier": "admitted",
+      "warrant_verdict": "ADMITTED",
+      "evidence": "Research statement P13.CommonsDilemma PROVEN in jdhart81/viridis-research runs/2026-12-14_P13 (statement sha256 b699668e53a0, DOI 10.5281/zenodo.25473671); auto-intake gates, conformance tests, canon tests and the OS build passed.",
+      "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function commons-dilemma-free-riding"
     }
   ]
 }

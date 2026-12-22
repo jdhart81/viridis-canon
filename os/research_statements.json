@@ -198,6 +198,47 @@
       }
     },
     {
+      "statement": "P13.CommonsDilemma",
+      "class": "A",
+      "status": "LIVE",
+      "function_id": "commons-dilemma-free-riding",
+      "strengthens": null,
+      "service": "Shared-pool co-op free-rider screen (linear public-goods game)",
+      "buyer_decision": "For a proposed shared-land or carbon co-op pool with a given number of members, endowment, pool multiplier and contribution profile, what each member gets, how much each member would gain by contributing nothing while the others stay put, what each unit contributed costs its contributor, and how much more each member gets when everyone contributes fully than when nobody does: that is, whether voluntary contribution alone leaves a free-rider incentive the design has to address.",
+      "proven": "For every n >= 2 members, multiplier 1 < r < n and endowment e > 0, with payoff_i = e - x_i + (r/n) * sum x_j: raising one member's contribution by d >= 0 from a feasible profile, others fixed, lowers that member's payoff by exactly d * (1 - r/n); a member contributing x_i > 0 strictly gains by dropping to 0; everyone contributing e gives each member r * e, nobody contributing gives each e, and e < r * e.",
+      "assumed": "Members' material returns follow the linear pooled-return payoff with a constant multiplier and no diminishing returns or threshold; in the real co-op the private return per unit r/n is below one while the group return r exceeds one; and members choose once, for their own material payoff, without repeated play, communication, norms or sanctions. All three premises are untested; the kernel does not estimate r, e or any member's behaviour.",
+      "reason": "A new callable kernel that screens a shared-pool co-op design for the free-rider incentive of the linear public-goods game; no live kernel computes public-goods payoffs or the per-unit private loss (class A).",
+      "run_dir": "runs/2026-12-14_P13",
+      "doi": "10.5281/zenodo.25473671",
+      "statement_sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a",
+      "decided_at": "2026-12-22T02:15:08Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-22T02:15:11Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function commons-dilemma-free-riding",
+      "epistemic": {
+        "status": "CONDITIONALLY_PROVED",
+        "premises": [
+          {
+            "id": "M-LinearPooledReturn",
+            "kind": "modelling",
+            "text": "A co-op member's material return is their endowment minus their contribution plus an equal share r/n of the pooled contributions, multiplied by a constant r, with no diminishing returns or threshold in the pool."
+          },
+          {
+            "id": "M-MPCRBelowOne",
+            "kind": "empirical",
+            "text": "In real shared-land or carbon co-ops, the private return to a member from one unit contributed (r/n) is below one, while the group return r exceeds one."
+          },
+          {
+            "id": "M-OneShotSelfInterest",
+            "kind": "modelling",
+            "text": "Members choose contributions once, to maximise their own material payoff, without repeated interaction, communication, norms or sanctions changing their incentives."
+          }
+        ],
+        "promote": false
+      }
+    },
+    {
       "statement": "P2.Afforestation",
       "class": "RECERT",
       "status": "DECLINED",

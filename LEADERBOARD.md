@@ -14,7 +14,7 @@ Kernel-checked results on [Eco-Lean Bench](https://huggingface.co/datasets/virid
 | — | [DeepSeek-Prover-V2-7B \(baseline, pass@8\)](https://github.com/jdhart81/viridis-canon/issues/241) | Viridis Research | 2026-12-14 | 0.19.0 (older version) | 216/340 | 27/108 | 7/47 / 209/293 | 8 | unknown | — |
 | — | [One-tactic probe \(baseline\)](https://github.com/jdhart81/viridis-canon/issues/238) | Viridis Research | 2026-12-13 | 0.18.0 (older version) | 20/339 | 3/108 | 0/46 / 20/293 | 1 | unknown | — |
 
-**Open targets:** 15 of 348 `default` and 12 of 108 `extracted` theorems in bench 0.27.0 have not been closed by any verified run, and the first run to close one is named as its first prover in the list.
+**Open targets:** 16 of 349 `default` and 12 of 108 `extracted` theorems in bench 0.28.0 have not been closed by any verified run, and the first run to close one is named as its first prover in the list.
 
 | Task | Open | Depth |
 |---|---|---|
@@ -32,9 +32,9 @@ Kernel-checked results on [Eco-Lean Bench](https://huggingface.co/datasets/virid
 | ELB-E-P11-BudykoFu | 1 | elementary |
 | ELB-E-P12-PoolStoichiometry | 1 | elementary |
 | ELB-E-P2-DecisionInformationCapacity | 1 | elementary |
-| ELB-X-FHT | 1 | substantial |
+| ELB-E-P2-MultiRingAlignment | 1 | elementary |
 
-Full list, with each closed target's first prover: [open_targets.json](https://raw.githubusercontent.com/jdhart81/viridis-canon/leaderboard/open_targets.json) (1 more tasks)
+Full list, with each closed target's first prover: [open_targets.json](https://raw.githubusercontent.com/jdhart81/viridis-canon/leaderboard/open_targets.json) (2 more tasks)
 
 Default solved counts theorems of the default (frozen) config; substantial / elementary splits it by certificate depth. Solved after cutoff counts solved theorems from tasks made public after the stated training cutoff. A solved theorem is a machine-checked proof of a fixed formal statement; it does not show that the statement captures a real ecosystem.
 

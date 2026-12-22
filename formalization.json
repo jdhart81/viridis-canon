@@ -2,7 +2,7 @@
  "schema": "viridis-formalization/1",
  "toolchain": "leanprover/lean4:v4.28.0",
  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
- "result_count": 55,
+ "result_count": 56,
  "results": [
   {
    "id": "afforestation",
@@ -338,6 +338,40 @@
     "certificate": "certificates/Run-133",
     "depth": "elementary",
     "claim_inventory": "certificates/Run-133/SEALED_CLAIM_INVENTORY.json"
+   }
+  },
+  {
+   "id": "commons-dilemma-free-riding",
+   "title": "Commons dilemma: free-rider gain and cooperation gain in a linear shared pool",
+   "summary": "Evaluates the linear public-goods game for a shared pool: each member's payoff for a given contribution profile, the payoff after dropping their own contribution to 0 or raising it to the full endowment, the per-unit private loss 1 - r/n of contributing, and the payoffs when everyone or nobody contributes.",
+   "kind": "decision_kernel",
+   "tier": "admitted",
+   "state": "READY",
+   "paper": "https://doi.org/10.5281/zenodo.25473671",
+   "manifest": "research/commons-dilemma-free-riding/function.json",
+   "empirical_validation": "NOT_VALIDATED",
+   "lean": {
+    "module": "ViridisStatements.P13.CommonsDilemma",
+    "theorems": [
+     "main"
+    ],
+    "sources": [
+     {
+      "path": "research/commons-dilemma-free-riding/lean/Statement.lean.txt",
+      "sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a"
+     },
+     {
+      "path": "research/commons-dilemma-free-riding/lean/Proof.lean.txt",
+      "sha256": "f8b87a0b6cbcef9cb9d889116d9ea36092109170b99fd3f29e4c3755b75d33d3"
+     }
+    ]
+   },
+   "verification": {
+    "provider": "VIRIDIS_ENGINE_LEAN",
+    "receipt": "jdhart81/viridis-research runs/2026-12-14_P13 P13.CommonsDilemma (statement b699668e53a0, candidate f8b87a0b6cbc)",
+    "certificate": null,
+    "depth": null,
+    "claim_inventory": null
    }
   },
   {

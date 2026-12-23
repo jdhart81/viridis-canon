@@ -1,5 +1,5 @@
 {
-  "bench_version": "0.28.0",
+  "bench_version": "0.29.0",
   "closed": [
     {
       "closed_by": [
@@ -8768,16 +8768,16 @@
   ],
   "counts": {
     "default": {
-      "open": 16,
-      "total": 349
+      "open": 17,
+      "total": 350
     },
     "extracted": {
       "open": 12,
       "total": 108
     }
   },
-  "dataset_commit": "b97962ed5170067f1bc03238bd8fca0d50c7efe0",
-  "generated_at": "2026-12-22T06:43:56Z",
+  "dataset_commit": "942e026198dfe3f09516a1afefb761222a701352",
+  "generated_at": "2026-12-23T19:02:13Z",
   "open": [
     {
       "attempted_by": [
@@ -8955,6 +8955,14 @@
       "first_release": "0.27.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P12-PoolStoichiometry"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
+      "first_release": "0.29.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P13-ProportionalShare"
     },
     {
       "attempted_by": [],

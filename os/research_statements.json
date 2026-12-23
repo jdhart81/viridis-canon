@@ -279,6 +279,26 @@
       "rollback": null
     },
     {
+      "statement": "P2.DecisionInformationCapacity",
+      "class": "RECERT",
+      "status": "DECLINED",
+      "function_id": null,
+      "strengthens": null,
+      "service": null,
+      "buyer_decision": null,
+      "proven": null,
+      "assumed": null,
+      "reason": "Re-proves the conditional Intelligence Bound (intelligence_bound and its three parts from P0_IntelligenceBound_COMPILED) that already backs the live decision-information-capacity kernel, so it is a re-certification, not a new service.",
+      "run_dir": "runs/2026-12-13_P2",
+      "doi": "10.5281/zenodo.25213629",
+      "statement_sha256": "6cacf42553cfce79999becc6a7a15f64ef9171da65aada4a5385f7e18336e377",
+      "decided_at": "2026-12-23T08:08:42Z",
+      "decided_by": "auto-intake",
+      "live_at": null,
+      "rolled_back_at": null,
+      "rollback": null
+    },
+    {
       "statement": "P2.Harmonization",
       "class": "RECERT",
       "status": "DECLINED",

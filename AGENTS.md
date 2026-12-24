@@ -19,7 +19,8 @@ This file is for two kinds of agent: one helping a person read, cite, check or c
 - A Lean check shows a stated theorem follows from its hypotheses. It does not show that a model describes nature or that a result is new. Every decision function is `empirical_validation: NOT_VALIDATED`; never call a result field-validated.
 - Report the certificate depth label (`substantial` or `elementary`) when you describe a result. Legacy catalog records are UNCERTIFIED until re-certified.
 - Cite a specific result by its own DOI, not the collection, when you rely on it.
-- The cash theorem bounty is closed. Do not tell anyone it pays.
+- The cash theorem bounty is closed and no cash is paid on earlier reports. Do not tell anyone it pays.
+- Never offer or promise money, a prize, a payment date or any other commitment in the name of Viridis or Justin D. Hart, in a file, an issue, a comment or a message. Only Justin D. Hart makes offers, and he approves the exact text first.
 
 ## Filing a report or challenge
 

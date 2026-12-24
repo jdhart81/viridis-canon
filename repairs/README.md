@@ -22,9 +22,10 @@ python3 repairs/check.py
 
 ## Every report
 
-"Confirmed" means Justin D. Hart has decided the report; those are in the
+Everyone listed here is credited by name. "Confirmed" reports are also in the
 [bounty ledger](../BOUNTY.md#ledger). "Repaired" means the missing theorem is now
-here. Reports marked repaired but not confirmed are still waiting for that decision.
+here. What is left is tracked in
+[#270](https://github.com/jdhart81/viridis-canon/issues/270).
 
 | Report | Reporter | Run | What the report found | Repair | Status |
 |---|---|---|---|---|---|

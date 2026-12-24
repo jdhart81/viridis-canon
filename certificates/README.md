@@ -63,9 +63,10 @@ certificate, receipt, statement and candidate files were already public in each 
 record; this folder adds the sealed claim inventory and run manifest the certificate binds, so
 `verify_bundle.py` and `rerun.sh` cover them too. All 13 are labelled elementary.
 
-Outside readers have confirmed findings on Run-133 (corridor overlap duality); they are
-credited in [`series/CODC/FINDINGS.md`](../series/CODC/FINDINGS.md) and the
-[bounty ledger](../BOUNTY.md#ledger).
+**Known gaps.** Outside readers found places in Runs 120 to 139 where a certified theorem says
+less than its paper, or a witness does not test it. The certificates are unchanged; the missing
+theorems and every report are in [`repairs/`](../repairs/README.md), and confirmed findings are in
+the [bounty ledger](../BOUNTY.md#ledger).
 
 ## What a certificate establishes, and what it does not
 

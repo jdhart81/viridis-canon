@@ -158,6 +158,11 @@ echo '{&quot;id&quot;: &quot;precautionary-capacity&quot;, &quot;inputs&quot;: {
 <li>μ and σ are taken as known; estimation error in them is not covered.</li><li>One period, one marginal distribution; no time dependence.</li><li>The certified statements are written for the paper&#x27;s information-rate model; the floor itself is Cantelli&#x27;s bound and does not depend on that model.</li><li>Not field-validated: no program has used it yet.</li>
 </ul>
 
+<h2>Corrections</h2>
+<ul>
+<li><b>Corrected 2026-12-24</b> (<code>cantelli_capacity_certificate</code>). The paper&#x27;s abstract states the event in reverse. The certified theorem, and Theorem 1 and Eq. (3) of the paper, bound the probability that the reserved rate exceeds the realized model ceiling. That is the reading to use; the abstract still has to be corrected in the paper&#x27;s next version. Found by @ub3dqy (<a href="https://github.com/jdhart81/viridis-canon/issues/146">#146</a>).</li>
+</ul>
+
 <h2>Cite</h2>
 <pre>@misc{hart2026precautionarycapacity,
   author    = {Hart, Justin D.},

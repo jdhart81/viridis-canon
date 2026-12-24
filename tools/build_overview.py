@@ -215,8 +215,8 @@ def _review_html(b: dict) -> str:
     n = len(b["ledger"])
     if b["closed"]:
         terms = ("The cash theorem bounty announced with the October release is closed to new reports. "
-                 "Reports filed before it closed were reviewed under the terms they were filed under. "
-                 "New confirmed findings earn named credit in the ledger, on the affected result page and "
+                 "No cash will be paid on earlier reports either; BOUNTY.md explains why. "
+                 "Confirmed findings earn named credit in the ledger, on the affected result page and "
                  "in the paper's next version; there is no cash award.")
     else:
         terms = "Terms for reporting a vacuous, trivial or misstated theorem are in BOUNTY.md in the repository."

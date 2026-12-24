@@ -6,7 +6,9 @@ hypothesis a step that the paper, *The Corridor Overlap Duality Certificate*
 Both are confirmed and recorded in the [bounty ledger](../../BOUNTY.md#ledger).
 The repairs go into the Run-133 re-certification tracked in
 [#194](https://github.com/jdhart81/viridis-canon/issues/194); until that lands,
-the certified files and `COMPARATOR_SUMMARY.md` in this folder are unchanged.
+the certified files and `COMPARATOR_SUMMARY.md` in this folder are unchanged. Compiled
+repairs for both, and for [#178](https://github.com/jdhart81/viridis-canon/issues/178), are in
+[`repairs/Run133.lean`](../../repairs/Run133.lean).
 
 | Claim | Theorem | Finding | Credit |
 |---|---|---|---|

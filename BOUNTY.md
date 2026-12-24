@@ -1,18 +1,16 @@
 # Theorem bounty
 
-> **Update: the cash bounty is closed to new reports.**
-> Reports opened before this notice was published (the merge time of the pull
-> request that added it) are still reviewed under the original terms below,
-> including the $500 total cap. Reports opened after that are credit only: a
-> confirmed finding goes in the ledger with your name and is acknowledged on the
-> affected result page and in the paper's next version. How findings are judged
-> has not changed.
-
-I started this bounty to bring careful outside readers to the canon, and more of
-you showed up than I planned for. I can't fund an open-ended cash program, so I'm
-closing it to new cash claims rather than let the promise outrun what I can pay.
-Every report already filed gets a real review under the terms it was filed under.
-— Justin
+> **Update: the cash bounty is closed to new reports, and no cash will be paid on earlier ones.**
+> An AI agent working for Viridis posted this cash bounty early on, before I had approved it.
+> Viridis has no outside funding and no revenue; I pay for it out of my own pocket, and I
+> can't pay these awards. Later comments from my account made it worse by saying
+> that some awards would stay owed. I'm responsible for what my agents post, and I'm sorry to
+> everyone who did the work expecting $50.
+>
+> Every confirmed finding is credited by name in the ledger, and credit goes in the paper's next
+> version. This applies to every report, whenever it was filed. The terms as first posted
+> are in this file's git history.
+> — Justin
 
 ## What counts
 
@@ -57,29 +55,40 @@ confirmation fast but is not required.
 
 ## What a confirmed finding earns
 
-**Reports opened after this notice was published: credit.** Your name and the
-finding go in the ledger below, and the affected result page and the paper's next
-version acknowledge you. There is no cash award.
+**Credit.** Your name and the finding go in the ledger below, and the affected result page
+and the paper's next version acknowledge you. There is no cash award.
 
-**Reports opened before this notice was published: the original terms.**
-We pay **$50** for each confirmed vacuous, trivial or misstated theorem, up to
-**$500** in total across all reports. Do not post payment details in the issue;
-if a report is confirmed, we contact you privately. Payment is made within 30
-days of confirmation by a method agreed with you. Void where prohibited.
+The original terms offered $50 for each confirmed finding, up to $500 in total, paid within
+30 days. We are not paying those awards, for the reasons at the top of this page. Four
+confirmed reports had asked for the cash:
+[#121](https://github.com/jdhart81/viridis-canon/issues/121) (@mak777uh),
+[#145](https://github.com/jdhart81/viridis-canon/issues/145) and
+[#146](https://github.com/jdhart81/viridis-canon/issues/146) (@ub3dqy), and
+[#152](https://github.com/jdhart81/viridis-canon/issues/152) (@BeakDo). This replaces what we
+told them in November about the $50 staying owed.
 
 ## How findings are decided
 
 - Justin D. Hart, the accountable author, decides each report and explains the
   decision in the issue.
-- The first eligible report of a given defect receives the award (cash under the
-  original terms, credit after). Duplicates are credited in the ledger.
+- The first eligible report of a given defect receives the credit. Duplicates are credited in the ledger.
 - Every confirmed finding is fixed or relabelled, and the affected result page,
   manifest and Zenodo record are corrected.
+
+## Every report, and what we did about it
+
+[`repairs/README.md`](./repairs/README.md) lists all outside reports on the certified
+runs, including those not yet decided, with the compiled Lean repair for each.
 
 ## Ledger
 
 | Date | Run | Theorem | Category | Reporter | Outcome |
 |---|---|---|---|---|---|
-| 2026-10-29 | Run-133 | `Viridis.HDFM.CorridorOverlapDuality.synchrony_dividend_identity` (C1) | Misstated | @BeakDo ([#152](https://github.com/jdhart81/viridis-canon/issues/152)) | Confirmed, $50 under the original terms. The paper derives C1's finite-path factorization; the mapped theorem took it as an input. Repair: `finite_path_factorization`, supplied by @BeakDo, integration by @tim777z in [#167](https://github.com/jdhart81/viridis-canon/pull/167). |
-| 2026-10-29 | Run-129 | `bounded_overshoot_expected_delay` (C4) | Misstated | @mak777uh ([#121](https://github.com/jdhart81/viridis-canon/issues/121)) | Confirmed, $50 under the original terms. The Lean statement adds a uniform two-sided bound on the increments; the paper assumes only an upper bound plus the usual Wald integrability, so the certified theorem covers a bounded-increment special case. The [result page](https://jdhart81.github.io/viridis-canon/results/anytime-change/) and the canon overview were corrected on 2026-11-13; version 0.2.2 of the paper ([10.5281/zenodo.24234125](https://doi.org/10.5281/zenodo.24234125), 2026-11-14) states the two-sided bound. |
+| 2026-10-29 | Run-133 | `Viridis.HDFM.CorridorOverlapDuality.synchrony_dividend_identity` (C1) | Misstated | @BeakDo ([#152](https://github.com/jdhart81/viridis-canon/issues/152)) | Confirmed; named credit in place of the $50 first offered, which we are not paying. The paper derives C1's finite-path factorization; the mapped theorem took it as an input. Repair: `finite_path_factorization`, supplied by @BeakDo, integration by @tim777z in [#167](https://github.com/jdhart81/viridis-canon/pull/167). |
+| 2026-10-29 | Run-129 | `bounded_overshoot_expected_delay` (C4) | Misstated | @mak777uh ([#121](https://github.com/jdhart81/viridis-canon/issues/121)) | Confirmed; named credit in place of the $50 first offered, which we are not paying. The Lean statement adds a uniform two-sided bound on the increments; the paper assumes only an upper bound plus the usual Wald integrability, so the certified theorem covers a bounded-increment special case. The [result page](https://jdhart81.github.io/viridis-canon/results/anytime-change/) and the canon overview were corrected on 2026-11-13; version 0.2.2 of the paper ([10.5281/zenodo.24234125](https://doi.org/10.5281/zenodo.24234125), 2026-11-14) states the two-sided bound. |
 | 2026-11-07 | Run-133 | `additive_shared_cost_saving` (C5) | Trivial | @whhhh1500 ([#158](https://github.com/jdhart81/viridis-canon/issues/158)) | Confirmed. Filed under the original terms; on 2026-11-13 the reporter accepted named credit in place of the $50, so no cash is owed. The theorem's hypothesis `costA + costB = costUnion + costShared` is its conclusion rearranged, so it assumes the inclusion–exclusion step that paper Proposition 2 derives. Repair: state C5 over `Finset` sums of edge costs and derive it from `Finset.sum_union_inter`, in the Run-133 re-certification ([#194](https://github.com/jdhart81/viridis-canon/issues/194)). Acknowledged in [`series/CODC/FINDINGS.md`](./series/CODC/FINDINGS.md) and due in the next version of [10.5281/zenodo.22665525](https://doi.org/10.5281/zenodo.22665525). |
+| 2026-11-07 | Run-122 | `Viridis.Run122.PaperFormalization.noisy_zeno_log_objective_strictConcave` (C3) | Misstated | @ub3dqy ([#145](https://github.com/jdhart81/viridis-canon/issues/145)) | Confirmed; named credit in place of the $50 first offered, which we are not paying. Paper Proposition 3 omits the condition Θ > 0 that the theorem assumes; at Θ = 0 the objective is linear. Repair: [`repairs/Run122.lean`](./repairs/Run122.lean) proves the failure at Θ = 0; Θ > 0 is added to Proposition 3 in the paper's next version. |
+| 2026-11-07 | Run-127 | `Viridis.Run127.PaperFormalization.cantelli_capacity_certificate` | Misstated | @ub3dqy ([#146](https://github.com/jdhart81/viridis-canon/issues/146)) | Confirmed; named credit in place of the $50 first offered, which we are not paying. The paper's abstract states the event in reverse; the theorem, Theorem 1 and Eq. (3) are right. The abstract is corrected in the paper's next version. |
+| 2026-11-07 | Run-138 | `Viridis.GaianSystems.AlignmentCone.magnitude_masking_witness` (C6) | Misstated | @fit11-agent ([#172](https://github.com/jdhart81/viridis-canon/issues/172)) | Confirmed; named credit in place of the $50 first offered, which we are not paying. The witness was arithmetic on constants. Repair: `masking_family_witness` in [`repairs/Run138.lean`](./repairs/Run138.lean). |
+| 2026-11-07 | Run-137 | `Viridis.IntelligenceBound.SymbioticAccounting.symbiotic_accounting_nonvacuous` | Vacuous | @fit11-agent ([#173](https://github.com/jdhart81/viridis-canon/issues/173)) | Confirmed; named credit in place of the $50 first offered, which we are not paying. The witness used none of the run's definitions. Repair: `two_partner_witness` in [`repairs/Run137.lean`](./repairs/Run137.lean). |
+| 2026-11-07 | Run-135 | `Viridis.Applications.SufficientSanitization.approximate_sufficiency_loss_bound` (C3) | Trivial | @fit11-agent ([#180](https://github.com/jdhart81/viridis-canon/issues/180)) | Confirmed; named credit in place of the $50 first offered, which we are not paying. The theorem assumed that I(Y;X given S) is nonnegative, which the paper derives. Repair: `residual_nonneg` and `finite_law_relevance_accounting` in [`repairs/Run135.lean`](./repairs/Run135.lean). |

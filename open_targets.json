@@ -1,5 +1,5 @@
 {
-  "bench_version": "0.29.0",
+  "bench_version": "0.30.0",
   "closed": [
     {
       "closed_by": [
@@ -8768,16 +8768,16 @@
   ],
   "counts": {
     "default": {
-      "open": 17,
-      "total": 350
+      "open": 18,
+      "total": 351
     },
     "extracted": {
       "open": 12,
       "total": 108
     }
   },
-  "dataset_commit": "942e026198dfe3f09516a1afefb761222a701352",
-  "generated_at": "2026-12-23T19:02:13Z",
+  "dataset_commit": "afe03ffd1e54cb22c3bae152c51e5cbd6adc91aa",
+  "generated_at": "2026-12-24T18:47:51Z",
   "open": [
     {
       "attempted_by": [
@@ -8979,6 +8979,14 @@
       "first_release": "0.28.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P2-MultiRingAlignment"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
+      "first_release": "0.30.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P27-NetRegenerative"
     },
     {
       "attempted_by": [

@@ -8,7 +8,7 @@
 
 **Working papers, not peer reviewed. No result here is field-validated.**
 
-Viridis is an independent research program led by Justin D. Hart (Viridis LLC).
+Viridis is an independent research program led by Justin D. Hart (Viridis North LLC).
 It uses AI systems to propose and prove results about decisions in ecology and
 conservation. Typical questions:
 

@@ -11,9 +11,15 @@ Proof checkers do not catch that. These readers did.
 
 **What this folder is.** Each file imports the exact certified source, unchanged, and
 proves the missing statement on the same definitions. The files compile on the pinned
-toolchain with no `sorry` and only the three standard axioms. They have not been
-through the two-kernel comparator, so they are not certificates, and no one outside
-the project has reviewed them yet. The existing certificates are not altered.
+toolchain with no `sorry` and only the three standard axioms. Every theorem has also been
+through [comparator](https://github.com/leanprover/comparator), which confirmed its statement
+and replayed its proof in both the Lean and nanoda kernels. That check runs in public:
+[`two_kernel_check.py`](./two_kernel_check.py), [workflow](../.github/workflows/repairs-two-kernel.yml),
+[recorded result](./two_kernel_results.json).
+
+**What that does not show.** No one outside the project has reviewed whether these statements
+say what the papers say. The existing certificates are not altered, and these are not new
+versions of them.
 
 ```
 lake exe cache get
@@ -58,14 +64,14 @@ here. What is left is tracked in
 | [#172](https://github.com/jdhart81/viridis-canon/issues/172) | @fit11-agent | [Run-138](./Run138.lean) | The masking witness was arithmetic on constants. | `masking_family_witness`, `subsystem_family_witness` | Confirmed, repaired |
 | [#173](https://github.com/jdhart81/viridis-canon/issues/173) | @fit11-agent | [Run-137](./Run137.lean) | The witness used none of the run's definitions. | `two_partner_witness` | Confirmed, repaired |
 | [#174](https://github.com/jdhart81/viridis-canon/issues/174) | @fit11-agent | [Run-123](./Run123.lean) | The C2 and C5 targets were crossed. | `kl_ge_binary_with_equality` states both parts for finite laws; [corrected map](./CLAIM_MAPS.md). | Repaired; map corrected |
-| [#175](https://github.com/jdhart81/viridis-canon/issues/175) | @fit11-agent | [Run-131](./Run131.lean) | No theorem gave a strictly positive band width. | `strict_band` | Repaired |
+| [#175](https://github.com/jdhart81/viridis-canon/issues/175) | @fit11-agent | [Run-131](./Run131.lean) | No theorem gave a strictly positive band width. | `strict_band`, `band_centre_translates` | Repaired |
 | [#178](https://github.com/jdhart81/viridis-canon/issues/178) | @fit11-agent | [Run-133](./Run133.lean) | C4 omitted disjoint paths; the witness omitted the 1/16 dividend. | `finite_path_tradeoff`, `finite_path_dividend`, `two_path_witness` | Repaired |
 | [#179](https://github.com/jdhart81/viridis-canon/issues/179) | @fit11-agent | Run-127 | Parameter ranges omitted from an identity. |  | Answered: not a defect |
 | [#180](https://github.com/jdhart81/viridis-canon/issues/180) | @fit11-agent | [Run-135](./Run135.lean) | Nonnegativity of I(Y;X given S) was assumed. | `residual_nonneg`, `finite_law_relevance_accounting` | Confirmed, repaired |
 
 ## Still to do
 
-- Send the repaired statements through the comparator as new versions of each run.
+- Carry the repaired statements into the next version of each run's certificate and paper.
   Run-133 is tracked in [#194](https://github.com/jdhart81/viridis-canon/issues/194).
 - Acknowledge the reporters by name in the next version of the other affected papers.
   Run-122 and Run-127 were corrected on 2026-12-25.

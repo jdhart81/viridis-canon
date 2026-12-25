@@ -4,8 +4,8 @@
   "id": "codc-synchrony-dividend-identity",
   "kind": "theorem_function",
   "name": "The Corridor Overlap Duality Certificate: An exact synchrony-diversification tradeoff for two shared habitat paths",
-  "version": "0.1.0",
-  "summary": "For two finite fixed paths under independent physical-edge survival, Q_A Q_B equals Q_union Q_intersection.",
+  "version": "0.2.0",
+  "summary": "For two finite fixed paths whose edges survive independently, sharing edges raises the probability that both paths survive, and lowers the probability that at least one does, by the same Q_union (1 - Q_intersection).",
   "decision_family": null,
   "tier": "reference",
   "state": "READY",
@@ -13,18 +13,19 @@
   "blocked": null,
   "doi": "10.5281/zenodo.22665525",
   "lean": {
-    "module": "Viridis.HDFM.CorridorOverlapDuality",
+    "module": "Viridis.HDFM.CorridorOverlapDualityV2",
     "sources": [
       {
-        "path": "series/CODC/ViridisRun133.lean",
-        "sha256": "153531dbead8ae7e94e1bb5a98ceb73f6aed50d75498e70919500029a7e2d2aa"
+        "path": "certificates/v2/Run-133/SOLUTION.lean",
+        "sha256": "7425c15f00dbe0a909980679a695e2a239ebf87feb91d158f7b8bd15cf31efeb"
       }
     ],
     "theorems": [
-      "synchrony_dividend_identity"
+      "path_product_factorization",
+      "corridor_overlap_duality"
     ],
-    "verification_provider": "COMPARATOR_CLOUD",
-    "verification_receipt_id": "Run-133-CorridorOverlapDuality-Comparator-attempt-1"
+    "verification_provider": "COMPARATOR_PUBLIC_CI",
+    "verification_receipt_id": "Run-133-CorridorOverlapDuality-v2"
   },
   "inputs": [],
   "outputs": [],
@@ -38,7 +39,7 @@
     "scaffolded_by": "tools/scaffold_function.py",
     "run_id": "Run-133",
     "theorem_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",
-    "certificate_sha256": "b0f97fbd1e1be0acb72952cf48a272f3eaa5070a7a3ca4d62ba3756a635ad09d",
+    "certificate_sha256": "d27dc35d225b2f1d032f7fae1edf86bc25c05069f3952bf0729ee6e18a4bf0dc",
     "catalog_title": "Viridis Run133",
     "name_source": "2026-09-08.json#bundles/CODC/title",
     "summary_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",

@@ -2004,6 +2004,7 @@
     },
     {
       "run": "Run-133",
+      "superseded_by": "certificates/v2/Run-133",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -2100,7 +2101,7 @@
           "kind": "theorem_function",
           "tier": "reference",
           "doi": "10.5281/zenodo.22665525",
-          "summary": "For two finite fixed paths under independent physical-edge survival, Q_A Q_B equals Q_union Q_intersection.",
+          "summary": "For two finite fixed paths whose edges survive independently, sharing edges raises the probability that both paths survive, and lowers the probability that at least one does, by the same Q_union (1 - Q_intersection).",
           "empirical_validation": "NOT_VALIDATED",
           "manifest": "series/CODC/function.json"
         }

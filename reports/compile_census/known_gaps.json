@@ -285,6 +285,12 @@
    "reason": "States the claims with sorry by design. A file beside it compiles clean (VERIFICATION_CANDIDATE.lean); the census does not check that it proves these statements."
   },
   {
+   "path": "certificates/v2/Run-133/CHALLENGE.lean",
+   "status": "NONSTANDARD_AXIOM",
+   "kind": "statement_contract",
+   "reason": "States the claims with sorry by design. SOLUTION.lean beside it proves them; certificates/v2/check.py checks that with comparator."
+  },
+  {
    "path": "series/ACCN/VERIFICATION_CANDIDATE.lean",
    "status": "COMPILE_FAILED",
    "kind": "superseded",

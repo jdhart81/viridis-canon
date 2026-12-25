@@ -29,6 +29,16 @@ OUT = ROOT / "formalization.yaml"
 OUT_JSON = ROOT / "formalization.json"
 
 
+def v2_certificates() -> dict[str, dict]:
+    """Version 2 certificates by id (certificates/v2/check.py); they take precedence over version 1."""
+    found = {}
+    for path in sorted((ROOT / "certificates" / "v2").glob("Run-*/CERTIFICATE.json")):
+        found[json.loads(path.read_text(encoding="utf-8"))["certificate_id"]] = {
+            "certificate": str(path.parent.relative_to(ROOT)),
+            "claim_inventory": str(path.with_name("CLAIM_MAP.json").relative_to(ROOT))}
+    return found
+
+
 def q(value) -> str:
     return json.dumps(value, ensure_ascii=False)
 
@@ -53,6 +63,7 @@ def records() -> dict:
     for path, j in manifests:
         lean = j.get("lean") or {}
         cert = by_function.get(j.get("id"))
+        v2 = v2_certificates().get(lean.get("verification_receipt_id"))
         doi = j.get("doi")
         results.append({
             "id": j.get("id"), "title": j.get("name"), "summary": j.get("summary"), "kind": j.get("kind"),
@@ -62,9 +73,10 @@ def records() -> dict:
                      "sources": [{"path": s.get("path"), "sha256": s.get("sha256")} for s in lean.get("sources") or []]},
             "verification": {
                 "provider": lean.get("verification_provider"), "receipt": lean.get("verification_receipt_id"),
-                "certificate": "certificates/" + cert["run"] if cert else None,
+                "certificate": v2["certificate"] if v2 else "certificates/" + cert["run"] if cert else None,
                 "depth": cert["depth"]["label"] if cert else None,
-                "claim_inventory": ("certificates/" + cert["run"] + "/" + cert["files"]["claim_inventory"]
+                "claim_inventory": (v2["claim_inventory"] if v2 else
+                                    "certificates/" + cert["run"] + "/" + cert["files"]["claim_inventory"]
                                     if cert and cert["files"].get("claim_inventory") else None)},
         })
     return {"schema": "viridis-formalization/1", "toolchain": toolchain, "mathlib_rev": mathlib_rev,
@@ -101,6 +113,8 @@ def build() -> str:
         "# verification.provider:",
         "#   COMPARATOR_CLOUD      main theorems checked by comparator (Lean + nanoda kernels); certificate",
         "#                         published under certificates/ when `certificate` is set",
+        "#   COMPARATOR_PUBLIC_CI  the same comparator check, run by this repository's public CI and",
+        "#                         reproducible by anyone; certificate under certificates/v2/",
         "#   CANON_CI_SPINE_BUILD  built with an axiom audit by this repository's CI on every push",
         "#   CANON_PUBLISHED_LEAN  published Lean module that passed the canon gate (see manifest provenance)",
         "#   ARISTOTLE_HISTORICAL  historical Aristotle proof record; not a current Comparator certificate",
@@ -114,6 +128,7 @@ def build() -> str:
     for path, j in manifests:
         lean = j.get("lean") or {}
         cert = by_function.get(j.get("id"))
+        v2 = v2_certificates().get(lean.get("verification_receipt_id"))
         doi = j.get("doi")
         lines += [
             f"  - id: {q(j.get('id'))}",
@@ -138,9 +153,9 @@ def build() -> str:
             "    verification:",
             f"      provider: {q(lean.get('verification_provider'))}",
             f"      receipt: {q(lean.get('verification_receipt_id'))}",
-            f"      certificate: {q('certificates/' + cert['run'] if cert else None)}",
+            f"      certificate: {q(v2['certificate'] if v2 else 'certificates/' + cert['run'] if cert else None)}",
             f"      depth: {q(cert['depth']['label'] if cert else None)}",
-            f"      claim_inventory: {q('certificates/' + cert['run'] + '/' + cert['files']['claim_inventory'] if cert and cert['files'].get('claim_inventory') else None)}",
+            f"      claim_inventory: {q(v2['claim_inventory'] if v2 else 'certificates/' + cert['run'] + '/' + cert['files']['claim_inventory'] if cert and cert['files'].get('claim_inventory') else None)}",
         ]
     return "\n".join(lines) + "\n"
 

@@ -72,9 +72,7 @@ here. What is left is tracked in
 ## Still to do
 
 - Carry the repaired statements into the next version of each run's certificate and paper.
-  Run-133 is tracked in [#194](https://github.com/jdhart81/viridis-canon/issues/194).
-- Acknowledge the reporters by name in the next version of the other affected papers.
-  Run-122 and Run-127 were corrected on 2026-12-25.
+  Run-133 is done: see its [version 2 certificate](../certificates/v2/Run-133/).
 - Carry the [corrected claim maps](./CLAIM_MAPS.md) into the next versions of Run-123,
   Run-129 and Run-130.
 

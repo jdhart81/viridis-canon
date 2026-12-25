@@ -5,6 +5,8 @@
 # verification.provider:
 #   COMPARATOR_CLOUD      main theorems checked by comparator (Lean + nanoda kernels); certificate
 #                         published under certificates/ when `certificate` is set
+#   COMPARATOR_PUBLIC_CI  the same comparator check, run by this repository's public CI and
+#                         reproducible by anyone; certificate under certificates/v2/
 #   CANON_CI_SPINE_BUILD  built with an axiom audit by this repository's CI on every push
 #   CANON_PUBLISHED_LEAN  published Lean module that passed the canon gate (see manifest provenance)
 #   ARISTOTLE_HISTORICAL  historical Aristotle proof record; not a current Comparator certificate
@@ -202,7 +204,7 @@ results:
       claim_inventory: null
   - id: "codc-synchrony-dividend-identity"
     title: "The Corridor Overlap Duality Certificate: An exact synchrony-diversification tradeoff for two shared habitat paths"
-    summary: "For two finite fixed paths under independent physical-edge survival, Q_A Q_B equals Q_union Q_intersection."
+    summary: "For two finite fixed paths whose edges survive independently, sharing edges raises the probability that both paths survive, and lowers the probability that at least one does, by the same Q_union (1 - Q_intersection)."
     kind: "theorem_function"
     tier: "reference"
     state: "READY"
@@ -210,16 +212,16 @@ results:
     manifest: "series/CODC/function.json"
     empirical_validation: "NOT_VALIDATED"
     lean:
-      module: "Viridis.HDFM.CorridorOverlapDuality"
-      theorems: ["synchrony_dividend_identity"]
+      module: "Viridis.HDFM.CorridorOverlapDualityV2"
+      theorems: ["path_product_factorization", "corridor_overlap_duality"]
       sources:
-        - {path: "series/CODC/ViridisRun133.lean", sha256: "153531dbead8ae7e94e1bb5a98ceb73f6aed50d75498e70919500029a7e2d2aa"}
+        - {path: "certificates/v2/Run-133/SOLUTION.lean", sha256: "7425c15f00dbe0a909980679a695e2a239ebf87feb91d158f7b8bd15cf31efeb"}
     verification:
-      provider: "COMPARATOR_CLOUD"
-      receipt: "Run-133-CorridorOverlapDuality-Comparator-attempt-1"
-      certificate: "certificates/Run-133"
+      provider: "COMPARATOR_PUBLIC_CI"
+      receipt: "Run-133-CorridorOverlapDuality-v2"
+      certificate: "certificates/v2/Run-133"
       depth: "elementary"
-      claim_inventory: "certificates/Run-133/SEALED_CLAIM_INVENTORY.json"
+      claim_inventory: "certificates/v2/Run-133/CLAIM_MAP.json"
   - id: "commons-dilemma-free-riding"
     title: "Commons dilemma: free-rider gain and cooperation gain in a linear shared pool"
     summary: "Evaluates the linear public-goods game for a shared pool: each member's payoff for a given contribution profile, the payoff after dropping their own contribution to 0 or raising it to the full endowment, the per-unit private loss 1 - r/n of contributing, and the payoffs when everyone or nobody contributes."

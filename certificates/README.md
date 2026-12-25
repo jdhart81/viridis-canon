@@ -66,7 +66,8 @@ record; this folder adds the sealed claim inventory and run manifest the certifi
 **Known gaps.** Outside readers found places in Runs 120 to 139 where a certified theorem says
 less than its paper, or a witness does not test it. The certificates are unchanged; the missing
 theorems and every report are in [`repairs/`](../repairs/README.md), and confirmed findings are in
-the [bounty ledger](../BOUNTY.md#ledger).
+the [bounty ledger](../BOUNTY.md#ledger). Run-133 now has a [version 2 certificate](./v2/README.md)
+that closes its gaps and that anyone can regenerate.
 
 ## What a certificate establishes, and what it does not
 

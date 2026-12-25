@@ -359,6 +359,26 @@
       "rollback": null
     },
     {
+      "statement": "P27.BitBudget",
+      "class": "C",
+      "status": "DECLINED",
+      "function_id": null,
+      "strengthens": null,
+      "service": null,
+      "buyer_decision": null,
+      "proven": null,
+      "assumed": null,
+      "reason": "It proves only that n*eps <= E gives n <= E/eps for a bit-erasure energy floor eps, which is real-division arithmetic about computing with no conservation buyer decision in any family.",
+      "run_dir": "runs/2026-12-15_P27",
+      "doi": "10.5281/zenodo.25473701",
+      "statement_sha256": "1573000790b8f535bc36eaa280d9fce5d5ada57f7c402c2c9e128f8fb9e3952e",
+      "decided_at": "2026-12-25T08:01:54Z",
+      "decided_by": "auto-intake",
+      "live_at": null,
+      "rolled_back_at": null,
+      "rollback": null
+    },
+    {
       "statement": "P3.CascadedRecovery",
       "class": "B",
       "status": "LIVE",

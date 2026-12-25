@@ -38,7 +38,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import ALLOWED, ROOT, names, source  # noqa: E402
 
 IMPORT = re.compile(r"^import certificates\.«(Run-\d+)»\.(\S+)", re.M)
-TOP = re.compile(r"^(?:theorem|lemma|(?:noncomputable )?def|instance|abbrev|structure|variable|open|section|end|namespace|/--|/-!|--)", re.M)
+TOP = re.compile(r"^(?:@\[|(?:private |protected )?(?:noncomputable )?(?:theorem|lemma|def|instance|abbrev|structure)\b|"
+                 r"(?:variable|open|section|end|namespace|omit|include|set_option|attribute|local)\b|/--|/-!|--)", re.M)
 OPEN, CLOSE = "([{⟨", ")]}⟩"
 ACCEPT = ("Nanoda kernel accepts the solution", "Lean default kernel accepts the solution", "Your solution is okay!")
 

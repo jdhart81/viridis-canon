@@ -24,12 +24,14 @@ jobs:
   certificates-v2:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Hashes and claim map
-        run: python3 certificates/v2/check.py
       - name: Free disk for the Mathlib cache
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
       - name: Install elan / Lean
@@ -64,14 +66,15 @@ jobs:
           cd "$P" && lake exe cache get
       - name: Regenerate the certificates
         run: |
-          python3 certificates/v2/check.py --project "$RUNNER_TEMP/project" \
+          python3 certificates/v2/check.py --shard "${{ matrix.shard }}/8" --project "$RUNNER_TEMP/project" \
             --comparator "$RUNNER_TEMP/tools/comparator/.lake/build/bin/comparator" --out "$RUNNER_TEMP/v2"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: certificates-v2
+          name: certificates-v2-${{ matrix.shard }}
           path: ${{ runner.temp }}/v2
           if-no-files-found: ignore
       - name: The committed certificates are these
         run: |
-          for d in certificates/v2/Run-*/; do r="$(basename "$d")"; diff -u "$d/CERTIFICATE.json" "$RUNNER_TEMP/v2/$r.json"; done
+          for f in "$RUNNER_TEMP"/v2/Run-*.json; do r="$(basename "$f" .json)"; diff -u "certificates/v2/$r/CERTIFICATE.json" "$f"; done
+          python3 certificates/v2/check.py

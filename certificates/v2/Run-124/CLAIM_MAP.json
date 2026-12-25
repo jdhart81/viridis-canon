@@ -1,0 +1,122 @@
+{
+ "certificate_id": "Run-124-PivotalCorridorStewardship-v2",
+ "paper_doi": "10.5281/zenodo.22665554",
+ "supersedes_reason": "Version 1 had no theorem about an actual two-terminal network, though its comments named one. One witness left the interval [0, 1] and another used a constant residual. Reported in issue #162. It also had no theorem for the ranking reversal (C5).",
+ "credit": [
+  {
+   "who": "Agwstin",
+   "for": "two-terminal and witness report",
+   "issue": 162
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "Two-terminal reliability is affine in each edge's survival probability, and its slope is the edge's pivotal probability.",
+   "paper": "Theorem 1",
+   "theorems": [
+    "reliability_derivative_eq_pivotal_probability",
+    "connected_monotone",
+    "two_terminal_theorem",
+    "witness_C1"
+   ]
+  },
+  {
+   "id": "C2",
+   "claim": "An edge's pivotal probability does not depend on its own survival probability.",
+   "paper": "Corollary 1",
+   "theorems": [
+    "pivotal_probability_independent_of_own_probability",
+    "witness_C2"
+   ]
+  },
+  {
+   "id": "C3",
+   "claim": "With a small linear budget B, the best first-order gain is B times the best ratio of pivotality to cost.",
+   "paper": "Corollary 2",
+   "theorems": [
+    "local_linear_budget_gain_le_best_ratio",
+    "witness_C3",
+    "budget_witness"
+   ],
+   "note": "budget_witness stays inside [0, 1]; witness_C3 is version 1's and does not."
+  },
+  {
+   "id": "C4",
+   "claim": "Series edges have positive mixed interaction and parallel edges negative.",
+   "paper": "Proposition 1",
+   "theorems": [
+    "series_parallel_mixed_difference_signs",
+    "witness_C4",
+    "residual_edge_witness",
+    "series_parallel_exact"
+   ]
+  },
+  {
+   "id": "C5",
+   "claim": "In the triangle, current and pivotality rank the edges in opposite orders.",
+   "paper": "Proposition 2",
+   "theorems": [
+    "current_pivotality_reversal",
+    "bypass_connected",
+    "bypass_reliability"
+   ]
+  },
+  {
+   "id": "C6",
+   "claim": "Edge probabilities alone do not determine reliability when failures are correlated.",
+   "paper": "Dependence control",
+   "theorems": [
+    "equal_marginals_do_not_identify_reliability",
+    "dependence_control"
+   ]
+  },
+  {
+   "id": "C7",
+   "claim": "The preregistered gate passed 13 checks.",
+   "paper": "Verification",
+   "theorems": [],
+   "note": "Numerical evidence. Not a Lean claim."
+  },
+  {
+   "id": "C8",
+   "claim": "Current-flow and edge-removal methods are established, and validation can change recommendations.",
+   "paper": "Related work",
+   "theorems": [],
+   "note": "Cited literature. Not a Lean claim."
+  },
+  {
+   "id": "C9",
+   "claim": "Static priorities can miss changing long-horizon exposure.",
+   "paper": "Related work",
+   "theorems": [],
+   "note": "Cited literature. Not a Lean claim."
+  },
+  {
+   "id": "C10",
+   "claim": "The independent-edge model represents a real corridor network.",
+   "paper": "Limitations",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  },
+  {
+   "id": "C11",
+   "claim": "An audit will create customer value.",
+   "paper": "Internal",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  },
+  {
+   "id": "C12",
+   "claim": "The result is novel beyond Birnbaum importance and corridor-priority literature.",
+   "paper": "Limitations",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  }
+ ],
+ "negative_control": {
+  "replace": "0.19 ∧",
+  "with": "0.18 ∧",
+  "theorem": "current_pivotality_reversal"
+ }
+}

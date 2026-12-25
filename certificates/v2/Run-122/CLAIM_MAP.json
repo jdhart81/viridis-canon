@@ -1,0 +1,162 @@
+{
+ "certificate_id": "Run-122-ZenoAlignmentBudget-v2",
+ "paper_doi": "10.5281/zenodo.25629634",
+ "supersedes_reason": "Version 1 proved the asymptotic for stationary points, not for the optimizer, and the integer optimum for the log objective, not for the success probability. It had no theorem for Eq. 5 or for the noise control (C7). Proposition 3 of the paper omitted the condition that the total angle is positive. Reported in issues #145, #169 and #171.",
+ "credit": [
+  {
+   "who": "ub3dqy",
+   "for": "missing condition in Proposition 3",
+   "issue": 145
+  },
+  {
+   "who": "tylerratley88-dev",
+   "for": "optimizer asymptotic report",
+   "issue": 169
+  },
+  {
+   "who": "fit11-agent",
+   "for": "integer optimum and Eq. 5 report",
+   "issue": 171
+  }
+ ],
+ "claims": [
+  {
+   "id": "MODEL",
+   "claim": "The success of a schedule is the product of the Born probabilities along the geodesic.",
+   "paper": "Section 2",
+   "theorems": [
+    "idealSuccess_eq_prod_born"
+   ],
+   "note": "Not in the version 1 claim inventory."
+  },
+  {
+   "id": "C1",
+   "claim": "For a fixed number of steps and total angle, equal steps uniquely maximize ideal success.",
+   "paper": "Proposition 1",
+   "theorems": [
+    "uniform_zeno_schedule_maximizes_success",
+    "witness_C1"
+   ]
+  },
+  {
+   "id": "C2",
+   "claim": "The log-success gap to the uniform schedule is at least the sum of squared deviations.",
+   "paper": "Proposition 2",
+   "theorems": [
+    "zeno_schedule_log_gap_ge_variance",
+    "concaveOn_logCosPlusHalfSq",
+    "mean_increment_mem_Ioo",
+    "sum_log_cos_add_variance_le",
+    "witness_C2"
+   ]
+  },
+  {
+   "id": "EQ5",
+   "claim": "Without noise, one more uniform step never lowers success, and success tends to one.",
+   "paper": "Eq. 5",
+   "theorems": [
+    "ideal_success_monotone",
+    "ideal_zeno_uniform_success_tendsto_one"
+   ],
+   "note": "Not in the version 1 claim inventory."
+  },
+  {
+   "id": "C3",
+   "claim": "With constant step quality q in (0,1) and positive total angle, the continuous objective is strictly concave, with a boundary or a unique interior optimizer.",
+   "paper": "Proposition 3",
+   "theorems": [
+    "noisy_zeno_log_objective_strictConcave",
+    "noisy_zeno_boundary_or_unique_interior_optimizer",
+    "hasDerivAt_noisyLogObjective",
+    "hasDerivAt_noisyLogDeriv",
+    "strictAntiOn_noisyLogDeriv",
+    "exists_optimal_count",
+    "not_strictConcave_at_zero",
+    "max_unique",
+    "witness_C3_strictConcave",
+    "witness_C3_optimizer"
+   ],
+   "note": "not_strictConcave_at_zero shows why the angle must be positive. Paper version 0.1.1 states the condition."
+  },
+  {
+   "id": "C4",
+   "claim": "The best whole number of steps is next to the continuous optimizer.",
+   "paper": "Corollary after Proposition 3",
+   "theorems": [
+    "noisy_zeno_integer_optimum_floor_or_ceil",
+    "log_noisySuccess",
+    "noisySuccess_integer_optimum",
+    "witness_C4"
+   ],
+   "note": "Stated for the success probability itself as well as for its logarithm."
+  },
+  {
+   "id": "C5",
+   "claim": "As q tends to one, the optimizer grows like the total angle over sqrt(-log q).",
+   "paper": "High-quality asymptotic",
+   "theorems": [
+    "noisy_zeno_high_quality_asymptotic",
+    "optimizer_asymptotic",
+    "hasDerivAt_zenoAngularGain",
+    "zenoAngularGain_ge_sq",
+    "tendsto_zenoAngularGain_div_sq",
+    "witness_C5"
+   ]
+  },
+  {
+   "id": "C6",
+   "claim": "The preregistered gate passed 15 checks.",
+   "paper": "Verification",
+   "theorems": [],
+   "note": "Numerical evidence. Not a Lean claim."
+  },
+  {
+   "id": "C7",
+   "claim": "If step quality depends on the schedule, an uneven schedule can beat the uniform one.",
+   "paper": "Controls",
+   "theorems": [
+    "schedule_dependent_noise_reverses"
+   ]
+  },
+  {
+   "id": "C8",
+   "claim": "Quantum Zeno dynamics and optimized Zeno dragging are active research areas.",
+   "paper": "Related work",
+   "theorems": [],
+   "note": "Cited literature. Not a Lean claim."
+  },
+  {
+   "id": "C9",
+   "claim": "Projections are rank one and ideal, outcomes are post-selected, there is no drift, and q does not depend on the schedule.",
+   "paper": "Section 2",
+   "theorems": [],
+   "note": "Modelling assumption. Not proved, and not tested on a real system."
+  },
+  {
+   "id": "C10",
+   "claim": "The certificate improves a laboratory or AI controller.",
+   "paper": "Limitations",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  },
+  {
+   "id": "C11",
+   "claim": "A schedule audit will produce customer value.",
+   "paper": "Internal",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  },
+  {
+   "id": "C12",
+   "claim": "The result is novel or significant beyond recent literature.",
+   "paper": "Limitations",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  }
+ ],
+ "negative_control": {
+  "replace": "0.25 * idealSuccess (uniformSchedule 2 (0.8 : ℝ)) <",
+  "with": "2.5 * idealSuccess (uniformSchedule 2 (0.8 : ℝ)) <",
+  "theorem": "schedule_dependent_noise_reverses"
+ }
+}

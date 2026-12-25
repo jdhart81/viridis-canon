@@ -1,0 +1,99 @@
+{
+ "certificate_id": "Run-128-ReciprocityCorridor-v2",
+ "paper_doi": "10.5281/zenodo.21971047",
+ "supersedes_reason": "Version 1 had no witness for the share theorem and did not show that corridor shares lie strictly between zero and one. Reported in issue #165.",
+ "credit": [
+  {
+   "who": "Agwstin",
+   "for": "share theorem report",
+   "issue": 165
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "Both partners gain exactly when the flow ratio lies in the corridor.",
+   "paper": "Theorem 1",
+   "theorems": [
+    "bilateral_benefit_corridor",
+    "witnesses"
+   ]
+  },
+  {
+   "id": "C2",
+   "claim": "Some positive flows benefit both exactly when cX cY < vX vY.",
+   "paper": "Theorem 2",
+   "theorems": [
+    "strict_feasibility",
+    "share_corridor"
+   ]
+  },
+  {
+   "id": "EQ5",
+   "claim": "The payoffs in share coordinates, and every corridor share is a genuine split.",
+   "paper": "Eq. 5 and Section 4",
+   "theorems": [
+    "share_payoffs",
+    "share_corridor"
+   ],
+   "note": "Not in the version 1 claim inventory."
+  },
+  {
+   "id": "C3",
+   "claim": "At fixed total flow the Nash product is uniquely maximized at the corridor's midpoint.",
+   "paper": "Theorem 3, Eq. 7",
+   "theorems": [
+    "nash_midpoint"
+   ]
+  },
+  {
+   "id": "C4",
+   "claim": "More total flow scales payoffs but cannot create feasibility.",
+   "paper": "Corollary 1",
+   "theorems": [
+    "bandwidth_cannot_restore_feasibility",
+    "witnesses"
+   ]
+  },
+  {
+   "id": "C5",
+   "claim": "Transfer entropy of a stationary Gaussian VAR equals the conditional-variance formula.",
+   "paper": "Section 5",
+   "theorems": [],
+   "note": "Cited literature. Not a Lean claim."
+  },
+  {
+   "id": "C6",
+   "claim": "High mutual information does not certify reciprocity, and transfer entropy can be confounded.",
+   "paper": "Section 5",
+   "theorems": [],
+   "note": "Numerical controls and interpretation. Not a Lean claim."
+  },
+  {
+   "id": "C7",
+   "claim": "Transfer entropy is not automatically causal effect, transfer, fitness or welfare.",
+   "paper": "Limitations",
+   "theorems": [],
+   "note": "Interpretation. Not a Lean claim."
+  },
+  {
+   "id": "C8",
+   "claim": "Landauer cost is only a lower-bound component.",
+   "paper": "Limitations",
+   "theorems": [],
+   "note": "Interpretation. Not a Lean claim."
+  },
+  {
+   "id": "C9",
+   "claim": "An audit may be a testable service.",
+   "paper": "Internal",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  }
+ ],
+ "negative_control": {
+  "replace": "(5 * 1 * (1 / 2)) = 5 / 2",
+  "with": "(5 * 1 * (1 / 2)) = 7 / 2",
+  "theorem": "witnesses"
+ }
+}

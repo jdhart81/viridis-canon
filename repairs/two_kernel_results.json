@@ -1,0 +1,227 @@
+{
+ "schema": "viridis-repairs-two-kernel-v1",
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "kernels": [
+  "lean",
+  "nanoda"
+ ],
+ "negative_control_rejected": true,
+ "theorem_count": 60,
+ "repairs": {
+  "Run120": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.Run120.Repair.block_marginals",
+    "Viridis.Run120.Repair.portfolio_lattice_supermodular"
+   ],
+   "solution_sha256": "f33852cc674df13b9c56d5835003b2d8416959fec43fba39613fc667c323812a",
+   "challenge_sha256": "a4370238c6fb63e10dc3ed5a514998f04ff508d2b5edab28c470178747e2ad12",
+   "certified_sources": {
+    "Run-120/VERIFICATION_CANDIDATE_V4.lean": "4b574148b3c4854ac85d0594915a536aa1cc372414c682a726b6ff60824b7c58"
+   }
+  },
+  "Run121": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.Run121.Repair.cost_criterion_witness",
+    "Viridis.Run121.Repair.control_balances_distinct"
+   ],
+   "solution_sha256": "348e6571a05aad770b6da86540afdb1f3fdfd803d636b05e124aa41dc3a0c6b6",
+   "challenge_sha256": "29445c37a11acf81c6ba17fd49b9a0d0ddc40500c04882330ae03c9ced0e6afb",
+   "certified_sources": {
+    "Run-121/VERIFICATION_CANDIDATE.lean": "6d90c74247be843e629ce558b5863516f7eeba49ff8bb2f11efad02ac4463eb3"
+   }
+  },
+  "Run122": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.Run122.PaperFormalization.Repair.not_strictConcave_at_zero",
+    "Viridis.Run122.PaperFormalization.Repair.max_unique",
+    "Viridis.Run122.PaperFormalization.Repair.optimizer_asymptotic",
+    "Viridis.Run122.PaperFormalization.Repair.log_noisySuccess",
+    "Viridis.Run122.PaperFormalization.Repair.noisySuccess_integer_optimum",
+    "Viridis.Run122.PaperFormalization.Repair.ideal_success_monotone"
+   ],
+   "solution_sha256": "dca73fe03c6a6edc3f6626238913bc290fb5d50817b03561619687115589d2a4",
+   "challenge_sha256": "0d45dae50a0f3e3769a81011cbb0dfbf640425319c1f02a1affc8325c89074d6",
+   "certified_sources": {
+    "Run-122/VERIFICATION_CANDIDATE_ATTEMPT_5.lean": "14ebbfa7c73f86cb2eccaf1c83e8e18a139d45a9f4c5d244e0aa03b56b24ac13"
+   }
+  },
+  "Run123": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.Run123.Repair.mass_eq_zero",
+    "Viridis.Run123.Repair.block",
+    "Viridis.Run123.Repair.kl_chain_rule",
+    "Viridis.Run123.Repair.term_lower",
+    "Viridis.Run123.Repair.term_eq",
+    "Viridis.Run123.Repair.within_facts",
+    "Viridis.Run123.Repair.kl_ge_binary_with_equality",
+    "Viridis.Run123.Repair.monotone_endpoint",
+    "Viridis.Run123.Repair.free_energy_floor_endpoint"
+   ],
+   "solution_sha256": "a0b99ef8f0a6892de837fc38fe28c2f5e87c0a3177d8fab96151e07488c88438",
+   "challenge_sha256": "b0fdf8e5d1953571db2ad3ca8dc050735d4902b135bca5c51e70bffa72a8595d",
+   "certified_sources": {
+    "Run-123/VERIFICATION_CANDIDATE_ATTEMPT_4.lean": "3d63f48e2b90ecbfe02b3a1b0e2e2df9630fd6db8fe2306f5d1e663976cb438d"
+   }
+  },
+  "Run124": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.Run124.PaperFormalization.Repair.connected_monotone",
+    "Viridis.Run124.PaperFormalization.Repair.two_terminal_derivative",
+    "Viridis.Run124.PaperFormalization.Repair.budget_witness",
+    "Viridis.Run124.PaperFormalization.Repair.residual_edge_witness"
+   ],
+   "solution_sha256": "a43b436f275b276b7cd79452cf6fc1fe48f72bdb5980cc1797e0eadc431a8464",
+   "challenge_sha256": "6fd7c88ef666ace42b79e52cd1fb8d5af575eee5e7de8d2511498f154440f810",
+   "certified_sources": {
+    "Run-124/VERIFICATION_CANDIDATE_V6.lean": "ede2d3f68dcc19d77508ab1be245c3be763e32ae4eb69605023b9f3faa31df17"
+   }
+  },
+  "Run125": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.Run125.PaperFormalization.Repair.mean_cost_witness",
+    "Viridis.Run125.PaperFormalization.Repair.deadline_witness"
+   ],
+   "solution_sha256": "b0be10dc23eb23dce7f74ce432b45d5f01173b92fab485f2d1ff7f54c6df8fa9",
+   "challenge_sha256": "4d7ade1cc05499b9bbae25d9f9d015850c8fa11ca987a6017e2c76e05fe030e0",
+   "certified_sources": {
+    "Run-125/VERIFICATION_CANDIDATE_V2.lean": "adb5eb9b25d9be09f75aa3fc2de64d982e2787b9d2d8de453745b22e601ac6ed"
+   }
+  },
+  "Run126": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.Run126.PaperFormalization.Repair.ceiling_nondegenerate_witness"
+   ],
+   "solution_sha256": "cc8e2b557ab7524d13d9070c0c0257ba7334419d97e6d6aae1ebf2c8e7b86013",
+   "challenge_sha256": "b22a99d11d734ad2b90c813a060150b46c5626bb22bdc97f40693578b0b62f23",
+   "certified_sources": {
+    "Run-126/VERIFICATION_CANDIDATE.lean": "e8dc8803fb3c1e465b354b575886c0acf67ba19b28434d16e5abb4c62910101a"
+   }
+  },
+  "Run128": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.Run128.PaperFormalization.Repair.corridor_share_is_split",
+    "Viridis.Run128.PaperFormalization.Repair.nash_share_is_split",
+    "Viridis.Run128.PaperFormalization.Repair.share_witness",
+    "Viridis.Run128.PaperFormalization.Repair.bandwidth_witness"
+   ],
+   "solution_sha256": "752eed4a3c89155466c93f2c6a3979bc8edae3609de7eb82e2527cea252e5b9b",
+   "challenge_sha256": "155ac5b3492953b822f0c481220e06fd08ac4fd7656e45f2f3e2bb068328c0e3",
+   "certified_sources": {
+    "Run-128/VERIFICATION_CANDIDATE.lean": "1de8f6a1f2ac05dd8026ad92a646b910d17b8369ba72c3dc6ebf7628ba1696ee"
+   }
+  },
+  "Run131": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.Cognition.CognitiveSwitchingHysteresis.Repair.thresholds_from_objective",
+    "Viridis.Cognition.CognitiveSwitchingHysteresis.Repair.strict_band",
+    "Viridis.Cognition.CognitiveSwitchingHysteresis.Repair.band_centre_translates",
+    "Viridis.Cognition.CognitiveSwitchingHysteresis.Repair.step_monotone",
+    "Viridis.Cognition.CognitiveSwitchingHysteresis.Repair.integral_step",
+    "Viridis.Cognition.CognitiveSwitchingHysteresis.Repair.loop_integral",
+    "Viridis.Cognition.CognitiveSwitchingHysteresis.Repair.loop_witness"
+   ],
+   "solution_sha256": "502b2019eba8e538b8993b13eea2ac32cfbe3baa8f45a18709e713a0a2bcb406",
+   "challenge_sha256": "6cc46b15c7d9197272a2726385583700c952913dfff1f5c49e5ddb2eab943707",
+   "certified_sources": {
+    "Run-131/VERIFICATION_CANDIDATE.lean": "842943f1da4b1dc2e55b07d2f9eb0edbeffe381e82bc44b51cabd08296295412"
+   }
+  },
+  "Run132": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.DScore.WeightCharter.Repair.facts",
+    "Viridis.DScore.WeightCharter.Repair.charter_witness"
+   ],
+   "solution_sha256": "e924e95f91a4410978d64538a820d3dae7d62eb6401a4122c7385e80cfc6c90f",
+   "challenge_sha256": "26f79789d3bcc4060517d41507b3537dd3685cd0bead4c82dd8d75ea40d3f943",
+   "certified_sources": {
+    "Run-132/VERIFICATION_CANDIDATE_ATTEMPT_3.lean": "4fd0b4dd32d30d0383ffd06d9bc50b4cf53dfad8b4a017333a25cb3f0f46bd5e"
+   }
+  },
+  "Run133": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.HDFM.CorridorOverlapDuality.Repair.finite_path_factorization",
+    "Viridis.HDFM.CorridorOverlapDuality.Repair.finite_path_dividend",
+    "Viridis.HDFM.CorridorOverlapDuality.Repair.finite_path_tradeoff",
+    "Viridis.HDFM.CorridorOverlapDuality.Repair.finite_edge_cost_saving",
+    "Viridis.HDFM.CorridorOverlapDuality.Repair.two_path_witness"
+   ],
+   "solution_sha256": "3acb99314a965a1866b380746a895b4935b2337edb5cec8c1eb625b56a82d5cc",
+   "challenge_sha256": "1099bb4bd93faed6bab64347f8aa2265d9ac76975f79ed94e8ec23a1245104e4",
+   "certified_sources": {
+    "Run-133/VERIFICATION_CANDIDATE.lean": "153531dbead8ae7e94e1bb5a98ceb73f6aed50d75498e70919500029a7e2d2aa"
+   }
+  },
+  "Run135": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.Applications.SufficientSanitization.Repair.residual_nonneg",
+    "Viridis.Applications.SufficientSanitization.Repair.det_joint",
+    "Viridis.Applications.SufficientSanitization.Repair.det_triple",
+    "Viridis.Applications.SufficientSanitization.Repair.finite_law_relevance_accounting",
+    "Viridis.Applications.SufficientSanitization.Repair.logb2_four",
+    "Viridis.Applications.SufficientSanitization.Repair.fair_bit_witness"
+   ],
+   "solution_sha256": "8fad2083e215de3fe1e0bedb56448ef62084f87c746866ad891d8155db43a19c",
+   "challenge_sha256": "1602d8e5fbf10974b06647eb8fd03276d2566ca03db30e235919f43e5efa6b76",
+   "certified_sources": {
+    "Run-126/VERIFICATION_CANDIDATE.lean": "e8dc8803fb3c1e465b354b575886c0acf67ba19b28434d16e5abb4c62910101a",
+    "Run-135/VERIFICATION_CANDIDATE.lean": "e95ad53230883a723f5e3f0cc1d744e329ff5a36e91635f7f67eaf3703d5b21c"
+   }
+  },
+  "Run137": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.IntelligenceBound.SymbioticAccounting.Repair.powerStar_nonneg",
+    "Viridis.IntelligenceBound.SymbioticAccounting.Repair.allocation_feasible_and_optimal",
+    "Viridis.IntelligenceBound.SymbioticAccounting.Repair.two_partner_witness"
+   ],
+   "solution_sha256": "530651d92708aabf4487856e3bf46ed266552125b1dfe761a1a60f0383398c7e",
+   "challenge_sha256": "309c0996577072e4b1d457046fbbb81797c153580de99d0f035e50ca98345426",
+   "certified_sources": {
+    "Run-137/VERIFICATION_CANDIDATE.lean": "afe2ac826cb598d998a4e32baa19c17ffba3df7706b8dc0015d36c1ff5c65daa"
+   }
+  },
+  "Run138": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.GaianSystems.AlignmentCone.Repair.residual_budget_sharp",
+    "Viridis.GaianSystems.AlignmentCone.Repair.masking_family_witness",
+    "Viridis.GaianSystems.AlignmentCone.Repair.subsystem_family_witness"
+   ],
+   "solution_sha256": "e4c4e9e2a639e5fe096f1869f40f1f8196a47471a5bec2c9070e842715862314",
+   "challenge_sha256": "13495313741a89ebca69c3a38543ea945262a064671416088c23c5340aa927cc",
+   "certified_sources": {
+    "Run-138/VERIFICATION_CANDIDATE.lean": "1830f9cf99db8a26fb394dcdd5d343c866803495856f70258680ec9977ed4a73"
+   }
+  },
+  "Run139": {
+   "accepted": true,
+   "theorems": [
+    "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.Repair.coordinate_optimal",
+    "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.Repair.clipped_is_global_max",
+    "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.Repair.continuous_cost",
+    "Viridis.ThermodynamicEconomics.RetrofitWaterFilling.Repair.box_budget_solution_exists"
+   ],
+   "solution_sha256": "00fe6f4782ae4439f64fae8a61773b1530384eaa1618ddcf368fb33c2c3085dd",
+   "challenge_sha256": "93715a1f614b3efa26e0f2f97d17d6f325ac02547d198103b0a0207f870dfe8c",
+   "certified_sources": {
+    "Run-139/VERIFICATION_CANDIDATE.lean": "26144b575077db3d20d650a13321abf99d9fd5105d01209e760bdaa5130b8530"
+   }
+  }
+ }
+}

@@ -248,10 +248,10 @@ RESULTS = [
         "corrections": [
             {"date": "2026-12-24", "issue": 146, "reporter": "ub3dqy",
              "theorem": "cantelli_capacity_certificate",
-             "text": ("The paper's abstract states the event in reverse. The certified theorem, and Theorem 1 and "
+             "text": ("Earlier versions of the paper's abstract stated the event in reverse. The certified theorem, and Theorem 1 and "
                       "Eq. (3) of the paper, bound the probability that the reserved rate exceeds the realized "
-                      "model ceiling. That is the reading to use; the abstract still has to be corrected in the "
-                      "paper's next version.")},
+                      "model ceiling. Version 0.2.2 of the paper (doi 10.5281/zenodo.25629569, 2026-12-25) "
+                      "corrects the abstract.")},
         ],
     },
 ]

@@ -17,12 +17,19 @@ theorem thresholds_from_objective (bias cpm cmp h : ℝ) :
   constructor <;> constructor <;> intro H <;> linarith
 
 /-- C131-02, strict: the band has positive width as soon as one penalty is positive, and bias
-moves its centre without changing the width. -/
+leaves the width unchanged. -/
 theorem strict_band (bias delta cpm cmp : ℝ) (h : 0 < cpm + cmp) :
     hDown bias cpm < hUp bias cmp ∧ 0 < bandWidth bias cpm cmp ∧
     bandWidth (bias + delta) cpm cmp = bandWidth bias cpm cmp := by
   unfold bandWidth hDown hUp
   refine ⟨by linarith, by linarith, by ring⟩
+
+/-- C131-02, last clause: adding `delta` to the bias moves the centre of the band by `-delta`. -/
+theorem band_centre_translates (bias delta cpm cmp : ℝ) :
+    (hDown (bias + delta) cpm + hUp (bias + delta) cmp) / 2
+      = (hDown bias cpm + hUp bias cmp) / 2 - delta := by
+  unfold hDown hUp
+  ring
 
 /-- State along a sweep that flips from `-1` to `+1` at threshold `t`. -/
 noncomputable def step (t h : ℝ) : ℝ := if h ≤ t then -1 else 1

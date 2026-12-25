@@ -19,7 +19,7 @@ and replayed its proof in both the Lean and nanoda kernels. That check runs in p
 
 **What that does not show.** No one outside the project has reviewed whether these statements
 say what the papers say. The existing certificates are not altered, and these are not new
-versions of them.
+versions of them. Those are in [`certificates/v2/`](../certificates/v2/README.md), dated 2026-12-25.
 
 ```
 lake exe cache get
@@ -71,9 +71,9 @@ here. What is left is tracked in
 
 ## Still to do
 
-- Carry the repaired statements into the next version of each run's certificate and paper.
-  Run-133 is done: see its [version 2 certificate](../certificates/v2/Run-133/).
-- Carry the [corrected claim maps](./CLAIM_MAPS.md) into the next versions of Run-123,
-  Run-129 and Run-130.
+- Carry the repaired statements into the next version of each paper. The certificates are done:
+  all 15 runs with a repair file have a [version 2 certificate](../certificates/v2/README.md).
+- Carry the [corrected claim maps](./CLAIM_MAPS.md) into the next versions of Run-129 and Run-130.
+  Run-123's is corrected in its version 2 certificate.
 
 If a repair still misses your point, say so on your issue.

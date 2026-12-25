@@ -4,8 +4,8 @@
   "id": "hcf-kl-chain-rule-habitable-partition",
   "kind": "theorem_function",
   "name": "A Free-Energy Floor for Habitable-State Concentration: A Coarse-Grained Relative-Entropy Audit for Gaian Models",
-  "version": "0.1.0",
-  "summary": "KL decomposes exactly into the binary H versus H-complement divergence plus two conditional divergences.",
+  "version": "0.2.0",
+  "summary": "For two finite distributions, KL divergence decomposes exactly into the binary H versus H-complement divergence plus two weighted conditional divergences.",
   "decision_family": null,
   "tier": "reference",
   "state": "READY",
@@ -13,18 +13,18 @@
   "blocked": null,
   "doi": "10.5281/zenodo.22236755",
   "lean": {
-    "module": "Viridis.Run123",
+    "module": "Viridis.Run123V2",
     "sources": [
       {
-        "path": "series/HCF/ViridisRun123.lean",
-        "sha256": "3d63f48e2b90ecbfe02b3a1b0e2e2df9630fd6db8fe2306f5d1e663976cb438d"
+        "path": "certificates/v2/Run-123/SOLUTION.lean",
+        "sha256": "1c051de08f12b70e5a2446098df9abb151aab789321b4524fd45f7b33052dbf3"
       }
     ],
     "theorems": [
-      "kl_chain_rule_habitable_partition"
+      "partition_chain_rule"
     ],
-    "verification_provider": "COMPARATOR_CLOUD",
-    "verification_receipt_id": "Run-123-HabitableConcentrationFloor-Comparator-attempt-4-alignment-upgrade"
+    "verification_provider": "COMPARATOR_PUBLIC_CI",
+    "verification_receipt_id": "Run-123-HabitableConcentrationFloor-v2"
   },
   "inputs": [],
   "outputs": [],
@@ -38,7 +38,7 @@
     "scaffolded_by": "tools/scaffold_function.py",
     "run_id": "Run-123",
     "theorem_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",
-    "certificate_sha256": "1b78e3fb1686637a0d27b4adf3c125c2a8124997b888e6018924c8dc7718cf05",
+    "certificate_sha256": "b5a3e759b0e3cb3e9e78ca73348ae7b865c9fba6d9c21ccb3310dc259c595709",
     "catalog_title": "Viridis Run123",
     "name_source": "2026-09-01.json#bundles/HCF/title",
     "summary_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",

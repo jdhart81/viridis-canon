@@ -13,6 +13,7 @@
   "runs": [
     {
       "run": "Run-120",
+      "superseded_by": "certificates/v2/Run-120",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -206,6 +207,7 @@
     },
     {
       "run": "Run-121",
+      "superseded_by": "certificates/v2/Run-121",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -401,6 +403,7 @@
     },
     {
       "run": "Run-122",
+      "superseded_by": "certificates/v2/Run-122",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -600,6 +603,7 @@
     },
     {
       "run": "Run-123",
+      "superseded_by": "certificates/v2/Run-123",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -696,7 +700,7 @@
           "kind": "theorem_function",
           "tier": "reference",
           "doi": "10.5281/zenodo.22236755",
-          "summary": "KL decomposes exactly into the binary H versus H-complement divergence plus two conditional divergences.",
+          "summary": "For two finite distributions, KL divergence decomposes exactly into the binary H versus H-complement divergence plus two weighted conditional divergences.",
           "empirical_validation": "NOT_VALIDATED",
           "manifest": "series/HCF/function.json"
         }
@@ -704,6 +708,7 @@
     },
     {
       "run": "Run-124",
+      "superseded_by": "certificates/v2/Run-124",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -863,6 +868,7 @@
     },
     {
       "run": "Run-125",
+      "superseded_by": "certificates/v2/Run-125",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -1035,6 +1041,7 @@
     },
     {
       "run": "Run-126",
+      "superseded_by": "certificates/v2/Run-126",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -1463,6 +1470,7 @@
     },
     {
       "run": "Run-128",
+      "superseded_by": "certificates/v2/Run-128",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -1804,6 +1812,7 @@
     },
     {
       "run": "Run-131",
+      "superseded_by": "certificates/v2/Run-131",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -1903,6 +1912,7 @@
     },
     {
       "run": "Run-132",
+      "superseded_by": "certificates/v2/Run-132",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -2109,6 +2119,7 @@
     },
     {
       "run": "Run-135",
+      "superseded_by": "certificates/v2/Run-135",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -2303,6 +2314,7 @@
     },
     {
       "run": "Run-137",
+      "superseded_by": "certificates/v2/Run-137",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -2405,7 +2417,7 @@
           "kind": "theorem_function",
           "tier": "reference",
           "doi": "10.5281/zenodo.22236768",
-          "summary": "Any conjunctive task rate obeys R <= P/(epsilon sum_i w_i/d_i) under the frozen component and shared-budget inequalities.",
+          "summary": "If every component is needed, no split of the power budget supports a rate above P/(epsilon sum_i w_i/d_i), and one feasible split attains it.",
           "empirical_validation": "NOT_VALIDATED",
           "manifest": "series/SAC/function.json"
         }
@@ -2413,6 +2425,7 @@
     },
     {
       "run": "Run-138",
+      "superseded_by": "certificates/v2/Run-138",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",
@@ -2520,6 +2533,7 @@
     },
     {
       "run": "Run-139",
+      "superseded_by": "certificates/v2/Run-139",
       "certificate_status": "LEAN_ZERO_SORRY_CERTIFIED",
       "certificate_standard": "VRS-LEAN-ZERO-SORRY-CERTIFICATE-1",
       "verification_standard": "VRS-COMPARATOR-DUAL-KERNEL-1",

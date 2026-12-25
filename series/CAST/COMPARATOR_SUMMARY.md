@@ -1,5 +1,7 @@
 # Run-120 Comparator formalization summary
 
+This describes version 1. It is superseded by the [version 2 certificate](../../certificates/v2/Run-120/).
+
 - Candidate: `Run-120-PaperFormalizationProof-Comparator-attempt-4-alignment-upgrade`
 - Status: `LEAN_ZERO_SORRY_CERTIFIED`
 - Verifier: private Comparator cloud

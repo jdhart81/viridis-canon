@@ -1,0 +1,49 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-139",
+ "certificate_id": "Run-139-ThermodynamicRetrofitWaterFilling-v2",
+ "paper_doi": "10.5281/zenodo.22236785",
+ "supersedes": {
+  "certificate": "certificates/Run-139/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "96e904170d2a9d00727afdfe6d1b041fe7d997bceca031db38eef5189fff6078",
+  "reason": "Version 1 had no theorem that the clipped allocation solves the box-and-budget program, and none for the closed-form benefit or its limit. Reported in issues #147 and #155."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "d7b11d4d56c8f699273c06ecf4dda7f2a646bffd8076a33d419a0100c9b7bf61",
+  "CHALLENGE.lean": "1e9d91ed510f529ed1be7c6439df4f9fd7b791f7d5ac5f624bd0a24585f6a4be",
+  "CLAIM_MAP.json": "1ec09b02e3d2592347064fa3f74b0b002acddadb37affad0f3f0fc8a941b2c21"
+ },
+ "theorems": [
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.clip_bounds",
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.clip_projection",
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.coordinate_gap",
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.clipped_is_unique_max",
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.continuous_cost",
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.allocation_result",
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.benefit_closed_form",
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.benefit_continuous_limit",
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.embodied_burden_lowers_benefit",
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.clip_mono",
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.response_at_fixed_price",
+  "Viridis.ThermodynamicEconomics.RetrofitWaterFillingV2.two_asset_witness"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

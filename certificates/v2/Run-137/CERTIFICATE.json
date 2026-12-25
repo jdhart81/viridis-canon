@@ -1,0 +1,44 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-137",
+ "certificate_id": "Run-137-SymbioticAccounting-v2",
+ "paper_doi": "10.5281/zenodo.22236768",
+ "supersedes": {
+  "certificate": "certificates/Run-137/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "d92193d2b290e62fbfa8929243219665b06559448249cccec0be08bdf67ba529",
+  "reason": "Version 1 did not show that the attaining allocation is feasible or supports the rate, and its witness used none of the run's definitions. Reported in issues #157 and #173."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "09ce6cf6cac1a5453bca2c0515765aca8dacd0d948f7a75d254f580607f17268",
+  "CHALLENGE.lean": "3d66214d671784c02276324e0f9de1ee8f22ce9842901eb13a612919cb585a24",
+  "CLAIM_MAP.json": "9625d0fca2180a4fb5df3710d581378f0342295ffedd06b8a98718ea723de4ec"
+ },
+ "theorems": [
+  "Viridis.IntelligenceBound.SymbioticAccountingV2.load_pos",
+  "Viridis.IntelligenceBound.SymbioticAccountingV2.conjunctive_rate_ceiling",
+  "Viridis.IntelligenceBound.SymbioticAccountingV2.attainment",
+  "Viridis.IntelligenceBound.SymbioticAccountingV2.no_free_capacity",
+  "Viridis.IntelligenceBound.SymbioticAccountingV2.two_partners",
+  "Viridis.IntelligenceBound.SymbioticAccountingV2.additive_objective",
+  "Viridis.IntelligenceBound.SymbioticAccountingV2.two_partner_witness"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-120",
+ "certificate_id": "Run-120-ConjunctiveAuditStewardship-v2",
+ "paper_doi": "10.5281/zenodo.22236735",
+ "supersedes": {
+  "certificate": "certificates/Run-120/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "3adfb5d113f1024be399d04caa777fc1e4b0cf52c20c6d5d0ba1b389a9902724",
+  "reason": "Version 1 named the lattice form of supermodularity in a comment and never proved it. It also had no theorem for the marginal formula, for the claim value as a probability, for the no-guarantee statement about greedy, or for the two controls. The lattice form was reported in issue #163."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "184f2d94d7ffd25705c894053c3bd5ae5fea3f5fd3918da9c07413ce7589a141",
+  "CHALLENGE.lean": "5789bd7058e139233244379664719cc2c964f346a033202e376ac97923eebfd2",
+  "CLAIM_MAP.json": "c5badcd853ae1dbaeb44cca950f6b0c6ae64293df3d2d9c93f2f471ea43ae865"
+ },
+ "theorems": [
+  "Viridis.Run120V2.conjunctive_chain_weakest_first",
+  "Viridis.Run120V2.conjunctive_chain_weakest_first_unique",
+  "Viridis.Run120V2.conjunctive_chain_weakest_first_budget",
+  "Viridis.Run120V2.exists_weakest_selection",
+  "Viridis.Run120V2.conjunctive_portfolio_monotone",
+  "Viridis.Run120V2.conjunctive_portfolio_supermodular",
+  "Viridis.Run120V2.conjunctive_portfolio_increasing_marginals",
+  "Viridis.Run120V2.greedyRun2_exists",
+  "Viridis.Run120V2.greedy_first_pick_is_distractor",
+  "Viridis.Run120V2.greedy_improvement",
+  "Viridis.Run120V2.greedy_family_optimum",
+  "Viridis.Run120V2.greedy_family_optimum_budget",
+  "Viridis.Run120V2.greedy_family_optimal_improvement",
+  "Viridis.Run120V2.greedy_improvement_ratio",
+  "Viridis.Run120V2.greedy_ratio_tendsto_zero",
+  "Viridis.Run120V2.marginal_greedy_counterexample_family",
+  "Viridis.Run120V2.weakest_first_witness",
+  "Viridis.Run120V2.weakest_first_witness_conclusion",
+  "Viridis.Run120V2.portfolio_witness",
+  "Viridis.Run120V2.greedy_family_ratio_pos_lt_one",
+  "Viridis.Run120V2.block_marginals",
+  "Viridis.Run120V2.portfolio_lattice_supermodular",
+  "Viridis.Run120V2.marginal_formula",
+  "Viridis.Run120V2.claim_value_is_probability",
+  "Viridis.Run120V2.greedy_has_no_guarantee",
+  "Viridis.Run120V2.disjunctive_diminishing_returns",
+  "Viridis.Run120V2.correlation_control",
+  "Viridis.Run120V2.weakest_first_is_not_global"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

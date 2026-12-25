@@ -1,0 +1,55 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-124",
+ "certificate_id": "Run-124-PivotalCorridorStewardship-v2",
+ "paper_doi": "10.5281/zenodo.22665554",
+ "supersedes": {
+  "certificate": "certificates/Run-124/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "9e3524f05e7bfae713586f6ce0d1a9c3e7c106e2fe07b40f14ac7276f9fa46d2",
+  "reason": "Version 1 had no theorem about an actual two-terminal network, though its comments named one. One witness left the interval [0, 1] and another used a constant residual. Reported in issue #162. It also had no theorem for the ranking reversal (C5)."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "f959f91bc94f2b17db2c8960e129b9efa9be3fd193564301517c6f8d0b4638d1",
+  "CHALLENGE.lean": "0d2dad17a778c41401c0fed7d54b7249e6d8a2dbd4793e45c64f48c50dd6dc4e",
+  "CLAIM_MAP.json": "02049c38a3afbb1ca5117c1ffbb15baa3ff5a0f30a1130a4b017250e09727636"
+ },
+ "theorems": [
+  "Viridis.Run124V2.reliability_derivative_eq_pivotal_probability",
+  "Viridis.Run124V2.pivotal_probability_independent_of_own_probability",
+  "Viridis.Run124V2.local_linear_budget_gain_le_best_ratio",
+  "Viridis.Run124V2.series_parallel_mixed_difference_signs",
+  "Viridis.Run124V2.equal_marginals_do_not_identify_reliability",
+  "Viridis.Run124V2.witness_C1",
+  "Viridis.Run124V2.witness_C2",
+  "Viridis.Run124V2.witness_C3",
+  "Viridis.Run124V2.witness_C4",
+  "Viridis.Run124V2.connected_monotone",
+  "Viridis.Run124V2.two_terminal_theorem",
+  "Viridis.Run124V2.budget_witness",
+  "Viridis.Run124V2.residual_edge_witness",
+  "Viridis.Run124V2.series_parallel_exact",
+  "Viridis.Run124V2.bypass_connected",
+  "Viridis.Run124V2.bypass_reliability",
+  "Viridis.Run124V2.current_pivotality_reversal",
+  "Viridis.Run124V2.dependence_control"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

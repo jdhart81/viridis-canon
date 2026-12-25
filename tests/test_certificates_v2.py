@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -40,16 +41,36 @@ class CertificatesV2(unittest.TestCase):
                 f.write_text(text.replace(old, new), encoding="utf-8")
                 self.assertNotEqual(check(Path(tmp)).returncode, 0)
 
-    def test_function_record_points_at_the_certificate(self):
-        fn = json.loads((ROOT / "series" / "CODC" / "function.json").read_text(encoding="utf-8"))
-        path = V2 / "Run-133" / "CERTIFICATE.json"
-        cert = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(fn["lean"]["verification_receipt_id"], cert["certificate_id"])
-        self.assertEqual(fn["provenance"]["certificate_sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
-        source = fn["lean"]["sources"][0]
-        self.assertEqual(source["sha256"], hashlib.sha256((ROOT / source["path"]).read_bytes()).hexdigest())
-        proved = {t.rsplit(".", 1)[1] for t in cert["theorems"]}
-        self.assertLessEqual(set(fn["lean"]["theorems"]), proved)
+    def test_function_records_point_at_their_certificates(self):
+        certs = {json.loads(p.read_text(encoding="utf-8"))["certificate_id"]: p for p in V2.glob("Run-*/CERTIFICATE.json")}
+        seen = 0
+        for manifest in sorted((ROOT / "series").glob("*/function.json")):
+            fn = json.loads(manifest.read_text(encoding="utf-8"))
+            path = certs.get(fn["lean"].get("verification_receipt_id"))
+            if path is None:
+                continue
+            seen += 1
+            with self.subTest(fn["id"]):
+                cert = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(fn["lean"]["verification_provider"], "COMPARATOR_PUBLIC_CI")
+                self.assertEqual(fn["provenance"]["certificate_sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
+                source = fn["lean"]["sources"][0]
+                self.assertEqual(source["path"], str((path.parent / "SOLUTION.lean").relative_to(ROOT)))
+                self.assertEqual(source["sha256"], cert["files"]["SOLUTION.lean"])
+                self.assertLessEqual({fn["lean"]["module"] + "." + t for t in fn["lean"]["theorems"]}, set(cert["theorems"]))
+        self.assertEqual(seen, 8)
+
+    def test_names_follow_nested_and_reopened_namespaces(self):
+        spec = importlib.util.spec_from_file_location("certificates_v2_check", V2 / "check.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        text = ("namespace A\n/- theorem not_this : -/\ntheorem a : x := y\nnamespace B\nsection\ntheorem b : x := y\nend\nend B\n"
+                "end A\nnamespace A\nnoncomputable section\ntheorem c : x := y\nend\nend A\n")
+        self.assertEqual(module.names(text), ["A.a", "A.B.b", "A.c"])
+
+    def test_every_repaired_run_has_a_version_2_certificate(self):
+        repaired = {"Run-" + p.stem[3:] for p in (ROOT / "repairs").glob("Run*.lean")}
+        self.assertEqual(repaired, {p.name for p in V2.glob("Run-*")})
 
     def test_version_1_is_untouched(self):
         for path in V2.glob("Run-*/CERTIFICATE.json"):

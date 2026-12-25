@@ -43,6 +43,10 @@ jobs:
           get leanprover/comparator comparator "$COMPARATOR_REV"
           get ammkrn/nanoda_lib nanoda "$NANODA_REV"
           get Zouuup/landrun landrun "$LANDRUN_REV"
+          # Upstream's own fix (comparator 9badaf4, July 2026), not on the v4.28.0 branch: without the
+          # first `--`, landrun swallows the one that separates lean4export's module from its names.
+          grep -qF 'args ++ #[spawnArgs.cmd] ++ spawnArgs.args' comparator/Main.lean
+          sed -i 's/args ++ #\[spawnArgs.cmd\] ++ spawnArgs.args/args ++ #["--", spawnArgs.cmd] ++ spawnArgs.args/' comparator/Main.lean
           (cd comparator && cmp lean-toolchain "$GITHUB_WORKSPACE/lean-toolchain" && lake build lean4export comparator)
           (cd nanoda && cargo build --release --locked)
           (cd landrun && go build -o landrun ./cmd/landrun)

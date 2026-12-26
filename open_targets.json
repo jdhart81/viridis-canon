@@ -1,5 +1,5 @@
 {
-  "bench_version": "0.31.0",
+  "bench_version": "0.32.0",
   "closed": [
     {
       "closed_by": [
@@ -8768,16 +8768,16 @@
   ],
   "counts": {
     "default": {
-      "open": 19,
-      "total": 352
+      "open": 20,
+      "total": 353
     },
     "extracted": {
       "open": 12,
       "total": 108
     }
   },
-  "dataset_commit": "75718dcd5b45259a032e37a6a1a2995c1cf930b3",
-  "generated_at": "2026-12-25T18:45:07Z",
+  "dataset_commit": "73770bc466fcf8f9f4bbc3ae9081234547c6b2f8",
+  "generated_at": "2026-12-26T17:41:58Z",
   "open": [
     {
       "attempted_by": [
@@ -8971,6 +8971,14 @@
       "first_release": "0.18.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P2-DecisionInformationCapacity"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
+      "first_release": "0.32.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P2-EcologicalAllocation"
     },
     {
       "attempted_by": [],

@@ -1,0 +1,44 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-128",
+ "certificate_id": "Run-128-ReciprocityCorridor-v2",
+ "paper_doi": "10.5281/zenodo.21971047",
+ "supersedes": {
+  "certificate": "certificates/Run-128/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "0ce6474c22e80fa40a8f718fae6c9cac536cc950c4274b9037c3ade9979b8754",
+  "reason": "Version 1 had no witness for the share theorem and did not show that corridor shares lie strictly between zero and one. Reported in issue #165."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "a4a07387f0642f0178fb91c705894e9614227409bb6c43c62c5a86d44b354657",
+  "CHALLENGE.lean": "911f72fe8ba2264ef268712c83a6fc65beaaa5263561b21605a8209518af9b42",
+  "CLAIM_MAP.json": "6dd23cd5ee9b3ab1844ab4fa75e29cb136c4831c407aabb88b736d370c0206f8"
+ },
+ "theorems": [
+  "Viridis.Run128V2.bilateral_benefit_corridor",
+  "Viridis.Run128V2.strict_feasibility",
+  "Viridis.Run128V2.share_payoffs",
+  "Viridis.Run128V2.share_corridor",
+  "Viridis.Run128V2.nash_midpoint",
+  "Viridis.Run128V2.bandwidth_cannot_restore_feasibility",
+  "Viridis.Run128V2.witnesses"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

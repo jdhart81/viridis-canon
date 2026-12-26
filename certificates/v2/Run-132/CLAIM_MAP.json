@@ -1,0 +1,109 @@
+{
+ "certificate_id": "Run-132-DScoreWeightCharter-v2",
+ "paper_doi": "10.5281/zenodo.22236741",
+ "supersedes_reason": "Version 1's witness applied none of its three theorems. Reported in issue #159. Version 1 also had no theorem that the certificate is sharp, and none for the worked example.",
+ "credit": [
+  {
+   "who": "Agwstin",
+   "for": "witness report",
+   "issue": 159
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "Changing the weights moves a score by at most their total variation distance times the range of the components.",
+   "paper": "Proposition 1",
+   "theorems": [
+    "tv_range_certificate",
+    "unit_width",
+    "worked_example"
+   ]
+  },
+  {
+   "id": "C2",
+   "claim": "A charter margin above rho times the range cannot be reversed by any allowed weights.",
+   "paper": "Corollary 1",
+   "theorems": [
+    "rank_stability",
+    "margin_must_be_strict"
+   ]
+  },
+  {
+   "id": "SHARP",
+   "claim": "The bound is attained.",
+   "paper": "Section 3.2",
+   "theorems": [
+    "certificate_sharp",
+    "worked_example"
+   ],
+   "note": "Not in the version 1 claim inventory."
+  },
+  {
+   "id": "C3",
+   "claim": "Over all valid weights the best score is the largest component, for any signs.",
+   "paper": "Eq. 4",
+   "theorems": [
+    "simplex_optimum_and_premium"
+   ]
+  },
+  {
+   "id": "C4",
+   "claim": "The final gate passed 15 checks after one preserved initial failure.",
+   "paper": "Section 4",
+   "theorems": [],
+   "note": "Numerical evidence. Not a Lean claim."
+  },
+  {
+   "id": "C5",
+   "claim": "Composite biodiversity units face aggregation, normalization, gaming and governance risks.",
+   "paper": "Related work",
+   "theorems": [],
+   "note": "Cited literature. Not a Lean claim."
+  },
+  {
+   "id": "C6",
+   "claim": "Components, normalization and direction are frozen and aggregation is linear.",
+   "paper": "Section 2",
+   "theorems": [
+    "normalization_control"
+   ],
+   "note": "Modelling assumption. Not proved, and not tested on a real system. The control shows that a change of normalization is not covered."
+  },
+  {
+   "id": "C7",
+   "claim": "The certificate predicts ecological or credit-integrity outcomes.",
+   "paper": "Limitations",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  },
+  {
+   "id": "C8",
+   "claim": "An audit could reduce metric disputes.",
+   "paper": "Internal",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  },
+  {
+   "id": "C9",
+   "claim": "An earlier Lean transcription of C3 was false when every contrast is negative.",
+   "paper": "Correction record",
+   "theorems": [
+    "simplex_optimum_and_premium"
+   ],
+   "note": "A note about an earlier draft. The statement here takes the maximum over valid weights only, so it holds for negative contrasts too."
+  }
+ ],
+ "supporting": [
+  "le_top",
+  "bot_le",
+  "range_nonneg",
+  "pair_simplex",
+  "pair_range"
+ ],
+ "negative_control": {
+  "replace": "= 3.5 ∧",
+  "with": "= 3.6 ∧",
+  "theorem": "worked_example"
+ }
+}

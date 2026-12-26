@@ -1,0 +1,98 @@
+{
+ "certificate_id": "Run-131-CognitiveSwitchingHysteresis-v2",
+ "paper_doi": "10.5281/zenodo.21971042",
+ "supersedes_reason": "Version 1 took the switching thresholds and the loop area as definitions, not as consequences of the objective and the sweep, and never stated when the band has positive width. Reported in issues #150, #168 and #175.",
+ "credit": [
+  {
+   "who": "radov23-source",
+   "for": "threshold report",
+   "issue": 150
+  },
+  {
+   "who": "MinjaeW",
+   "for": "loop integral report",
+   "issue": 168
+  },
+  {
+   "who": "fit11-agent",
+   "for": "strict band report",
+   "issue": 175
+  }
+ ],
+ "claims": [
+  {
+   "id": "C131-01",
+   "claim": "The two thresholds follow from the incremental objective.",
+   "paper": "Eqs. 2-3",
+   "theorems": [
+    "thresholds_from_objective"
+   ]
+  },
+  {
+   "id": "C131-02",
+   "claim": "Between the thresholds the state depends on history; the band has width (c1 + c2)/2, positive as soon as one penalty is, and bias moves its centre only.",
+   "paper": "Eqs. 4-5",
+   "theorems": [
+    "history_dependence",
+    "band_geometry"
+   ]
+  },
+  {
+   "id": "C131-03",
+   "claim": "Over a full sweep across both thresholds, the loop integral equals the sum of the two penalties.",
+   "paper": "Proposition 1, Eq. 6",
+   "theorems": [
+    "sweep_states",
+    "closed_loop",
+    "loop_witness"
+   ]
+  },
+  {
+   "id": "C131-04",
+   "claim": "With the bias known, the thresholds give back both penalties.",
+   "paper": "Eq. 7",
+   "theorems": [
+    "directional_cost_recovery"
+   ]
+  },
+  {
+   "id": "CONTROL",
+   "claim": "With zero penalties the two thresholds coincide.",
+   "paper": "Section 6",
+   "theorems": [
+    "zero_cost_control"
+   ],
+   "note": "Not in the version 1 claim inventory."
+  },
+  {
+   "id": "C131-05",
+   "claim": "The preregistered gate completed 15 of 15 checks.",
+   "paper": "Section 5",
+   "theorems": [],
+   "note": "Numerical evidence. Not a Lean claim."
+  },
+  {
+   "id": "C131-06",
+   "claim": "Experiments report switching costs, and attractor models give another mechanism.",
+   "paper": "Related work",
+   "theorems": [],
+   "note": "Cited literature. Not a Lean claim."
+  },
+  {
+   "id": "C131-07",
+   "claim": "The penalties are not identified with heat or work.",
+   "paper": "Limitations",
+   "theorems": [],
+   "note": "A limit the paper states. Not a Lean claim."
+  }
+ ],
+ "supporting": [
+  "integral_down",
+  "integral_up"
+ ],
+ "negative_control": {
+  "replace": "ascending 0 2 2 (-3) h)| = 4 ∧",
+  "with": "ascending 0 2 2 (-3) h)| = 5 ∧",
+  "theorem": "loop_witness"
+ }
+}

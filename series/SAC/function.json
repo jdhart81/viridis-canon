@@ -4,8 +4,8 @@
   "id": "sac-conjunctive-rate-upper-bound",
   "kind": "theorem_function",
   "name": "The Symbiotic Accounting Certificate: Complementarity Does Not Create Thermodynamic Capacity",
-  "version": "0.1.0",
-  "summary": "Any conjunctive task rate obeys R <= P/(epsilon sum_i w_i/d_i) under the frozen component and shared-budget inequalities.",
+  "version": "0.2.0",
+  "summary": "If every component is needed, no split of the power budget supports a rate above P/(epsilon sum_i w_i/d_i), and one feasible split attains it.",
   "decision_family": null,
   "tier": "reference",
   "state": "READY",
@@ -13,18 +13,19 @@
   "blocked": null,
   "doi": "10.5281/zenodo.22236768",
   "lean": {
-    "module": "Viridis.IntelligenceBound.SymbioticAccounting",
+    "module": "Viridis.IntelligenceBound.SymbioticAccountingV2",
     "sources": [
       {
-        "path": "series/SAC/ViridisRun137.lean",
-        "sha256": "afe2ac826cb598d998a4e32baa19c17ffba3df7706b8dc0015d36c1ff5c65daa"
+        "path": "certificates/v2/Run-137/SOLUTION.lean",
+        "sha256": "09ce6cf6cac1a5453bca2c0515765aca8dacd0d948f7a75d254f580607f17268"
       }
     ],
     "theorems": [
-      "conjunctive_rate_upper_bound"
+      "conjunctive_rate_ceiling",
+      "attainment"
     ],
-    "verification_provider": "COMPARATOR_CLOUD",
-    "verification_receipt_id": "Run-137-SymbioticAccountingCorrection-r1-Comparator-attempt-1"
+    "verification_provider": "COMPARATOR_PUBLIC_CI",
+    "verification_receipt_id": "Run-137-SymbioticAccounting-v2"
   },
   "inputs": [],
   "outputs": [],
@@ -38,7 +39,7 @@
     "scaffolded_by": "tools/scaffold_function.py",
     "run_id": "Run-137",
     "theorem_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",
-    "certificate_sha256": "d92193d2b290e62fbfa8929243219665b06559448249cccec0be08bdf67ba529",
+    "certificate_sha256": "804292cea3447b09754b5933e94c4fffea3b1032730be9aa949e909b40fd169b",
     "catalog_title": "Viridis Run137",
     "name_source": "2026-09-01.json#bundles/SAC/title",
     "summary_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",

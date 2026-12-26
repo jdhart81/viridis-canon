@@ -1,0 +1,68 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-122",
+ "certificate_id": "Run-122-ZenoAlignmentBudget-v2",
+ "paper_doi": "10.5281/zenodo.25629634",
+ "supersedes": {
+  "certificate": "certificates/Run-122/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "009fe16b9e0360abdcf9f8c528deca68fc32269ad63941b9935bb82dbcac7b01",
+  "reason": "Version 1 proved the asymptotic for stationary points, not for the optimizer, and the integer optimum for the log objective, not for the success probability. It had no theorem for Eq. 5 or for the noise control (C7). Proposition 3 of the paper omitted the condition that the total angle is positive. Reported in issues #145, #169 and #171."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "fa78ed700ab9fdebd27e111ffb346f6ab110375d8691cad1a1ad3de7a5575e83",
+  "CHALLENGE.lean": "a825fe500c4c4cf25372238dcc27052950dd1cec5b30a9bcfdcdbd0c14d36d0f",
+  "CLAIM_MAP.json": "db4974c561e85e1b75cb0844ffbbab4e099532e12ca71bf74b75de993efc71c0"
+ },
+ "theorems": [
+  "Viridis.Run122V2.idealSuccess_eq_prod_born",
+  "Viridis.Run122V2.concaveOn_logCosPlusHalfSq",
+  "Viridis.Run122V2.mean_increment_mem_Ioo",
+  "Viridis.Run122V2.sum_log_cos_add_variance_le",
+  "Viridis.Run122V2.zeno_schedule_log_gap_ge_variance",
+  "Viridis.Run122V2.uniform_zeno_schedule_maximizes_success",
+  "Viridis.Run122V2.hasDerivAt_noisyLogObjective",
+  "Viridis.Run122V2.hasDerivAt_noisyLogDeriv",
+  "Viridis.Run122V2.strictAntiOn_noisyLogDeriv",
+  "Viridis.Run122V2.noisy_zeno_log_objective_strictConcave",
+  "Viridis.Run122V2.noisy_zeno_boundary_or_unique_interior_optimizer",
+  "Viridis.Run122V2.exists_optimal_count",
+  "Viridis.Run122V2.noisy_zeno_integer_optimum_floor_or_ceil",
+  "Viridis.Run122V2.hasDerivAt_zenoAngularGain",
+  "Viridis.Run122V2.zenoAngularGain_ge_sq",
+  "Viridis.Run122V2.tendsto_zenoAngularGain_div_sq",
+  "Viridis.Run122V2.noisy_zeno_high_quality_asymptotic",
+  "Viridis.Run122V2.ideal_zeno_uniform_success_tendsto_one",
+  "Viridis.Run122V2.witness_C1",
+  "Viridis.Run122V2.witness_C2",
+  "Viridis.Run122V2.witness_C3_strictConcave",
+  "Viridis.Run122V2.witness_C3_optimizer",
+  "Viridis.Run122V2.witness_C4",
+  "Viridis.Run122V2.witness_C5",
+  "Viridis.Run122V2.not_strictConcave_at_zero",
+  "Viridis.Run122V2.max_unique",
+  "Viridis.Run122V2.optimizer_asymptotic",
+  "Viridis.Run122V2.log_noisySuccess",
+  "Viridis.Run122V2.noisySuccess_integer_optimum",
+  "Viridis.Run122V2.ideal_success_monotone",
+  "Viridis.Run122V2.schedule_dependent_noise_reverses"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

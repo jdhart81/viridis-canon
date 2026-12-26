@@ -1,0 +1,830 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "kind-separated-cover-ledger",
+  "kind": "decision_kernel",
+  "name": "Kind-separated cover ledger: economic gain never covers an ecological shortfall",
+  "version": "0.1.0",
+  "summary": "Replays a list of proposed covers over a ledger of ecological and economic accounts under the like-for-like and kind rules, reports which covers are booked and which are refused, the ledger after the history, which ecological accounts no other account in the ledger can ever cover, and the double-entry totals.",
+  "decision_family": "finance-risk",
+  "line": "Ecological funding ledger",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.25213634",
+  "lean": {
+    "module": "ViridisStatements.P29.KindSeparatedCover",
+    "sources": [
+      {
+        "path": "research/kind-separated-cover-ledger/lean/Statement.lean.txt",
+        "sha256": "2dff91bf019c1ad8d596a21ea23049571fcb37b5dc03e2ce62551e85ff733082"
+      },
+      {
+        "path": "research/kind-separated-cover-ledger/lean/Proof.lean.txt",
+        "sha256": "0b0605d9e2af22e3de3bd2d959d8cd6e7d1bbc4414a93db95a5ecf8ed5f5f0b4"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-12-13_P29a49127917069 P29.KindSeparatedCover (statement 2dff91bf019c, candidate 0b0605d9e2af)"
+  },
+  "inputs": [
+    {
+      "name": "horizon",
+      "required": true,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000000,
+      "unit": "time units (the same units as each account's repl)",
+      "help": "Horizon H: a target is eligible for cover only if its replacement time repl is at most H."
+    },
+    {
+      "name": "reserve_bp",
+      "required": true,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "basis points of gain",
+      "help": "Reserve r held back from every source's gain, in basis points (1000 = 10%); the reserve is gain * r / 10000 rounded down."
+    },
+    {
+      "name": "accounts",
+      "required": true,
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "properties": {
+          "w": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "base": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "cls": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "basin": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "repl": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "kind": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "cover": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "out": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          }
+        },
+        "required": [
+          "w",
+          "x",
+          "base",
+          "cls",
+          "basin",
+          "repl",
+          "kind",
+          "cover",
+          "out"
+        ],
+        "additionalProperties": false
+      },
+      "unit": "ledger units (whole numbers) per account field",
+      "help": "One account per node, indexed from 0: w recognised level, x standing complexity, base baseline, cls condition class, basin basin code, repl replacement time, kind (0 ecological, any other code economic), cover already applied, out gain already assigned out."
+    },
+    {
+      "name": "attempts",
+      "required": true,
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "unit": "[source index, target index, amount in ledger units]",
+      "help": "Proposed covers in the order they are tried; each names a source account, a target account (both listed) and an amount."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "steps",
+      "unit": "one record per attempt"
+    },
+    {
+      "name": "final_accounts",
+      "unit": "ledger units per account field"
+    },
+    {
+      "name": "kind_protected_nodes",
+      "unit": "account indices"
+    },
+    {
+      "name": "sum_out_before",
+      "unit": "ledger units"
+    },
+    {
+      "name": "sum_cover_before",
+      "unit": "ledger units"
+    },
+    {
+      "name": "sum_out_after",
+      "unit": "ledger units"
+    },
+    {
+      "name": "sum_cover_after",
+      "unit": "ledger units"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "natural_parameters",
+      "statement": "The horizon H and the reserve r are natural numbers.",
+      "check": "horizon >= 0 and horizon == int(horizon) and reserve_bp >= 0 and reserve_bp == int(reserve_bp)"
+    },
+    {
+      "id": "natural_accounts",
+      "statement": "Every account field is a natural number.",
+      "check": "all(all(a[k] >= 0 and a[k] == int(a[k]) for k in ['w', 'x', 'base', 'cls', 'basin', 'repl', 'kind', 'cover', 'out']) for a in accounts)"
+    },
+    {
+      "id": "attempts_name_listed_accounts",
+      "statement": "Every attempt is a triple of natural numbers whose source and target are among the n listed accounts (part 4's hypothesis with n the number of accounts).",
+      "check": "all(len(t) == 3 and t[0] >= 0 and t[0] == int(t[0]) and t[0] < len(accounts) and t[1] >= 0 and t[1] == int(t[1]) and t[1] < len(accounts) and t[2] >= 0 and t[2] == int(t[2]) for t in attempts)"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "horizon": 50,
+      "reserve_bp": 1000,
+      "accounts": [
+        {
+          "w": 200,
+          "x": 60,
+          "base": 100,
+          "cls": 3,
+          "basin": 1,
+          "repl": 10,
+          "kind": 1,
+          "cover": 0,
+          "out": 0
+        },
+        {
+          "w": 200,
+          "x": 60,
+          "base": 100,
+          "cls": 3,
+          "basin": 1,
+          "repl": 10,
+          "kind": 0,
+          "cover": 0,
+          "out": 0
+        },
+        {
+          "w": 200,
+          "x": 60,
+          "base": 100,
+          "cls": 9,
+          "basin": 2,
+          "repl": 10,
+          "kind": 0,
+          "cover": 0,
+          "out": 0
+        }
+      ],
+      "attempts": [
+        [
+          0,
+          1,
+          40
+        ],
+        [
+          2,
+          1,
+          40
+        ],
+        [
+          1,
+          0,
+          30
+        ]
+      ]
+    },
+    "expected_outputs": {
+      "steps": [
+        {
+          "source": 0,
+          "target": 1,
+          "amount": 40,
+          "economic_into_ecological": true,
+          "accepted": false,
+          "source_out_before": 0,
+          "source_out_after": 0,
+          "target_cover_before": 0,
+          "target_cover_after": 0
+        },
+        {
+          "source": 2,
+          "target": 1,
+          "amount": 40,
+          "economic_into_ecological": false,
+          "accepted": false,
+          "source_out_before": 0,
+          "source_out_after": 0,
+          "target_cover_before": 0,
+          "target_cover_after": 0
+        },
+        {
+          "source": 1,
+          "target": 0,
+          "amount": 30,
+          "economic_into_ecological": false,
+          "accepted": true,
+          "source_out_before": 0,
+          "source_out_after": 30,
+          "target_cover_before": 0,
+          "target_cover_after": 30
+        }
+      ],
+      "final_accounts": [
+        {
+          "w": 200,
+          "x": 60,
+          "base": 100,
+          "cls": 3,
+          "basin": 1,
+          "repl": 10,
+          "kind": 1,
+          "cover": 30,
+          "out": 0
+        },
+        {
+          "w": 200,
+          "x": 60,
+          "base": 100,
+          "cls": 3,
+          "basin": 1,
+          "repl": 10,
+          "kind": 0,
+          "cover": 0,
+          "out": 30
+        },
+        {
+          "w": 200,
+          "x": 60,
+          "base": 100,
+          "cls": 9,
+          "basin": 2,
+          "repl": 10,
+          "kind": 0,
+          "cover": 0,
+          "out": 0
+        }
+      ],
+      "kind_protected_nodes": [
+        1,
+        2
+      ],
+      "sum_out_before": 0,
+      "sum_cover_before": 0,
+      "sum_out_after": 30,
+      "sum_cover_after": 30
+    }
+  },
+  "scope": "A finite ledger of accounts, each ecological (kind 0) or economic (any other kind), and a finite sequence of proposed covers between listed accounts, booked under the like-for-like conditions (same basin, target class at most source class, target replacement time within the horizon, amount within the source's assignable gain and the target's open obligation) and the kind rule (an ecological target only from an ecological source).",
+  "boundary": "Exact bookkeeping of the cover ledger model only. It does not establish that any reading measures standing complexity, that cover between same-basin, same-or-higher-class nodes restores ecologically equivalent value (the untested modelling premise M-ClassBasinEquivalence), that kinds, classes, basins, baselines or replacement times are assigned correctly, or that any economy behaves as the ledger describes. A protected ecological account keeps its cover only against attempts from the listed accounts. It is not empirical validation, Viridis review, certification, a credit, an offset approval, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P29.KindSeparatedCover",
+    "research_run": "runs/2026-12-13_P29a49127917069",
+    "statement_sha256": "2dff91bf019c1ad8d596a21ea23049571fcb37b5dc03e2ce62551e85ff733082",
+    "candidate_sha256": "0b0605d9e2af22e3de3bd2d959d8cd6e7d1bbc4414a93db95a5ecf8ed5f5f0b4",
+    "statement_text": "For all natural numbers H (horizon) and r (reserve, basis points), with accounts (w, x, base, cls, basin, repl, kind, cover, out) over the naturals, gain = w - base, reserve = gain * r / 10000, assignable = gain - reserve - out, open obligation = (w - x) - cover (all truncated), and a cover of amt from s to d accepted iff (d.kind != 0 or s.kind = 0), s.basin = d.basin, d.cls <= s.cls, d.repl <= H, 0 < amt <= assignable s and amt <= open d (self-cover ignored): (1) if d.kind = 0 and s.kind != 0 then one cover attempt leaves s and d unchanged; (2) for every history ts and ledger L, if node j is ecological and every other node i is economic, of a lower class than j, or in another basin, then j's cover after ts equals its cover before; (3) no history changes any node's kind; (4) if every attempt in ts names source and target below n, then out-total after + cover-total before = out-total before + cover-total after over nodes 0..n-1. A finite ledger of n accounts is the total ledger with every unlisted node economic; the attempts touch only listed nodes, so part 2 applies with 'every other node' read as every other listed account.",
+    "statement_conformance": [
+      {
+        "part": "1",
+        "statement": "an attempt from an economic source into an ecological target is refused and leaves both accounts unchanged",
+        "check": "all(((not s['accepted']) and s['source_out_after'] == s['source_out_before'] and s['target_cover_after'] == s['target_cover_before']) if (accounts[s['target']]['kind'] == 0 and accounts[s['source']]['kind'] != 0) else True for s in steps)"
+      },
+      {
+        "part": "2",
+        "statement": "an ecological account whose every other account is economic, of a lower class, or in another basin keeps exactly its cover over the whole history; kind_protected_nodes lists exactly those accounts",
+        "check": "all((final_accounts[j]['cover'] == accounts[j]['cover']) if (accounts[j]['kind'] == 0 and all(i == j or accounts[i]['kind'] != 0 or accounts[i]['cls'] < accounts[j]['cls'] or accounts[i]['basin'] != accounts[j]['basin'] for i in range(len(accounts)))) else True for j in range(len(accounts))) and [(j in kind_protected_nodes) for j in range(len(accounts))] == [(accounts[j]['kind'] == 0 and all(i == j or accounts[i]['kind'] != 0 or accounts[i]['cls'] < accounts[j]['cls'] or accounts[i]['basin'] != accounts[j]['basin'] for i in range(len(accounts)))) for j in range(len(accounts))]"
+      },
+      {
+        "part": "3",
+        "statement": "no history changes any account's kind",
+        "check": "len(final_accounts) == len(accounts) and all(final_accounts[k]['kind'] == accounts[k]['kind'] for k in range(len(accounts)))"
+      },
+      {
+        "part": "4",
+        "statement": "double entry over the n listed accounts: out after + cover before = out before + cover after",
+        "check": "sum_out_after + sum_cover_before == sum_out_before + sum_cover_after and sum_out_before == sum([a['out'] for a in accounts]) and sum_cover_before == sum([a['cover'] for a in accounts]) and sum_out_after == sum([a['out'] for a in final_accounts]) and sum_cover_after == sum([a['cover'] for a in final_accounts])"
+      },
+      {
+        "part": "definition",
+        "statement": "each step replays the sealed attempt: accepted iff source differs from target and coverOK holds on the accounts as they stood before the step; an accepted step adds the amount to the source's out and the target's cover; steps follow the attempts in order",
+        "check": "[[s['source'], s['target'], s['amount']] for s in steps] == attempts and all(s['economic_into_ecological'] == (accounts[s['target']]['kind'] == 0 and accounts[s['source']]['kind'] != 0) and s['accepted'] == (s['source'] != s['target'] and (accounts[s['target']]['kind'] != 0 or accounts[s['source']]['kind'] == 0) and accounts[s['source']]['basin'] == accounts[s['target']]['basin'] and accounts[s['target']]['cls'] <= accounts[s['source']]['cls'] and accounts[s['target']]['repl'] <= horizon and 0 < s['amount'] and s['amount'] <= nat_sub(nat_sub(nat_sub(accounts[s['source']]['w'], accounts[s['source']]['base']), int(nat_sub(accounts[s['source']]['w'], accounts[s['source']]['base']) * reserve_bp / 10000)), s['source_out_before']) and s['amount'] <= nat_sub(nat_sub(accounts[s['target']]['w'], accounts[s['target']]['x']), s['target_cover_before'])) and s['source_out_after'] == s['source_out_before'] + (s['amount'] if s['accepted'] else 0) and s['target_cover_after'] == s['target_cover_before'] + (s['amount'] if s['accepted'] else 0) for s in steps)"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "horizon": 50,
+        "reserve_bp": 1000,
+        "accounts": [
+          {
+            "w": 200,
+            "x": 200,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          },
+          {
+            "w": 100,
+            "x": 60,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          }
+        ],
+        "attempts": [
+          [
+            0,
+            1,
+            40
+          ]
+        ]
+      },
+      {
+        "horizon": 50,
+        "reserve_bp": 1000,
+        "accounts": [
+          {
+            "w": 200,
+            "x": 200,
+            "base": 100,
+            "cls": 5,
+            "basin": 1,
+            "repl": 10,
+            "kind": 1,
+            "cover": 0,
+            "out": 0
+          },
+          {
+            "w": 100,
+            "x": 60,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          }
+        ],
+        "attempts": [
+          [
+            0,
+            1,
+            40
+          ]
+        ]
+      },
+      {
+        "horizon": 50,
+        "reserve_bp": 1000,
+        "accounts": [
+          {
+            "w": 200,
+            "x": 200,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          },
+          {
+            "w": 100,
+            "x": 60,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 1,
+            "cover": 0,
+            "out": 0
+          }
+        ],
+        "attempts": [
+          [
+            0,
+            1,
+            40
+          ]
+        ]
+      },
+      {
+        "horizon": 50,
+        "reserve_bp": 1000,
+        "accounts": [
+          {
+            "w": 200,
+            "x": 200,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 1,
+            "cover": 0,
+            "out": 0
+          },
+          {
+            "w": 100,
+            "x": 60,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 1,
+            "cover": 0,
+            "out": 0
+          }
+        ],
+        "attempts": [
+          [
+            0,
+            1,
+            40
+          ]
+        ]
+      },
+      {
+        "horizon": 50,
+        "reserve_bp": 1000,
+        "accounts": [
+          {
+            "w": 200,
+            "x": 200,
+            "base": 100,
+            "cls": 5,
+            "basin": 1,
+            "repl": 10,
+            "kind": 7,
+            "cover": 0,
+            "out": 0
+          },
+          {
+            "w": 100,
+            "x": 60,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          }
+        ],
+        "attempts": [
+          [
+            0,
+            1,
+            40
+          ]
+        ]
+      },
+      {
+        "horizon": 50,
+        "reserve_bp": 1000,
+        "accounts": [
+          {
+            "w": 200,
+            "x": 60,
+            "base": 100,
+            "cls": 5,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          },
+          {
+            "w": 200,
+            "x": 60,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          }
+        ],
+        "attempts": [
+          [
+            0,
+            1,
+            40
+          ]
+        ]
+      },
+      {
+        "horizon": 20,
+        "reserve_bp": 2500,
+        "accounts": [
+          {
+            "w": 500,
+            "x": 500,
+            "base": 100,
+            "cls": 4,
+            "basin": 3,
+            "repl": 5,
+            "kind": 0,
+            "cover": 0,
+            "out": 50
+          },
+          {
+            "w": 300,
+            "x": 200,
+            "base": 300,
+            "cls": 2,
+            "basin": 3,
+            "repl": 15,
+            "kind": 0,
+            "cover": 30,
+            "out": 0
+          },
+          {
+            "w": 90,
+            "x": 10,
+            "base": 120,
+            "cls": 6,
+            "basin": 3,
+            "repl": 25,
+            "kind": 2,
+            "cover": 0,
+            "out": 0
+          },
+          {
+            "w": 400,
+            "x": 100,
+            "base": 150,
+            "cls": 4,
+            "basin": 3,
+            "repl": 5,
+            "kind": 1,
+            "cover": 0,
+            "out": 0
+          }
+        ],
+        "attempts": [
+          [
+            0,
+            1,
+            50
+          ],
+          [
+            0,
+            1,
+            30
+          ],
+          [
+            1,
+            1,
+            5
+          ],
+          [
+            0,
+            2,
+            10
+          ],
+          [
+            3,
+            1,
+            10
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            3,
+            300
+          ],
+          [
+            0,
+            3,
+            200
+          ],
+          [
+            0,
+            3,
+            50
+          ]
+        ]
+      },
+      {
+        "horizon": 0,
+        "reserve_bp": 0,
+        "accounts": [],
+        "attempts": []
+      }
+    ],
+    "negative_controls": [
+      {
+        "horizon": 50,
+        "reserve_bp": 1000,
+        "accounts": [
+          {
+            "w": 200,
+            "x": 200,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          },
+          {
+            "w": 100,
+            "x": 60,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          }
+        ],
+        "attempts": [
+          [
+            0,
+            2,
+            40
+          ]
+        ]
+      },
+      {
+        "horizon": 50,
+        "reserve_bp": 1000,
+        "accounts": [
+          {
+            "w": -1,
+            "x": 200,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          }
+        ],
+        "attempts": []
+      },
+      {
+        "horizon": 50,
+        "reserve_bp": 1000,
+        "accounts": [
+          {
+            "w": 200,
+            "x": 200,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          },
+          {
+            "w": 100,
+            "x": 60,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0,
+            "out": 0
+          }
+        ],
+        "attempts": [
+          [
+            0,
+            1,
+            2.5
+          ]
+        ]
+      },
+      {
+        "horizon": -5,
+        "reserve_bp": 1000,
+        "accounts": [],
+        "attempts": []
+      },
+      {
+        "horizon": 50,
+        "reserve_bp": 1000,
+        "accounts": [
+          {
+            "w": 200,
+            "x": 200,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0,
+            "cover": 0
+          }
+        ],
+        "attempts": []
+      },
+      {
+        "horizon": 50,
+        "reserve_bp": 1000,
+        "accounts": [
+          {
+            "w": 200,
+            "x": 200,
+            "base": 100,
+            "cls": 3,
+            "basin": 1,
+            "repl": 10,
+            "kind": 0.5,
+            "cover": 0,
+            "out": 0
+          }
+        ],
+        "attempts": []
+      }
+    ],
+    "strengthens": null,
+    "lean_witnesses": "H = 50, r = 1000: ecological 200/200/100 covers ecological 100/60/100 by 40 (out 40, cover 40); economic class-5 source and kind-7 source are refused (out 0, cover 0); ecological into economic and economic into economic are accepted (40, 40). History [(0,1,40),(2,1,40),(1,0,30)] over economic node 0, ecological node 1 and ecological node 2 in another basin: node 1 cover stays 0, node 0 cover 30, kinds 1 and 0 unchanged, totals 30 and 30. Control: with node 0 ecological the attempt (0,1,40) is accepted and node 1 cover rises to 40.",
+    "epistemic": {
+      "status": "CONDITIONALLY_PROVED",
+      "premises": [
+        {
+          "id": "M-ClassBasinEquivalence",
+          "kind": "modelling",
+          "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value."
+        }
+      ],
+      "promote": false
+    }
+  }
+}

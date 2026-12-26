@@ -14,7 +14,7 @@
 schema: "viridis-formalization/1"
 toolchain: "leanprover/lean4:v4.28.0"
 mathlib_rev: "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-result_count: 56
+result_count: 57
 results:
   - id: "afforestation"
     title: "Afforestation — seeding efficiency and the 8× edge-hostility lever"
@@ -588,6 +588,27 @@ results:
       certificate: "certificates/v2/Run-121"
       depth: "substantial"
       claim_inventory: "certificates/v2/Run-121/CLAIM_MAP.json"
+  - id: "kind-separated-cover-ledger"
+    title: "Kind-separated cover ledger: economic gain never covers an ecological shortfall"
+    summary: "Replays a list of proposed covers over a ledger of ecological and economic accounts under the like-for-like and kind rules, reports which covers are booked and which are refused, the ledger after the history, which ecological accounts no other account in the ledger can ever cover, and the double-entry totals."
+    kind: "decision_kernel"
+    tier: "admitted"
+    state: "READY"
+    paper: "https://doi.org/10.5281/zenodo.25213634"
+    manifest: "research/kind-separated-cover-ledger/function.json"
+    empirical_validation: "NOT_VALIDATED"
+    lean:
+      module: "ViridisStatements.P29.KindSeparatedCover"
+      theorems: ["main"]
+      sources:
+        - {path: "research/kind-separated-cover-ledger/lean/Statement.lean.txt", sha256: "2dff91bf019c1ad8d596a21ea23049571fcb37b5dc03e2ce62551e85ff733082"}
+        - {path: "research/kind-separated-cover-ledger/lean/Proof.lean.txt", sha256: "0b0605d9e2af22e3de3bd2d959d8cd6e7d1bbc4414a93db95a5ecf8ed5f5f0b4"}
+    verification:
+      provider: "VIRIDIS_ENGINE_LEAN"
+      receipt: "jdhart81/viridis-research runs/2026-12-13_P29a49127917069 P29.KindSeparatedCover (statement 2dff91bf019c, candidate 0b0605d9e2af)"
+      certificate: null
+      depth: null
+      claim_inventory: null
   - id: "loop-mass-balance"
     title: "Loop mass balance: virgin input and secondary stock in a one-material recovery loop"
     summary: "Computes how much virgin material a single-material recovery loop needs per period and over a planning horizon, the secondary stock it settles towards, and the stock path from a given starting stock."

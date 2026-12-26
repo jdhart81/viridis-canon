@@ -157,7 +157,7 @@
     }
   },
   "scope": "One catchment over a finite run of periods, with precipitation, evaporation and runoff per period in one unit and storage that changes by precipitation minus evaporation minus runoff.",
-  "boundary": "Exact arithmetic of the water-balance identity only. It does not establish any measured precipitation, evaporation, runoff or storage, does not estimate any term of the balance, and does not establish that the catchment is closed (no inter-basin transfer, groundwater flow past the gauge or abstraction), which is assumed and untested; it is not empirical validation, Viridis review, a hydrological model, a water-rights or allocation determination, a credit, or a registry determination.",
+  "boundary": "Exact arithmetic of the water-balance identity only. It does not establish any measured precipitation, evaporation, runoff or storage, does not estimate any term of the balance, and does not establish that the catchment is closed (no inter-basin transfer, groundwater flow past the gauge or abstraction), which is assumed, not proved. One pre-registered test supports it (jdhart81/viridis-research runs/2026-12-23_P13, claim P13.C3): the 20-year averages of all but 6 of 670 US catchments with little human disturbance fit a closed catchment within 10%. The test checks 20-year averages, not every period, did not measure evaporation, and says nothing about heavily managed rivers. This is not empirical validation, Viridis review, a hydrological model, a water-rights or allocation determination, a credit, or a registry determination.",
   "empirical_validation": "NOT_VALIDATED",
   "runner": "runner.py",
   "provenance": {

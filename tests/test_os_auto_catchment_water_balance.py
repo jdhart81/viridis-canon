@@ -72,6 +72,20 @@ class WaterBalanceConformance(unittest.TestCase):
         self.assertEqual(prov["epistemic"]["status"], "CONDITIONALLY_PROVED")
         self.assertFalse(prov["epistemic"]["promote"])
 
+    def test_the_premise_tests_are_stated_wherever_users_read_the_kernel(self):
+        # runs/2026-12-23_P13 C3 supports M-ClosedCatchment; it does not prove it.
+        manifest = json.loads((PACKAGE / "function.json").read_text(encoding="utf-8"))
+        intake = json.loads((PACKAGE / "intake.json").read_text(encoding="utf-8"))
+        ledger = json.loads((ROOT / "os" / "research_statements.json").read_text(encoding="utf-8"))
+        entry = next(e for e in ledger["entries"] if e["statement"] == "P11.WaterBalance")
+        self.assertEqual(entry["assumed"], intake["assumed"])
+        for text in (manifest["boundary"], entry["assumed"]):
+            for needle in ("runs/2026-12-23_P13", "all but 6 of 670 US catchments", "not every period"):
+                self.assertIn(needle, text)
+            self.assertRegex(text, r"[Nn]ot proved|Neither is proved")
+            self.assertNotRegex(text, r"untested|not tested")
+        self.assertEqual(entry["epistemic"]["status"], "CONDITIONALLY_PROVED")
+
 
 if __name__ == "__main__":
     unittest.main()

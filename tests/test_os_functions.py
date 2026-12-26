@@ -181,6 +181,17 @@ class NegativeValidationTests(unittest.TestCase):
     def test_unknown_keys_rejected(self):
         self.assertRejects("tempo", lambda m: m.update(certificate=True), "unknown key 'certificate'")
 
+    def test_summary_claim_words_rejected(self):
+        # The site refuses these words in a customer-facing summary (its verify_customer_flow.mjs),
+        # which pinned it to an older canon on 2026-12-19; the canon refuses them first.
+        for words in ("is guaranteed nonnegative", "Guarantees a total", "is certified",
+                      "proven in the field", "a validated estimate"):
+            with self.subTest(words=words):
+                self.assertRejects("tempo", lambda m, w=words: m.update(summary=f"Computes a total that {w} for every input."),
+                                   "claim words the site refuses")
+        self.assertEqual(self.errors_for("tempo", lambda m: m.update(
+            summary="Computes a total that is always nonnegative when every input is nonnegative.")), [])
+
 
 class RuntimeSemanticsTests(unittest.TestCase):
     """viridis_fn reproduces the JavaScript numbers the product signs."""

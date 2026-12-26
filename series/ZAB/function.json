@@ -4,7 +4,7 @@
   "id": "zab-uniform-zeno-schedule-maximizes-success",
   "kind": "theorem_function",
   "name": "The Zeno Alignment Budget: Uniform Projective Steps and a Noise-Limited Measurement Count",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "summary": "For fixed N and endpoint angle in the stated two-level geodesic model, equal angular increments uniquely maximize successful-branch probability.",
   "decision_family": null,
   "tier": "reference",
@@ -13,18 +13,18 @@
   "blocked": null,
   "doi": "10.5281/zenodo.22236789",
   "lean": {
-    "module": "Viridis.Run122.PaperFormalization",
+    "module": "Viridis.Run122V2",
     "sources": [
       {
-        "path": "series/ZAB/ViridisRun122.lean",
-        "sha256": "14ebbfa7c73f86cb2eccaf1c83e8e18a139d45a9f4c5d244e0aa03b56b24ac13"
+        "path": "certificates/v2/Run-122/SOLUTION.lean",
+        "sha256": "fa78ed700ab9fdebd27e111ffb346f6ab110375d8691cad1a1ad3de7a5575e83"
       }
     ],
     "theorems": [
       "uniform_zeno_schedule_maximizes_success"
     ],
-    "verification_provider": "COMPARATOR_CLOUD",
-    "verification_receipt_id": "Run-122-PaperFormalizationProof-Comparator-attempt-5-alignment-upgrade"
+    "verification_provider": "COMPARATOR_PUBLIC_CI",
+    "verification_receipt_id": "Run-122-ZenoAlignmentBudget-v2"
   },
   "inputs": [],
   "outputs": [],
@@ -38,7 +38,7 @@
     "scaffolded_by": "tools/scaffold_function.py",
     "run_id": "Run-122",
     "theorem_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",
-    "certificate_sha256": "e11ea2635c1943e804f4452dabb8134244cc3f67316d585db41ccd56783fa907",
+    "certificate_sha256": "72d31db480107d916eda2d564a402cc7bfd4f7a649575ec5e0a5b86af0818883",
     "catalog_title": "Viridis Run122",
     "name_source": "2026-09-01.json#bundles/ZAB/title",
     "summary_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",

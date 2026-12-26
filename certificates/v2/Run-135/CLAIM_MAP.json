@@ -1,0 +1,115 @@
+{
+ "certificate_id": "Run-135-SufficientSanitization-v2",
+ "paper_doi": "10.5281/zenodo.22236775",
+ "supersedes_reason": "Version 1 assumed that I(Y;X|S) is nonnegative, which the paper derives, and its fair-bit witness supplied entropy values, not a law. Reported in issues #154 and #180.",
+ "credit": [
+  {
+   "who": "radov23-source",
+   "for": "fair-bit witness report",
+   "issue": 154
+  },
+  {
+   "who": "fit11-agent",
+   "for": "assumed nonnegativity report",
+   "issue": 180
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "For S = f(X), I(Y;X) = I(Y;S) + I(Y;X|S), and the loss is nonnegative.",
+   "paper": "Theorem 1",
+   "theorems": [
+    "relevance_accounting",
+    "conditional_information_nonneg"
+   ]
+  },
+  {
+   "id": "C2",
+   "claim": "For S = f(X), H(X) = H(S) + H(X|S).",
+   "paper": "Theorem 2",
+   "theorems": [
+    "memory_accounting"
+   ]
+  },
+  {
+   "id": "C3",
+   "claim": "Exact sufficiency keeps all task relevance; d-sufficiency loses at most d bits.",
+   "paper": "Theorem 1, consequences",
+   "theorems": [
+    "sufficiency",
+    "constant_sanitizer"
+   ],
+   "note": "constant_sanitizer is the opposite extreme: it loses everything."
+  },
+  {
+   "id": "C4",
+   "claim": "With X = (Y, N) and S = Y, one task bit is kept and one raw bit is discarded.",
+   "paper": "Witness",
+   "theorems": [
+    "fair_bit_witness"
+   ]
+  },
+  {
+   "id": "C5",
+   "claim": "Under the stated erasure model, the two minimum heats differ by kT ln 2 times H(X|S).",
+   "paper": "Theorem 2",
+   "theorems": [
+    "memory_accounting"
+   ],
+   "note": "The erasure cost of kT ln 2 per bit is the model's premise. The paper cites it."
+  },
+  {
+   "id": "C6",
+   "claim": "Sanitizing cannot increase information about a declared sensitive attribute.",
+   "paper": "Proposition 1",
+   "theorems": [
+    "declared_leakage"
+   ]
+  },
+  {
+   "id": "C7",
+   "claim": "The preregistered gate passed 14 checks.",
+   "paper": "Verification",
+   "theorems": [],
+   "note": "Numerical evidence. Not a Lean claim."
+  },
+  {
+   "id": "C8",
+   "claim": "Variables are finite, the sanitizer deterministic, and erasure keeps no side information.",
+   "paper": "Section 2",
+   "theorems": [],
+   "note": "Modelling assumption. Not proved, and not tested on a real system."
+  },
+  {
+   "id": "C9",
+   "claim": "The certificate proves privacy compliance, energy savings or decision lift.",
+   "paper": "Limitations",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established. The paper does not claim it."
+  },
+  {
+   "id": "C10",
+   "claim": "An audit creates customer value.",
+   "paper": "Internal",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  }
+ ],
+ "supporting": [
+  "prob_nonneg",
+  "prob_total",
+  "sum_prob_mul",
+  "H_eq",
+  "prob_congr",
+  "H_congr",
+  "prob_pos",
+  "prob_marginal",
+  "prob_marginal'"
+ ],
+ "negative_control": {
+  "replace": "(fun ω => Prod.fst (id ω)) = 0 ∧",
+  "with": "(fun ω => Prod.fst (id ω)) = 1 ∧ ",
+  "theorem": "fair_bit_witness"
+ }
+}

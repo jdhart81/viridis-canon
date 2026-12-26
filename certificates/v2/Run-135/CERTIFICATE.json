@@ -1,0 +1,53 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-135",
+ "certificate_id": "Run-135-SufficientSanitization-v2",
+ "paper_doi": "10.5281/zenodo.22236775",
+ "supersedes": {
+  "certificate": "certificates/Run-135/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "ea2f42c2d4022b7ad78b7778e41141375955020953ce467d1c98a30c3255553b",
+  "reason": "Version 1 assumed that I(Y;X|S) is nonnegative, which the paper derives, and its fair-bit witness supplied entropy values, not a law. Reported in issues #154 and #180."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "18ac569e0ed674db7936a421277d0735c9d0322f3cd66e332a3ff38bacb1626e",
+  "CHALLENGE.lean": "3b21a0fdfc9d2988a377535797edc8a32f15bdfed613b8119212a494aa087d91",
+  "CLAIM_MAP.json": "7869f3638a953cc536f88e40bd16056346c988cead24a0db82b3a504797b3825"
+ },
+ "theorems": [
+  "Viridis.Applications.SufficientSanitizationV2.prob_nonneg",
+  "Viridis.Applications.SufficientSanitizationV2.prob_total",
+  "Viridis.Applications.SufficientSanitizationV2.sum_prob_mul",
+  "Viridis.Applications.SufficientSanitizationV2.H_eq",
+  "Viridis.Applications.SufficientSanitizationV2.prob_congr",
+  "Viridis.Applications.SufficientSanitizationV2.H_congr",
+  "Viridis.Applications.SufficientSanitizationV2.prob_pos",
+  "Viridis.Applications.SufficientSanitizationV2.prob_marginal",
+  "Viridis.Applications.SufficientSanitizationV2.prob_marginal'",
+  "Viridis.Applications.SufficientSanitizationV2.conditional_information_nonneg",
+  "Viridis.Applications.SufficientSanitizationV2.relevance_accounting",
+  "Viridis.Applications.SufficientSanitizationV2.sufficiency",
+  "Viridis.Applications.SufficientSanitizationV2.memory_accounting",
+  "Viridis.Applications.SufficientSanitizationV2.declared_leakage",
+  "Viridis.Applications.SufficientSanitizationV2.constant_sanitizer",
+  "Viridis.Applications.SufficientSanitizationV2.fair_bit_witness"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

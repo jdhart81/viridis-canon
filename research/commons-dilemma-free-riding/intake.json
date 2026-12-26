@@ -1,0 +1,12 @@
+{
+  "statement": "P13.CommonsDilemma",
+  "function_id": "commons-dilemma-free-riding",
+  "class": "A",
+  "family": "governance-coordination",
+  "service": "Shared-pool co-op free-rider screen (linear public-goods game)",
+  "strengthens": null,
+  "buyer_decision": "For a proposed shared-land or carbon co-op pool with a given number of members, endowment, pool multiplier and contribution profile, what each member gets, how much each member would gain by contributing nothing while the others stay put, what each unit contributed costs its contributor, and how much more each member gets when everyone contributes fully than when nobody does: that is, whether voluntary contribution alone leaves a free-rider incentive the design has to address.",
+  "proven": "For every n >= 2 members, multiplier 1 < r < n and endowment e > 0, with payoff_i = e - x_i + (r/n) * sum x_j: raising one member's contribution by d >= 0 from a feasible profile, others fixed, lowers that member's payoff by exactly d * (1 - r/n); a member contributing x_i > 0 strictly gains by dropping to 0; everyone contributing e gives each member r * e, nobody contributing gives each e, and e < r * e.",
+  "assumed": "Members' material returns follow the linear pooled-return payoff with a constant multiplier and no diminishing returns or threshold; in the real co-op the private return per unit r/n is below one while the group return r exceeds one; and members choose once, for their own material payoff, without repeated play, communication, norms or sanctions. All three premises are untested; the kernel does not estimate r, e or any member's behaviour.",
+  "reason": "A new callable kernel that screens a shared-pool co-op design for the free-rider incentive of the linear public-goods game; no live kernel computes public-goods payoffs or the per-unit private loss (class A)."
+}

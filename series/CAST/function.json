@@ -4,7 +4,7 @@
   "id": "cast-conjunctive-chain-weakest-first",
   "kind": "theorem_function",
   "name": "The Conjunctive Audit Stewardship Theorem: Why Evidence Portfolios Reward Bundles Rather Than Scattered Greedy Checks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "summary": "For one independent conjunctive claim with equal audit costs, auditing the k smallest component-validity probabilities maximizes post-audit claim credibility.",
   "decision_family": null,
   "tier": "reference",
@@ -13,18 +13,19 @@
   "blocked": null,
   "doi": "10.5281/zenodo.22236735",
   "lean": {
-    "module": "Viridis.Run120",
+    "module": "Viridis.Run120V2",
     "sources": [
       {
-        "path": "series/CAST/ViridisRun120.lean",
-        "sha256": "4b574148b3c4854ac85d0594915a536aa1cc372414c682a726b6ff60824b7c58"
+        "path": "certificates/v2/Run-120/SOLUTION.lean",
+        "sha256": "184f2d94d7ffd25705c894053c3bd5ae5fea3f5fd3918da9c07413ce7589a141"
       }
     ],
     "theorems": [
-      "conjunctive_chain_weakest_first"
+      "conjunctive_chain_weakest_first",
+      "conjunctive_chain_weakest_first_budget"
     ],
-    "verification_provider": "COMPARATOR_CLOUD",
-    "verification_receipt_id": "Run-120-PaperFormalizationProof-Comparator-attempt-4-alignment-upgrade"
+    "verification_provider": "COMPARATOR_PUBLIC_CI",
+    "verification_receipt_id": "Run-120-ConjunctiveAuditStewardship-v2"
   },
   "inputs": [],
   "outputs": [],
@@ -38,7 +39,7 @@
     "scaffolded_by": "tools/scaffold_function.py",
     "run_id": "Run-120",
     "theorem_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",
-    "certificate_sha256": "cc2e032cb09a8d9446fe6cd0604cf76ce78d72b7b8b6939c09b822e1dffa7407",
+    "certificate_sha256": "f92610e60b5c636ef478c11ec8ec3c35ff85cead6eacd0fd533fe5fc76b83054",
     "catalog_title": "Viridis Run120",
     "name_source": "2026-09-01.json#bundles/CAST/title",
     "summary_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",

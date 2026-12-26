@@ -5,7 +5,7 @@
   "kind": "decision_kernel",
   "name": "GHG inventory: scope totals that add up to the total",
   "version": "0.1.0",
-  "summary": "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total is always nonnegative and monotone in the factors.",
+  "summary": "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total must be nonnegative and when it cannot fall as the factors rise. It assumes one fixed emission factor per activity, and that assumption narrowly failed one test: at the typical unit among 54 Indiana power units in 2020, 10% more electricity came with about 9% more CO2. The arithmetic still holds.",
   "decision_family": "governance-coordination",
   "line": "GHG inventory accounting",
   "tier": "admitted",
@@ -150,7 +150,7 @@
     }
   },
   "scope": "One inventory over a finite list of activities, each with an amount, an emission factor and a Scope 1, 2 or 3 label, where emissions are amount times factor summed over activities.",
-  "boundary": "Exact arithmetic of the amount-times-factor inventory only. It does not establish any emission factor, any activity datum, that a scope label is correct, that the inventory is complete or free of double counting, or that emissions are in fact linear in the amount (assumed, not tested); it is not empirical validation, Viridis review, assurance, a GHG Protocol or regulatory conformity finding, a credit, or a registry determination.",
+  "boundary": "Exact arithmetic of the amount-times-factor inventory only. It does not establish any emission factor, any activity datum, that a scope label is correct, that the inventory is complete or free of double counting, or that emissions are in fact linear in the amount. That linearity is assumed, and it narrowly failed one pre-registered test (jdhart81/viridis-research runs/2026-12-21_P12, claim P12.C2): across 54 Indiana coal and gas power units in 2020 the median elasticity of daily CO2 to electricity output was 0.899, where 1 is proportional and the limit set in advance was 0.10 either side. The test covers one state, one year and one kind of activity; it says nothing about fuel-based factors for vehicles or heating. This is not empirical validation, Viridis review, assurance, a GHG Protocol or regulatory conformity finding, a credit, or a registry determination.",
   "empirical_validation": "NOT_VALIDATED",
   "runner": "runner.py",
   "provenance": {

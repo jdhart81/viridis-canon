@@ -1,5 +1,7 @@
 # Run-135 Comparator formalization summary
 
+This describes version 1. It is superseded by the [version 2 certificate](../../certificates/v2/Run-135/).
+
 - Candidate: `Run-135-SufficientSanitization-Comparator-attempt-1`
 - Status: `LEAN_ZERO_SORRY_CERTIFIED`
 - Verifier: private Comparator cloud

@@ -1,0 +1,413 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "commons-dilemma-free-riding",
+  "kind": "decision_kernel",
+  "name": "Commons dilemma: free-rider gain and cooperation gain in a linear shared pool",
+  "version": "0.1.0",
+  "summary": "Evaluates the linear public-goods game for a shared pool: each member's payoff for a given contribution profile, the payoff after dropping their own contribution to 0 or raising it to the full endowment, the per-unit private loss 1 - r/n of contributing, and the payoffs when everyone or nobody contributes.",
+  "decision_family": "governance-coordination",
+  "line": "Shared-pool co-op design",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.25473671",
+  "lean": {
+    "module": "ViridisStatements.P13.CommonsDilemma",
+    "sources": [
+      {
+        "path": "research/commons-dilemma-free-riding/lean/Statement.lean.txt",
+        "sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a"
+      },
+      {
+        "path": "research/commons-dilemma-free-riding/lean/Proof.lean.txt",
+        "sha256": "f8b87a0b6cbcef9cb9d889116d9ea36092109170b99fd3f29e4c3755b75d33d3"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-12-14_P13 P13.CommonsDilemma (statement b699668e53a0, candidate f8b87a0b6cbc)"
+  },
+  "inputs": [
+    {
+      "name": "multiplier",
+      "required": true,
+      "type": "number",
+      "exclusiveMinimum": 1,
+      "unit": "dimensionless (pool value returned per unit contributed, before sharing)",
+      "help": "Pool multiplier r, above 1 and below the number of members. Each unit put in the pool returns r units to the group, shared equally, so r/n to each member."
+    },
+    {
+      "name": "endowment",
+      "required": true,
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "unit": "any money-like unit, the same for endowment and contributions",
+      "help": "Endowment e that every member holds before contributing, above 0."
+    },
+    {
+      "name": "contributions",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 1000,
+      "unit": "same unit as endowment, one entry per member",
+      "help": "Contribution x_i of each member to the pool, each between 0 and the endowment. The list length is the number of members n (at least 2)."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "member_count",
+      "unit": "members (n)"
+    },
+    {
+      "name": "per_unit_private_return",
+      "unit": "endowment units returned to the contributor per unit contributed (r/n)"
+    },
+    {
+      "name": "per_unit_private_loss",
+      "unit": "endowment units lost by the contributor per unit contributed (1 - r/n)"
+    },
+    {
+      "name": "payoffs",
+      "unit": "endowment units, one per member"
+    },
+    {
+      "name": "free_ride_payoffs",
+      "unit": "endowment units, one per member: that member's payoff after dropping their own contribution to 0, others unchanged"
+    },
+    {
+      "name": "free_ride_gains",
+      "unit": "endowment units, one per member: free_ride_payoffs minus payoffs"
+    },
+    {
+      "name": "free_riding_pays",
+      "unit": "boolean, one per member: dropping to 0 strictly raises that member's payoff (decided exactly)"
+    },
+    {
+      "name": "full_contribution_payoffs",
+      "unit": "endowment units, one per member: that member's payoff after raising their own contribution to the endowment, others unchanged"
+    },
+    {
+      "name": "all_contribute_payoff",
+      "unit": "endowment units per member when every member contributes the endowment (r * e)"
+    },
+    {
+      "name": "none_contribute_payoff",
+      "unit": "endowment units per member when nobody contributes (e)"
+    },
+    {
+      "name": "cooperation_gain",
+      "unit": "endowment units per member (r * e - e)"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "at_least_two_members",
+      "statement": "There are at least two members, 2 <= n.",
+      "check": "len(contributions) >= 2"
+    },
+    {
+      "id": "multiplier_above_one",
+      "statement": "The pool multiplier exceeds 1, 1 < r.",
+      "check": "multiplier > 1"
+    },
+    {
+      "id": "multiplier_below_members",
+      "statement": "The pool multiplier is below the number of members, r < n.",
+      "check": "multiplier < len(contributions)"
+    },
+    {
+      "id": "endowment_positive",
+      "statement": "The endowment is positive, 0 < e.",
+      "check": "endowment > 0"
+    },
+    {
+      "id": "contributions_feasible",
+      "statement": "Every contribution is feasible, 0 <= x_j <= e.",
+      "check": "all(c >= 0 and c <= endowment for c in contributions)"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "multiplier": 2,
+      "endowment": 10,
+      "contributions": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "expected_outputs": {
+      "member_count": 4,
+      "per_unit_private_return": 0.5,
+      "per_unit_private_loss": 0.5,
+      "payoffs": [
+        20.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "free_ride_payoffs": [
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "free_ride_gains": [
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "free_riding_pays": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "full_contribution_payoffs": [
+        20.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "all_contribute_payoff": 20.0,
+      "none_contribute_payoff": 10.0,
+      "cooperation_gain": 10.0
+    }
+  },
+  "scope": "One shared pool, played once, in which n members with a common endowment each choose a contribution and the pool is multiplied by a constant r and shared equally.",
+  "boundary": "Exact arithmetic of the linear public-goods game only. It does not establish that any real co-op's returns are linear in the pool, any value of the multiplier or endowment, that the per-unit private return r/n is below one in practice, or how real members behave: repeated interaction, communication, trust, norms, sanctions, matching rules and unequal endowments are not modelled. These premises are assumed and untested. It does not predict contributions or recommend a governance rule or payment scheme, and it is not empirical validation, Viridis review, a legal or fairness determination, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P13.CommonsDilemma",
+    "research_run": "runs/2026-12-14_P13",
+    "statement_sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a",
+    "candidate_sha256": "f8b87a0b6cbcef9cb9d889116d9ea36092109170b99fd3f29e4c3755b75d33d3",
+    "statement_text": "Let payoff(r, e, x, i) = e - x_i + (r/n) * sum_j x_j for a profile x : Fin n -> R. For all n : N and real r, e with 2 <= n, 1 < r, r < n and 0 < e: (1) for all profiles x, y, member i and real d, if 0 <= x_j <= e for every j, 0 <= d, y_i = x_i + d and y_j = x_j for every j != i, then payoff(r, e, y, i) = payoff(r, e, x, i) - d * (1 - r/n); (2) for every profile x with 0 <= x_j <= e for every j and every member i with 0 < x_i, payoff(r, e, x, i) < payoff(r, e, update x i 0, i); (3) for every i, payoff(r, e, all e, i) = r * e, payoff(r, e, all 0, i) = e, and e < r * e.",
+    "statement_conformance": [
+      {
+        "part": "definition",
+        "statement": "payoff_i = e - x_i + (r/n) * sum x; the free-ride payoff replaces x_i by 0 and the full-contribution payoff replaces x_i by e, others unchanged; the free-ride gain is their difference from payoff_i; the per-unit private return is r/n and the loss 1 - r/n",
+        "check": "member_count == len(contributions) and len(payoffs) == len(contributions) and len(free_ride_payoffs) == len(contributions) and len(free_ride_gains) == len(contributions) and len(free_riding_pays) == len(contributions) and len(full_contribution_payoffs) == len(contributions) and approx_eq(per_unit_private_return, multiplier / len(contributions)) and approx_eq(per_unit_private_loss, 1 - multiplier / len(contributions)) and all(approx_eq(payoffs[i], endowment - contributions[i] + multiplier / len(contributions) * sum(contributions), endowment * multiplier * len(contributions)) for i in range(len(contributions))) and all(approx_eq(free_ride_payoffs[i], endowment + multiplier / len(contributions) * (sum(contributions) - contributions[i]), endowment * multiplier * len(contributions)) for i in range(len(contributions))) and all(approx_eq(full_contribution_payoffs[i], multiplier / len(contributions) * (sum(contributions) - contributions[i] + endowment), endowment * multiplier * len(contributions)) for i in range(len(contributions))) and all(approx_eq(free_ride_gains[i], free_ride_payoffs[i] - payoffs[i], endowment * multiplier * len(contributions)) for i in range(len(contributions)))"
+      },
+      {
+        "part": "1",
+        "statement": "raising member i's contribution by d >= 0 from a feasible profile, others fixed, lowers member i's payoff by exactly d * (1 - r/n): from the free-ride profile by d = x_i to x, and from x by d = e - x_i to full contribution",
+        "check": "all(approx_eq(payoffs[i], free_ride_payoffs[i] - contributions[i] * (1 - multiplier / len(contributions)), endowment * multiplier * len(contributions)) for i in range(len(contributions))) and all(approx_eq(full_contribution_payoffs[i], payoffs[i] - (endowment - contributions[i]) * (1 - multiplier / len(contributions)), endowment * multiplier * len(contributions)) for i in range(len(contributions))) and all(approx_eq(free_ride_gains[i], contributions[i] * per_unit_private_loss, endowment * multiplier * len(contributions)) for i in range(len(contributions)))"
+      },
+      {
+        "part": "2",
+        "statement": "a member with x_i > 0 strictly gains by dropping their contribution to 0, others unchanged",
+        "check": "all(free_riding_pays[i] == (contributions[i] > 0) for i in range(len(contributions))) and all(approx_le(payoffs[i], free_ride_payoffs[i], endowment * multiplier * len(contributions)) for i in range(len(contributions))) and all((contributions[i] <= 0) or (free_riding_pays[i] and approx_le(payoffs[i], free_ride_payoffs[i], endowment * multiplier * len(contributions)) and free_ride_gains[i] >= 0) for i in range(len(contributions)))"
+      },
+      {
+        "part": "3",
+        "statement": "everyone contributing e gives each member r * e, nobody contributing gives each member e, and e < r * e",
+        "check": "approx_eq(all_contribute_payoff, multiplier * endowment, endowment * multiplier) and approx_eq(none_contribute_payoff, endowment) and none_contribute_payoff < all_contribute_payoff and approx_eq(cooperation_gain, all_contribute_payoff - none_contribute_payoff, endowment * multiplier) and cooperation_gain > 0 and ((not all(c == endowment for c in contributions)) or all(approx_eq(p, all_contribute_payoff, endowment * multiplier) for p in payoffs)) and ((not all(c == 0 for c in contributions)) or all(approx_eq(p, none_contribute_payoff, endowment) for p in payoffs))"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "multiplier": 2,
+        "endowment": 10,
+        "contributions": [
+          0,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "multiplier": 2,
+        "endowment": 10,
+        "contributions": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "multiplier": 1.5,
+        "endowment": 1,
+        "contributions": [
+          1,
+          0
+        ]
+      },
+      {
+        "multiplier": 1.999,
+        "endowment": 1,
+        "contributions": [
+          1,
+          1
+        ]
+      },
+      {
+        "multiplier": 2,
+        "endowment": 3,
+        "contributions": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "multiplier": 2.5,
+        "endowment": 7,
+        "contributions": [
+          0.5,
+          3,
+          7
+        ]
+      },
+      {
+        "multiplier": 1.01,
+        "endowment": 100,
+        "contributions": [
+          0,
+          25.5,
+          100,
+          99.99,
+          1e-06
+        ]
+      },
+      {
+        "multiplier": 9.99,
+        "endowment": 1,
+        "contributions": [
+          1,
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8
+        ]
+      }
+    ],
+    "negative_controls": [
+      {
+        "multiplier": 3,
+        "endowment": 1,
+        "contributions": [
+          1,
+          0
+        ]
+      },
+      {
+        "multiplier": 2,
+        "endowment": 1,
+        "contributions": [
+          1,
+          0
+        ]
+      },
+      {
+        "multiplier": 1,
+        "endowment": 10,
+        "contributions": [
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "multiplier": 2,
+        "endowment": 0,
+        "contributions": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "multiplier": 2,
+        "endowment": 10,
+        "contributions": [
+          11,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "multiplier": 2,
+        "endowment": 10,
+        "contributions": [
+          -1,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "multiplier": 1.5,
+        "endowment": 10,
+        "contributions": [
+          5
+        ]
+      },
+      {
+        "endowment": 10,
+        "contributions": [
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "multiplier": "2",
+        "endowment": 10,
+        "contributions": [
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    ],
+    "strengthens": null,
+    "lean_witnesses": "n = 4, r = 2, e = 10: everyone contributing 10 gives each member 20 and nobody contributing gives each 10 < 20; member 0 keeping everything while the others contribute 10 gets 25 > 20; each unit contributed costs its contributor 1 - 2/4 = 1/2. Negative controls: n = 2, r = 3 (r > n), dropping a contribution of 1 lowers the payoff from 3/2 to 1, and n = 2, r = 2 (r = n) leaves it unchanged; both are refused because r < n fails.",
+    "epistemic": {
+      "status": "CONDITIONALLY_PROVED",
+      "premises": [
+        {
+          "id": "M-LinearPooledReturn",
+          "kind": "modelling",
+          "text": "A co-op member's material return is their endowment minus their contribution plus an equal share r/n of the pooled contributions, multiplied by a constant r, with no diminishing returns or threshold in the pool."
+        },
+        {
+          "id": "M-MPCRBelowOne",
+          "kind": "empirical",
+          "text": "In real shared-land or carbon co-ops, the private return to a member from one unit contributed (r/n) is below one, while the group return r exceeds one."
+        },
+        {
+          "id": "M-OneShotSelfInterest",
+          "kind": "modelling",
+          "text": "Members choose contributions once, to maximise their own material payoff, without repeated interaction, communication, norms or sanctions changing their incentives."
+        }
+      ],
+      "promote": false
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+ "certificate_id": "Run-137-SymbioticAccounting-v2",
+ "paper_doi": "10.5281/zenodo.22236768",
+ "supersedes_reason": "Version 1 did not show that the attaining allocation is feasible or supports the rate, and its witness used none of the run's definitions. Reported in issues #157 and #173.",
+ "credit": [
+  {
+   "who": "whhhh1500",
+   "for": "attainment report",
+   "issue": 157
+  },
+  {
+   "who": "fit11-agent",
+   "for": "witness report",
+   "issue": 173
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "When every component is needed, no allocation of the power budget supports more than the harmonic rate R*.",
+   "paper": "Theorem 1",
+   "theorems": [
+    "conjunctive_rate_ceiling"
+   ]
+  },
+  {
+   "id": "THM2",
+   "claim": "A feasible allocation attains R*, so it is the greatest supportable rate.",
+   "paper": "Theorem 2",
+   "theorems": [
+    "attainment",
+    "two_partner_witness"
+   ]
+  },
+  {
+   "id": "COR1",
+   "claim": "R* is a harmonic mean, and never exceeds the best component's coefficient.",
+   "paper": "Corollary 1",
+   "theorems": [
+    "no_free_capacity"
+   ]
+  },
+  {
+   "id": "COR2",
+   "claim": "The two-partner formulas; with equal shares the less efficient partner gets more power.",
+   "paper": "Corollary 2",
+   "theorems": [
+    "two_partners",
+    "two_partner_witness"
+   ]
+  },
+  {
+   "id": "C6",
+   "claim": "If bits are interchangeable, the total is at most what the best component gives alone, and that is attained.",
+   "paper": "Theorem 3",
+   "theorems": [
+    "additive_objective"
+   ],
+   "note": "The version 1 inventory lists only C1 and C6. The other ids here are ours."
+  }
+ ],
+ "supporting": [
+  "load_pos"
+ ],
+ "negative_control": {
+  "replace": "rateStar witness = 4",
+  "with": "rateStar witness = 5",
+  "theorem": "two_partner_witness"
+ }
+}

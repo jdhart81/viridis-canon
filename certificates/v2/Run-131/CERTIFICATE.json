@@ -1,0 +1,47 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-131",
+ "certificate_id": "Run-131-CognitiveSwitchingHysteresis-v2",
+ "paper_doi": "10.5281/zenodo.21971042",
+ "supersedes": {
+  "certificate": "certificates/Run-131/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "d037306a68e5e623a418d6084c7610b697628d5a147d344aac5e57a1a1580a15",
+  "reason": "Version 1 took the switching thresholds and the loop area as definitions, not as consequences of the objective and the sweep, and never stated when the band has positive width. Reported in issues #150, #168 and #175."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "ab0b931d36c9d7b27c2428b63f9f33cba8d116a98b19454508d4eca208e5665d",
+  "CHALLENGE.lean": "cf4fcbac2eb24629b680d47df15934bd9321cea5ee598cbb947a30d285d4b013",
+  "CLAIM_MAP.json": "c2b9794d49b75b549933ce5032420aa10a1be10cb50e751bdf6817ac0b9443be"
+ },
+ "theorems": [
+  "Viridis.Cognition.CognitiveSwitchingHysteresisV2.thresholds_from_objective",
+  "Viridis.Cognition.CognitiveSwitchingHysteresisV2.history_dependence",
+  "Viridis.Cognition.CognitiveSwitchingHysteresisV2.band_geometry",
+  "Viridis.Cognition.CognitiveSwitchingHysteresisV2.sweep_states",
+  "Viridis.Cognition.CognitiveSwitchingHysteresisV2.integral_down",
+  "Viridis.Cognition.CognitiveSwitchingHysteresisV2.integral_up",
+  "Viridis.Cognition.CognitiveSwitchingHysteresisV2.closed_loop",
+  "Viridis.Cognition.CognitiveSwitchingHysteresisV2.directional_cost_recovery",
+  "Viridis.Cognition.CognitiveSwitchingHysteresisV2.zero_cost_control",
+  "Viridis.Cognition.CognitiveSwitchingHysteresisV2.loop_witness"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

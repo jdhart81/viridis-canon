@@ -1,0 +1,74 @@
+name: repairs two-kernel
+
+# Runs every repair through leanprover/comparator in its landrun sandbox, with the Lean and
+# nanoda kernels, and rejects a deliberately changed statement. See repairs/two_kernel_check.py.
+# Every tool is pinned by commit. The result must equal repairs/two_kernel_results.json.
+
+on:
+  pull_request:
+    paths: ['repairs/**', '.github/workflows/repairs-two-kernel.yml']
+  push:
+    branches: [main]
+    paths: ['repairs/**', '.github/workflows/repairs-two-kernel.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  COMPARATOR_REV: 11443b99aa874875225c16b55eaa417442a2bb30 # branch bump_to_v4.28.0
+  NANODA_REV: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+  LANDRUN_REV: 69e763080fda1da648f19f3c427fa9321f532e7b
+
+jobs:
+  two-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Free disk for the Mathlib cache
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - name: Install elan / Lean
+        run: |
+          curl -sSfL --retry 6 --retry-all-errors -o "$RUNNER_TEMP/elan-init.sh" \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build comparator, lean4export, nanoda and landrun
+        run: |
+          T="$RUNNER_TEMP/tools"; mkdir -p "$T"; cd "$T"
+          get() { git clone -q "https://github.com/$1" "$2" && git -C "$2" checkout -q "$3"; }
+          get leanprover/comparator comparator "$COMPARATOR_REV"
+          get ammkrn/nanoda_lib nanoda "$NANODA_REV"
+          get Zouuup/landrun landrun "$LANDRUN_REV"
+          # Upstream's own fix (comparator 9badaf4, July 2026), not on the v4.28.0 branch: without the
+          # first `--`, landrun swallows the one that separates lean4export's module from its names.
+          grep -qF 'args ++ #[spawnArgs.cmd] ++ spawnArgs.args' comparator/Main.lean
+          sed -i 's/args ++ #\[spawnArgs.cmd\] ++ spawnArgs.args/args ++ #["--", spawnArgs.cmd] ++ spawnArgs.args/' comparator/Main.lean
+          (cd comparator && cmp lean-toolchain "$GITHUB_WORKSPACE/lean-toolchain" && lake build lean4export comparator)
+          (cd nanoda && cargo build --release --locked)
+          (cd landrun && go build -o landrun ./cmd/landrun)
+          echo "$T/comparator/.lake/packages/lean4export/.lake/build/bin" >> "$GITHUB_PATH"
+          echo "$T/nanoda/target/release" >> "$GITHUB_PATH"
+          echo "$T/landrun" >> "$GITHUB_PATH"
+      - name: Project with Mathlib at the certified pin
+        run: |
+          P="$RUNNER_TEMP/project"; mkdir -p "$P"; cp lean-toolchain "$P/"
+          REV="$(python3 -c 'import json; print(*{r["mathlib_rev"] for r in json.load(open("certificates/index.json"))["runs"]})')"
+          printf 'name = "repairs_check"\nversion = "0.1.0"\n\n[[require]]\nname = "mathlib"\ngit = "https://github.com/leanprover-community/mathlib4"\nrev = "%s"\n' "$REV" > "$P/lakefile.base.toml"
+          cp "$P/lakefile.base.toml" "$P/lakefile.toml"
+          cd "$P" && lake exe cache get
+      - name: Check every repair with both kernels
+        run: |
+          python3 repairs/two_kernel_check.py --project "$RUNNER_TEMP/project" \
+            --comparator "$RUNNER_TEMP/tools/comparator/.lake/build/bin/comparator" --out "$RUNNER_TEMP/two_kernel_results.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: two-kernel-results
+          path: ${{ runner.temp }}/two_kernel_results.json
+          if-no-files-found: ignore
+      - name: The recorded result is this result
+        run: diff -u repairs/two_kernel_results.json "$RUNNER_TEMP/two_kernel_results.json"

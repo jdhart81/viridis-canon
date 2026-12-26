@@ -95,7 +95,7 @@ PCL has large no-data gaps in this region, so the A50 sample is small (n = 102).
   The study is observational.
 - **Three pre-specified checks bound the result:**
   - Without the regional terms (S13, M2) the estimate is 0.033, and it does not pass S13's stricter critical value.
-  - Fires caused by lightning show no effect (S6a); the effect is in human-caused fires (S6b).
+  - No clear effect was found in fires caused by lightning (S6a). It was found in human-caused fires (S6b). *Corrected 2026-12-25:* this line used to say that lightning fires show no effect and that the effect is in human-caused fires. The two slopes were not compared directly. When they are, lightning minus human is −0.015 (95% CI −0.084 to 0.053), so the data do not show that the causes differ ([P1C-W results](../p1cw_newa_v1.0_results/P1CW_RESULTS.md)). No number in this report has changed.
   - Counting recent burn scars as barriers shrinks the estimate to 0.020 (S5).
 
 ## Files

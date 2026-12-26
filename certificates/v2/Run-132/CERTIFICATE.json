@@ -1,0 +1,50 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-132",
+ "certificate_id": "Run-132-DScoreWeightCharter-v2",
+ "paper_doi": "10.5281/zenodo.22236741",
+ "supersedes": {
+  "certificate": "certificates/Run-132/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "90792d1fc8ffda0466f76e0301a2e4487716eede064ec299baf450dc0c5503c8",
+  "reason": "Version 1's witness applied none of its three theorems. Reported in issue #159. Version 1 also had no theorem that the certificate is sharp, and none for the worked example."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "7ba6259d66111003b6265c75fb874f12b40ce0a9d615589c3706807838c5f0b0",
+  "CHALLENGE.lean": "52de27adb8c67f627aa1d812ddc86a32ca23248a937989a06e7d9930dbe668e0",
+  "CLAIM_MAP.json": "2741372bee0147d3d2ad37290554ffdf229ea163008c430d1be2631c54a9ffb2"
+ },
+ "theorems": [
+  "Viridis.DScore.WeightCharterV2.le_top",
+  "Viridis.DScore.WeightCharterV2.bot_le",
+  "Viridis.DScore.WeightCharterV2.range_nonneg",
+  "Viridis.DScore.WeightCharterV2.tv_range_certificate",
+  "Viridis.DScore.WeightCharterV2.rank_stability",
+  "Viridis.DScore.WeightCharterV2.unit_width",
+  "Viridis.DScore.WeightCharterV2.certificate_sharp",
+  "Viridis.DScore.WeightCharterV2.simplex_optimum_and_premium",
+  "Viridis.DScore.WeightCharterV2.pair_simplex",
+  "Viridis.DScore.WeightCharterV2.pair_range",
+  "Viridis.DScore.WeightCharterV2.worked_example",
+  "Viridis.DScore.WeightCharterV2.margin_must_be_strict",
+  "Viridis.DScore.WeightCharterV2.normalization_control"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

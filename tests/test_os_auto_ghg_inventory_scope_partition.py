@@ -68,6 +68,25 @@ class InventoryPartitionConformance(unittest.TestCase):
         self.assertEqual(prov["epistemic"]["status"], "CONDITIONALLY_PROVED")
         self.assertFalse(prov["epistemic"]["promote"])
 
+    def test_the_failed_premise_test_is_stated_wherever_users_read_the_kernel(self):
+        # Owner decision 2026-12-21: the kernel stays live and says that its fixed-factor
+        # assumption (M-LinearEmissionFactor) narrowly failed one test, runs/2026-12-21_P12 C2.
+        manifest = json.loads((PACKAGE / "function.json").read_text(encoding="utf-8"))
+        intake = json.loads((PACKAGE / "intake.json").read_text(encoding="utf-8"))
+        ledger = json.loads((ROOT / "os" / "research_statements.json").read_text(encoding="utf-8"))
+        entry = next(e for e in ledger["entries"] if e["statement"] == "P10.InventoryPartition")
+        self.assertEqual(entry["assumed"], intake["assumed"])
+        for text in (manifest["summary"], manifest["boundary"], entry["assumed"]):
+            self.assertIn("narrowly failed one", text)
+            self.assertIn("54 Indiana", text)
+            self.assertNotRegex(text, r"untested|not tested")
+        for text in (manifest["summary"], entry["assumed"]):
+            self.assertIn("still holds", text)
+        for text in (manifest["boundary"], entry["assumed"]):
+            self.assertIn("runs/2026-12-21_P12", text)
+        # The site refuses these words in a summary (its scripts/verify_customer_flow.mjs).
+        self.assertNotRegex(manifest["summary"], r"(?i)guarantee|certified|proven in the field|validated")
+
 
 if __name__ == "__main__":
     unittest.main()

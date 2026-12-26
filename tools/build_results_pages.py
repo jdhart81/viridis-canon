@@ -245,6 +245,14 @@ RESULTS = [
             "The certified statements are written for the paper's information-rate model; the floor itself is Cantelli's bound and does not depend on that model.",
             "Not field-validated: no program has used it yet.",
         ],
+        "corrections": [
+            {"date": "2026-12-24", "issue": 146, "reporter": "ub3dqy",
+             "theorem": "cantelli_capacity_certificate",
+             "text": ("Earlier versions of the paper's abstract stated the event in reverse. The certified theorem, and Theorem 1 and "
+                      "Eq. (3) of the paper, bound the probability that the reserved rate exceeds the realized "
+                      "model ceiling. Version 0.2.2 of the paper (doi 10.5281/zenodo.25629569, 2026-12-25) "
+                      "corrects the abstract.")},
+        ],
     },
 ]
 

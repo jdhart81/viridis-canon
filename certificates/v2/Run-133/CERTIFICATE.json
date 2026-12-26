@@ -1,0 +1,46 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-133",
+ "certificate_id": "Run-133-CorridorOverlapDuality-v2",
+ "paper_doi": "10.5281/zenodo.22665525",
+ "supersedes": {
+  "certificate": "certificates/Run-133/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "b0f97fbd1e1be0acb72952cf48a272f3eaa5070a7a3ca4d62ba3756a635ad09d",
+  "reason": "Version 1 took the path-product factorization (C1) and the cost identity (C5) as hypotheses, left out disjoint paths (C4) and the 1/16 value (C6), and had no theorem for Eq. 7. Reported in issues #152, #158 and #178."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "7425c15f00dbe0a909980679a695e2a239ebf87feb91d158f7b8bd15cf31efeb",
+  "CHALLENGE.lean": "7680cb6cbb522f5bf4cdd4e125460466f57ffcaa876f115d4e8a0da6fc72dee9",
+  "CLAIM_MAP.json": "aac6c82e801386c9c1e86275fc832c573a569a0f97a3489a3e2faa69f49bc2cd"
+ },
+ "theorems": [
+  "Viridis.HDFM.CorridorOverlapDualityV2.path_reliability",
+  "Viridis.HDFM.CorridorOverlapDualityV2.path_product_factorization",
+  "Viridis.HDFM.CorridorOverlapDualityV2.design_probabilities",
+  "Viridis.HDFM.CorridorOverlapDualityV2.corridor_overlap_duality",
+  "Viridis.HDFM.CorridorOverlapDualityV2.success_covariance",
+  "Viridis.HDFM.CorridorOverlapDualityV2.tradeoff_sign",
+  "Viridis.HDFM.CorridorOverlapDualityV2.additive_cost_dividend",
+  "Viridis.HDFM.CorridorOverlapDualityV2.edge_model_exists",
+  "Viridis.HDFM.CorridorOverlapDualityV2.worked_witness"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

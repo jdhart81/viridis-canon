@@ -1,0 +1,143 @@
+{
+ "certificate_id": "Run-120-ConjunctiveAuditStewardship-v2",
+ "paper_doi": "10.5281/zenodo.22236735",
+ "supersedes_reason": "Version 1 named the lattice form of supermodularity in a comment and never proved it. It also had no theorem for the marginal formula, for the claim value as a probability, for the no-guarantee statement about greedy, or for the two controls. The lattice form was reported in issue #163.",
+ "credit": [
+  {
+   "who": "Agwstin",
+   "for": "lattice-form report",
+   "issue": 163
+  }
+ ],
+ "claims": [
+  {
+   "id": "MODEL",
+   "claim": "The credibility of a claim is the probability that every component it needs is valid, when components are independent and audited ones are certainly valid.",
+   "paper": "Section 3, Eq. 1",
+   "theorems": [
+    "claim_value_is_probability"
+   ],
+   "note": "Not in the version 1 claim inventory."
+  },
+  {
+   "id": "C1",
+   "claim": "For one claim and equal audit costs, auditing the k least reliable components is best, and uniquely best when the cutoff is strict.",
+   "paper": "Theorem 1",
+   "theorems": [
+    "conjunctive_chain_weakest_first",
+    "conjunctive_chain_weakest_first_unique",
+    "conjunctive_chain_weakest_first_budget",
+    "exists_weakest_selection",
+    "weakest_first_witness",
+    "weakest_first_witness_conclusion"
+   ]
+  },
+  {
+   "id": "C2",
+   "claim": "The portfolio value never falls when more is audited.",
+   "paper": "Theorem 2",
+   "theorems": [
+    "conjunctive_portfolio_monotone",
+    "portfolio_witness"
+   ]
+  },
+  {
+   "id": "C3",
+   "claim": "The portfolio value is supermodular: the marginal value of an audit grows as more is audited.",
+   "paper": "Eq. 5 and Theorem 2",
+   "theorems": [
+    "conjunctive_portfolio_supermodular",
+    "conjunctive_portfolio_increasing_marginals",
+    "marginal_formula",
+    "portfolio_lattice_supermodular",
+    "portfolio_witness"
+   ]
+  },
+  {
+   "id": "C4",
+   "claim": "In the three-component family with budget two, greedy's improvement ratio is (3e - e^2)/(1 - e^2), which tends to zero, so greedy has no positive guarantee.",
+   "paper": "Theorem 3",
+   "theorems": [
+    "greedyRun2_exists",
+    "greedy_first_pick_is_distractor",
+    "greedy_improvement",
+    "greedy_family_optimum",
+    "greedy_family_optimum_budget",
+    "greedy_family_optimal_improvement",
+    "greedy_improvement_ratio",
+    "greedy_ratio_tendsto_zero",
+    "marginal_greedy_counterexample_family",
+    "greedy_family_ratio_pos_lt_one",
+    "greedy_has_no_guarantee"
+   ]
+  },
+  {
+   "id": "SCOPE",
+   "claim": "The weakest-first rule does not extend across claims with different weights.",
+   "paper": "Section 4.1, last paragraph",
+   "theorems": [
+    "weakest_first_is_not_global"
+   ],
+   "note": "Not in the version 1 claim inventory."
+  },
+  {
+   "id": "C5",
+   "claim": "The preregistered gate passed 14 checks.",
+   "paper": "Section 5",
+   "theorems": [],
+   "note": "Numerical evidence. Not a Lean claim."
+  },
+  {
+   "id": "C6",
+   "claim": "When any one valid component is enough, audits have diminishing returns.",
+   "paper": "Section 5, first control",
+   "theorems": [
+    "disjunctive_diminishing_returns"
+   ]
+  },
+  {
+   "id": "C7",
+   "claim": "The independent product can misstate validity when evidence is correlated.",
+   "paper": "Section 5, second control",
+   "theorems": [
+    "correlation_control"
+   ]
+  },
+  {
+   "id": "C8",
+   "claim": "Greedy guarantees, conjunctive queries, series-system testing and assurance cases are established literatures.",
+   "paper": "Related work",
+   "theorems": [],
+   "note": "Cited literature. Not a Lean claim."
+  },
+  {
+   "id": "C9",
+   "claim": "Components are independent, audits perfect and equal in cost, weights nonnegative, claims conjunctive.",
+   "paper": "Section 3",
+   "theorems": [],
+   "note": "Modelling assumption. Not proved, and not tested on a real system. The theorems take these as hypotheses."
+  },
+  {
+   "id": "C10",
+   "claim": "A bundle-aware audit may have commercial value.",
+   "paper": "Internal",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  },
+  {
+   "id": "C11",
+   "claim": "No earlier Viridis result matches this claim family.",
+   "paper": "Internal",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  }
+ ],
+ "supporting": [
+  "block_marginals"
+ ],
+ "negative_control": {
+  "replace": "claimValue (fun _ : Fin 2 => (1 / 2 : ℝ)) {0, 1} ∅ = 1 / 4",
+  "with": "claimValue (fun _ : Fin 2 => (1 / 2 : ℝ)) {0, 1} ∅ = 1 / 5",
+  "theorem": "correlation_control"
+ }
+}

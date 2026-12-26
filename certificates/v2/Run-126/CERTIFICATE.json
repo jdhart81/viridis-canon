@@ -1,0 +1,67 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-126",
+ "certificate_id": "Run-126-InvarianceCapacity-v2",
+ "paper_doi": "10.5281/zenodo.21971043",
+ "supersedes": {
+  "certificate": "certificates/Run-126/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "ee6317774bf2a021c5de6d5afb5115006579cfbbb2ed98fad1aa6727b701fc62",
+  "reason": "Version 1's witness for the ceiling had zero leakage and zero task information. Reported in issue #166. Version 1 also left out two rows of Table 1 and the independent-noise control."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "8f39f579eff073384618c1d8e13da39497ae100cd056fd5c4f628f2c0d95b032",
+  "CHALLENGE.lean": "bcd08901ee78e79af55f2ff27c3f4293493a556f13437f705edcda85e558b2a6",
+  "CLAIM_MAP.json": "0a8c890a08d8b8ec9aeaf705bb1683673d132a68924701c315d96f9d66dfb7b2"
+ },
+ "theorems": [
+  "Viridis.Run126V2.sum_mul_logb_le",
+  "Viridis.Run126V2.JointLaw.H_Y_given_S_eq",
+  "Viridis.Run126V2.JointLaw.H_Y_given_RS_eq",
+  "Viridis.Run126V2.JointLaw.I_RY_eq",
+  "Viridis.Run126V2.JointLaw.I_RS_eq",
+  "Viridis.Run126V2.JointLaw.I_RY_given_S_eq",
+  "Viridis.Run126V2.JointLaw.I_RS_given_Y_eq",
+  "Viridis.Run126V2.JointLaw.H_Y_given_RS_nonneg",
+  "Viridis.Run126V2.JointLaw.I_RY_nonneg",
+  "Viridis.Run126V2.JointLaw.I_RS_given_Y_nonneg",
+  "Viridis.Run126V2.mutual_information_chain_balance",
+  "Viridis.Run126V2.forbidden_proxy_capacity_ceiling",
+  "Viridis.Run126V2.forbidden_proxy_capacity_ceiling_combined",
+  "Viridis.Run126V2.capacity_ceiling_slack_decomposition",
+  "Viridis.Run126V2.H_Y_given_S_eq_zero_of_diagonal",
+  "Viridis.Run126V2.perfect_invariance_target_proxy_collapse",
+  "Viridis.Run126V2.diagLaw_values",
+  "Viridis.Run126V2.indepRLaw_values",
+  "Viridis.Run126V2.uniformLaw_values",
+  "Viridis.Run126V2.mutual_information_chain_balance_nonvacuity",
+  "Viridis.Run126V2.forbidden_proxy_capacity_ceiling_nonvacuity",
+  "Viridis.Run126V2.capacity_ceiling_slack_decomposition_nonvacuity",
+  "Viridis.Run126V2.perfect_invariance_target_proxy_collapse_nonvacuity",
+  "Viridis.Run126V2.erasure_family_tightness",
+  "Viridis.Run126V2.erasure_family_tightness_nonvacuity",
+  "Viridis.Run126V2.zero_covariance_does_not_certify_invariance",
+  "Viridis.Run126V2.ceiling_nondegenerate_witness",
+  "Viridis.Run126V2.target_is_proxy",
+  "Viridis.Run126V2.free_invariance",
+  "Viridis.Run126V2.independent_noise"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

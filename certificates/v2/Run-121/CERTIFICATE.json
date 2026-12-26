@@ -1,0 +1,63 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-121",
+ "certificate_id": "Run-121-InformationSymbiosisBalance-v2",
+ "paper_doi": "10.5281/zenodo.22236761",
+ "supersedes": {
+  "certificate": "certificates/Run-121/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "b20a1bdfa8b5be94ff33401616c709215885dad31f23a60e97d204f455616032",
+  "reason": "Version 1's witness for C4 compared three constants, and its witness for C3 did not apply C3. Both were reported in issue #164. Version 1 also had no theorem for the common-cause control (C6) or the noisy XOR control."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "682ee06e2dd7cf21bf3d8afa8889f9fe836ecb04b778cfb7635ad95f9b3b1be7",
+  "CHALLENGE.lean": "51d40abf9e4ce874e9f703193f80867c4ca4caf125f53c4b0e80743876cf87cc",
+  "CLAIM_MAP.json": "59188e1af8057a34a75ead5c96521c1ca8d89987ad4209fffe1853516951021f"
+ },
+ "theorems": [
+  "Viridis.Run121V2.information_symbiosis_chain_rule",
+  "Viridis.Run121V2.mutualInfoBits_nonneg",
+  "Viridis.Run121V2.condMutualInfoBits_eq_zero_of_condIndep",
+  "Viridis.Run121V2.balance_duplicate",
+  "Viridis.Run121V2.balance_xor",
+  "Viridis.Run121V2.balance_unique_bits",
+  "Viridis.Run121V2.conditional_independence_no_positive_balance",
+  "Viridis.Run121V2.net_symbiosis_cost_criterion",
+  "Viridis.Run121V2.duplicate_and_xor_extremes",
+  "Viridis.Run121V2.control_distributions_are_mass_functions",
+  "Viridis.Run121V2.chain_rule_nonvacuous",
+  "Viridis.Run121V2.condIndep_duplicate",
+  "Viridis.Run121V2.mutualInfo_duplicate",
+  "Viridis.Run121V2.conditional_independence_nonvacuous",
+  "Viridis.Run121V2.net_symbiosis_cost_nonvacuous",
+  "Viridis.Run121V2.control_balances_distinct",
+  "Viridis.Run121V2.cost_criterion_witness",
+  "Viridis.Run121V2.control_law_balances_distinct",
+  "Viridis.Run121V2.negMulLog_div_two",
+  "Viridis.Run121V2.split_entropy",
+  "Viridis.Run121V2.fair_entropy",
+  "Viridis.Run121V2.quarter_entropy",
+  "Viridis.Run121V2.sensor_entropies",
+  "Viridis.Run121V2.sensorLaw_isLaw",
+  "Viridis.Run121V2.useful_fusion_negative_balance",
+  "Viridis.Run121V2.noisy_xor_balance"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

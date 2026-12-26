@@ -1,0 +1,45 @@
+{
+ "schema": "viridis-certificate-v2",
+ "run": "Run-138",
+ "certificate_id": "Run-138-GaianAlignmentCone-v2",
+ "paper_doi": "10.5281/zenodo.22236748",
+ "supersedes": {
+  "certificate": "certificates/Run-138/LEAN_ZERO_SORRY_CERTIFICATE.json",
+  "sha256": "c4e8d72018b5934e9128f2cf9e0677b0c733bf702e7b03260615ab0529c6bec0",
+  "reason": "Version 1 had no theorem that the residual bound is attained, and its masking witness was arithmetic on constants. Reported in issues #151 and #172."
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+ "tools": {
+  "comparator": "leanprover/comparator@11443b99aa874875225c16b55eaa417442a2bb30 with the landrun argument fix of 9badaf4",
+  "nanoda": "ammkrn/nanoda_lib@7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+ },
+ "files": {
+  "SOLUTION.lean": "21500cfb7a71c3cfadd8d11f3f4305aebe95c5f9be0bc5eac104e302b37c78d7",
+  "CHALLENGE.lean": "001e400ec3647ea74e52bbd7a8d76aa159e0c56839fd14f90829cf04813983f0",
+  "CLAIM_MAP.json": "df5a97f5bcb044c87596c0373efb944a08dfe132608fd8b706cfd159a7b453d2"
+ },
+ "theorems": [
+  "Viridis.GaianSystems.AlignmentConeV2.positive_projection",
+  "Viridis.GaianSystems.AlignmentConeV2.residual_budget",
+  "Viridis.GaianSystems.AlignmentConeV2.align_anti",
+  "Viridis.GaianSystems.AlignmentConeV2.alignment_floor",
+  "Viridis.GaianSystems.AlignmentConeV2.sharpness_and_cancellation",
+  "Viridis.GaianSystems.AlignmentConeV2.boundary_witnesses",
+  "Viridis.GaianSystems.AlignmentConeV2.magnitude_masking",
+  "Viridis.GaianSystems.AlignmentConeV2.weighting_reversal"
+ ],
+ "permitted_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "outside_review": false,
+ "scope": "The listed Lean theorems are proved from the stated definitions with the permitted axioms. This does not show that the statements say what the paper says, that anyone outside the project reviewed them, that the result is new, or that the model describes any real system.",
+ "checks": {
+  "nanoda_kernel_accepted": true,
+  "lean_kernel_accepted": true,
+  "statements_and_axioms_accepted": true,
+  "negative_control_rejected": true
+ }
+}

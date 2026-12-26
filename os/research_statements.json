@@ -72,7 +72,7 @@
       "service": "GHG inventory accounting (Scope 1, 2 and 3)",
       "buyer_decision": "What an organisation reports as its total emissions and its Scope 1, 2 and 3 totals from its activity data, and whether those totals reconcile and convert units consistently.",
       "proven": "For any activities with real amounts and factors, the total (sum of amount times factor) equals the sum of its Scope 1, 2 and 3 totals, adds over disjoint sets of activities, scales by u when every factor is scaled by u, is nonnegative when amounts and factors are, and does not fall when factors rise if amounts are nonnegative.",
-      "assumed": "Each activity's emissions are its amount times a factor that does not depend on the amount; the amounts, factors and scope labels supplied are the real ones and each activity is listed once. This premise is untested.",
+      "assumed": "Each activity's emissions are its amount times a factor that does not depend on the amount; the amounts, factors and scope labels supplied are the real ones and each activity is listed once. The fixed-factor premise narrowly failed one pre-registered test (viridis-research runs/2026-12-21_P12, claim P12.C2): at the typical unit among 54 Indiana power units in 2020, 10% more electricity came with about 9% more CO2. The arithmetic itself does not rest on that premise and still holds.",
       "reason": "A new callable kernel for the arithmetic core of a GHG inventory; no live kernel covers it (class A).",
       "run_dir": "runs/2026-12-08_P10",
       "doi": "10.5281/zenodo.25178581",
@@ -89,6 +89,42 @@
             "id": "M-LinearEmissionFactor",
             "kind": "modelling",
             "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+          }
+        ],
+        "promote": false
+      }
+    },
+    {
+      "statement": "P11.BudykoFu",
+      "class": "A",
+      "status": "LIVE",
+      "function_id": "budyko-fu-evaporative-fraction",
+      "strengthens": null,
+      "service": "Long-term catchment water yield screen (Fu's Budyko curve)",
+      "buyer_decision": "What share of a catchment's long-term precipitation Fu's Budyko curve assigns to evaporation and what share is left as water yield, given its aridity index and Fu parameter, and whether a planning figure for evaporation stays within the supply limit (at most the precipitation) and the energy limit (at most the potential evaporation).",
+      "proven": "For every real aridity index phi >= 0 and parameter w >= 1, Fu's evaporative fraction 1 + phi - (1 + phi^w)^(1/w) is nonnegative, at most phi (energy limit) and at most 1 (supply limit); at w = 1 it is 0 for every phi >= 0.",
+      "assumed": "The catchment's long-term mean evaporative fraction follows Fu's curve at its aridity index with one catchment-specific w >= 1 that stays constant over the record, and the catchment is closed (no inter-basin transfer, groundwater flow past the gauge or abstraction), so that 1 minus the evaporative fraction is its long-term runoff share. Both premises are untested; the kernel does not estimate phi or w.",
+      "reason": "A new callable kernel for long-term evaporation and water-yield screening with Fu's Budyko curve; the live catchment-water-balance kernel checks a period water budget and does not cover it (class A).",
+      "run_dir": "runs/2026-12-20_P11",
+      "doi": "10.5281/zenodo.25473952",
+      "statement_sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d",
+      "decided_at": "2026-12-21T08:19:07Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-21T08:19:09Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function budyko-fu-evaporative-fraction",
+      "epistemic": {
+        "status": "CONDITIONALLY_PROVED",
+        "premises": [
+          {
+            "id": "E-FuCurve",
+            "kind": "empirical",
+            "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record."
+          },
+          {
+            "id": "M-ClosedCatchment",
+            "kind": "physical",
+            "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
           }
         ],
         "promote": false
@@ -120,6 +156,83 @@
             "id": "M-ClosedCatchment",
             "kind": "physical",
             "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+          }
+        ],
+        "promote": false
+      }
+    },
+    {
+      "statement": "P12.StoichiometricCeiling",
+      "class": "A",
+      "status": "LIVE",
+      "function_id": "nitrogen-carbon-ceiling",
+      "strengthens": null,
+      "service": "Nitrogen-limited carbon gain screening (stoichiometric ceiling)",
+      "buyer_decision": "Whether adding nitrogen to a stand (fertiliser, nitrogen-fixing interplanting) can raise its carbon gain at all, and the most extra carbon a given nitrogen addition could buy before the other limits on growth take over.",
+      "proven": "For a C:N ratio r > 0, nitrogen N >= 0, carbon potential Cpot >= 0 and added nitrogen d >= 0, with carbon gain defined as min(Cpot, r * N): the gain is at most r * N and at most Cpot; adding d raises it by between 0 and r * d; if r * (N + d) <= Cpot it rises by exactly r * d; and if Cpot <= r * N it does not rise at all.",
+      "assumed": "New biomass is built at a fixed C:N ratio that does not change with nitrogen supply, and carbon gain is the sharp minimum of r times nitrogen and the carbon potential set by the other limits, with no co-limitation. Both premises are untested, and the ratio, nitrogen and carbon potential supplied are taken as the real ones.",
+      "reason": "A new callable kernel for the nitrogen ceiling on carbon gain and the marginal carbon from added nitrogen; no live kernel covers it (class A).",
+      "run_dir": "runs/2026-12-12_P12",
+      "doi": "10.5281/zenodo.25178675",
+      "statement_sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
+      "decided_at": "2026-12-20T08:07:54Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-20T08:07:56Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function nitrogen-carbon-ceiling",
+      "epistemic": {
+        "status": "CONDITIONALLY_PROVED",
+        "premises": [
+          {
+            "id": "M-FixedCN",
+            "kind": "empirical",
+            "text": "New biomass in a stand is built at a carbon-to-nitrogen ratio r that does not change when the stand's nitrogen supply changes."
+          },
+          {
+            "id": "M-LiebigMin",
+            "kind": "modelling",
+            "text": "A stand's carbon gain equals the minimum of r times available nitrogen and a carbon potential set by the other limits, so it rises one-for-one (times r) with nitrogen until a sharp kink and is flat beyond it, with no co-limitation."
+          }
+        ],
+        "promote": false
+      }
+    },
+    {
+      "statement": "P13.CommonsDilemma",
+      "class": "A",
+      "status": "LIVE",
+      "function_id": "commons-dilemma-free-riding",
+      "strengthens": null,
+      "service": "Shared-pool co-op free-rider screen (linear public-goods game)",
+      "buyer_decision": "For a proposed shared-land or carbon co-op pool with a given number of members, endowment, pool multiplier and contribution profile, what each member gets, how much each member would gain by contributing nothing while the others stay put, what each unit contributed costs its contributor, and how much more each member gets when everyone contributes fully than when nobody does: that is, whether voluntary contribution alone leaves a free-rider incentive the design has to address.",
+      "proven": "For every n >= 2 members, multiplier 1 < r < n and endowment e > 0, with payoff_i = e - x_i + (r/n) * sum x_j: raising one member's contribution by d >= 0 from a feasible profile, others fixed, lowers that member's payoff by exactly d * (1 - r/n); a member contributing x_i > 0 strictly gains by dropping to 0; everyone contributing e gives each member r * e, nobody contributing gives each e, and e < r * e.",
+      "assumed": "Members' material returns follow the linear pooled-return payoff with a constant multiplier and no diminishing returns or threshold; in the real co-op the private return per unit r/n is below one while the group return r exceeds one; and members choose once, for their own material payoff, without repeated play, communication, norms or sanctions. All three premises are untested; the kernel does not estimate r, e or any member's behaviour.",
+      "reason": "A new callable kernel that screens a shared-pool co-op design for the free-rider incentive of the linear public-goods game; no live kernel computes public-goods payoffs or the per-unit private loss (class A).",
+      "run_dir": "runs/2026-12-14_P13",
+      "doi": "10.5281/zenodo.25473671",
+      "statement_sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a",
+      "decided_at": "2026-12-22T02:15:08Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-22T02:15:11Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function commons-dilemma-free-riding",
+      "epistemic": {
+        "status": "CONDITIONALLY_PROVED",
+        "premises": [
+          {
+            "id": "M-LinearPooledReturn",
+            "kind": "modelling",
+            "text": "A co-op member's material return is their endowment minus their contribution plus an equal share r/n of the pooled contributions, multiplied by a constant r, with no diminishing returns or threshold in the pool."
+          },
+          {
+            "id": "M-MPCRBelowOne",
+            "kind": "empirical",
+            "text": "In real shared-land or carbon co-ops, the private return to a member from one unit contributed (r/n) is below one, while the group return r exceeds one."
+          },
+          {
+            "id": "M-OneShotSelfInterest",
+            "kind": "modelling",
+            "text": "Members choose contributions once, to maximise their own material payoff, without repeated interaction, communication, norms or sanctions changing their incentives."
           }
         ],
         "promote": false
@@ -160,6 +273,26 @@
       "doi": "10.5281/zenodo.23899738",
       "statement_sha256": "a5a6e8c63205b865da0df0c302f1926b48d1874ce1310053da6c1ae3104ffded",
       "decided_at": "2026-11-17T12:24:38Z",
+      "decided_by": "auto-intake",
+      "live_at": null,
+      "rolled_back_at": null,
+      "rollback": null
+    },
+    {
+      "statement": "P2.DecisionInformationCapacity",
+      "class": "RECERT",
+      "status": "DECLINED",
+      "function_id": null,
+      "strengthens": null,
+      "service": null,
+      "buyer_decision": null,
+      "proven": null,
+      "assumed": null,
+      "reason": "Re-proves the conditional Intelligence Bound (intelligence_bound and its three parts from P0_IntelligenceBound_COMPILED) that already backs the live decision-information-capacity kernel, so it is a re-certification, not a new service.",
+      "run_dir": "runs/2026-12-13_P2",
+      "doi": "10.5281/zenodo.25213629",
+      "statement_sha256": "6cacf42553cfce79999becc6a7a15f64ef9171da65aada4a5385f7e18336e377",
+      "decided_at": "2026-12-23T08:08:42Z",
       "decided_by": "auto-intake",
       "live_at": null,
       "rolled_back_at": null,
@@ -220,6 +353,26 @@
       "doi": "10.5281/zenodo.24456138",
       "statement_sha256": "a966ef3b1e3bb10cb9336686d71ec5c8b85c442fc1a21e6d3c2a13c7b6622179",
       "decided_at": "2026-11-24T01:55:29Z",
+      "decided_by": "auto-intake",
+      "live_at": null,
+      "rolled_back_at": null,
+      "rollback": null
+    },
+    {
+      "statement": "P27.BitBudget",
+      "class": "C",
+      "status": "DECLINED",
+      "function_id": null,
+      "strengthens": null,
+      "service": null,
+      "buyer_decision": null,
+      "proven": null,
+      "assumed": null,
+      "reason": "It proves only that n*eps <= E gives n <= E/eps for a bit-erasure energy floor eps, which is real-division arithmetic about computing with no conservation buyer decision in any family.",
+      "run_dir": "runs/2026-12-15_P27",
+      "doi": "10.5281/zenodo.25473701",
+      "statement_sha256": "1573000790b8f535bc36eaa280d9fce5d5ada57f7c402c2c9e128f8fb9e3952e",
+      "decided_at": "2026-12-25T08:01:54Z",
       "decided_by": "auto-intake",
       "live_at": null,
       "rolled_back_at": null,

@@ -142,8 +142,10 @@ def build() -> tuple[dict, dict[Path, str]]:
         }
         configs[run_dir / "comparator.config.json"] = json.dumps(config, indent=2, ensure_ascii=False) + "\n"
 
+        v2 = CERT_DIR / "v2" / run_dir.name / "CERTIFICATE.json"
         runs.append({
             "run": run_dir.name,
+            **({"superseded_by": str(v2.parent.relative_to(ROOT))} if v2.exists() else {}),
             "certificate_status": cert.get("status"),
             "certificate_standard": cert.get("standard"),
             "verification_standard": cert.get("verification_standard"),

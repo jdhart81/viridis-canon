@@ -70,7 +70,7 @@ In every sample and subset, water and non-burnable ground are at or below 1 at t
   - roads built later along old fire lines.
 
   The pilot's era split and this region's before-2010 subset show no sign that later roads inflate the effect, but they cannot rule it out.
-- **One reading** is that roads act mainly through suppression access. P1C found no compartment-size effect in lightning-caused fires, and in the Flathead simulations roads did not help as passive walls at fixed corridor area. It is a hypothesis that the next test should separate, for example by comparing human-caused with lightning-caused fires, and road edges with and without crew access.
+- **One reading** is that roads act mainly through suppression access. P1C found no clear compartment-size effect in lightning-caused fires (but did not show that they differ from human-caused fires; corrected 2026-12-25), and in the Flathead simulations roads did not help as passive walls at fixed corridor area. It is a hypothesis that the next test should separate, for example by comparing human-caused with lightning-caused fires, and road edges with and without crew access.
 
 ## Files
 

@@ -1,24 +1,23 @@
 # Run-133 outside findings
 
-Outside readers found two places where a certified Run-133 theorem took as a
-hypothesis a step that the paper, *The Corridor Overlap Duality Certificate*
-([10.5281/zenodo.22665525](https://doi.org/10.5281/zenodo.22665525)), derives.
-Both are confirmed and recorded in the [bounty ledger](../../BOUNTY.md#ledger).
-The repairs go into the Run-133 re-certification tracked in
-[#194](https://github.com/jdhart81/viridis-canon/issues/194); until that lands,
-the certified files and `COMPARATOR_SUMMARY.md` in this folder are unchanged.
+Outside readers found places where a certified Run-133 theorem took as a hypothesis a step that the
+paper, *The Corridor Overlap Duality Certificate*
+([10.5281/zenodo.22665525](https://doi.org/10.5281/zenodo.22665525)), derives, or left out part of a
+claim. All are confirmed and repaired in the [version 2 certificate](../../certificates/v2/Run-133/),
+issued on 25 December 2026 ([#194](https://github.com/jdhart81/viridis-canon/issues/194)). The version 1 certificate,
+`ViridisRun133.lean` and `COMPARATOR_SUMMARY.md` are unchanged.
 
-| Claim | Theorem | Finding | Credit |
-|---|---|---|---|
-| C1 | `synchrony_dividend_identity` | Misstated: takes the finite-path factorization as an input (`ProductFactorization`) that the paper derives. Repair: `finite_path_factorization` via `Finset.prod_union_inter`. | @BeakDo, reporter and repair ([#152](https://github.com/jdhart81/viridis-canon/issues/152)); @tim777z, integration ([#167](https://github.com/jdhart81/viridis-canon/pull/167)) |
-| C5 | `additive_shared_cost_saving` | Trivial: the hypothesis `costA + costB = costUnion + costShared` is the conclusion rearranged, so the theorem holds for any four reals and says nothing about edges or paths. Paper Proposition 2's content is inclusion–exclusion for finite sums. Repair: state C5 over `Finset` sums of edge costs and derive it from `Finset.sum_union_inter`. | whhhh1500 ([#158](https://github.com/jdhart81/viridis-canon/issues/158)) |
+| Claim | Version 1 theorem | Finding | Version 2 | Credit |
+|---|---|---|---|---|
+| C1 | `synchrony_dividend_identity` | Took the finite-path factorization as an input. | `path_product_factorization` | @BeakDo, report and repair ([#152](https://github.com/jdhart81/viridis-canon/issues/152)); @tim777z, integration ([#167](https://github.com/jdhart81/viridis-canon/pull/167)) |
+| C5 | `additive_shared_cost_saving` | The hypothesis was the conclusion rearranged. | `additive_cost_dividend` | @whhhh1500 ([#158](https://github.com/jdhart81/viridis-canon/issues/158)) |
+| C4 | `overlap_tradeoff_nonnegative`, `overlap_tradeoff_strict` | Left out disjoint paths. | `tradeoff_sign` | @fit11-agent ([#178](https://github.com/jdhart81/viridis-canon/issues/178)) |
+| C6 | `corridor_overlap_nonvacuous` | Left out the 1/16 value. | `worked_witness` | @fit11-agent ([#178](https://github.com/jdhart81/viridis-canon/issues/178)) |
 
-## For the next version of the paper
+While preparing version 2 we found two more gaps. Eq. 7 (the covariance) had no theorem; it is now
+`success_covariance`. And the probabilities in Eqs. 2 to 6 were real numbers with no probability
+model behind them; they are now probabilities of events in a model of independent edges
+(`path_reliability`, `design_probabilities`, `corridor_overlap_duality`).
 
-The next Zenodo version of 10.5281/zenodo.22665525 acknowledges both findings by
-name: BeakDo (C1, with integration by tim777z) and whhhh1500 (C5). It should
-also restate C1 and C5 in the repaired form, or label them as assumed identities
-if the re-certification has not landed by then.
-
-This note records findings and credit. It does not change what the existing
-certificate establishes; see [`certificates/README.md`](../../certificates/README.md).
+The paper's statements are correct as printed, so its text does not change. Its Zenodo page credits
+the reporters and links the repairs. No one outside the project has reviewed version 2.

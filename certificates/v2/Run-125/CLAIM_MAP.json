@@ -1,0 +1,167 @@
+{
+ "certificate_id": "Run-125-SymbioticBandwidth-v2",
+ "paper_doi": "10.5281/zenodo.21971052",
+ "supersedes_reason": "Two of version 1's witnesses dropped a conclusion of the theorem they tested. Reported in issue #160. Version 1 also had no theorem for the strong-channel limit or the two negative controls.",
+ "credit": [
+  {
+   "who": "Agwstin",
+   "for": "witness report",
+   "issue": 160
+  }
+ ],
+ "claims": [
+  {
+   "id": "MODEL",
+   "claim": "The norm is the Euclidean one, the gain is a cost ratio, and mean cost is the average over a finite set of tasks.",
+   "paper": "Section 2 and Eqs. 4, 8, 9",
+   "theorems": [
+    "sqNorm_eq_euclideanNorm_sq",
+    "gain_eq_cost_ratio",
+    "mean_quadratic_eq_trace",
+    "meanCostTau_eq",
+    "ensemble_mean_cost"
+   ],
+   "note": "Not in the version 1 claim inventory."
+  },
+  {
+   "id": "C1",
+   "claim": "For an orthogonal projector P and k >= 0, the inverse of I + kP is I - kP/(1+k).",
+   "paper": "Eq. 5",
+   "theorems": [
+    "shared_channel_inverse",
+    "mobility_mul_inv_candidate",
+    "inv_mobility",
+    "witness_shared_channel_inverse"
+   ]
+  },
+  {
+   "id": "C2",
+   "claim": "Directional gain lies between 1 and 1 + k, with the ends reached in the kernel and the range of P.",
+   "paper": "Theorem 1",
+   "theorems": [
+    "directional_gain_bounds",
+    "witness_directional_gain_aligned",
+    "witness_directional_gain_orthogonal"
+   ]
+  },
+  {
+   "id": "C3",
+   "claim": "If the rank is below m, some unit direction gains nothing.",
+   "paper": "Theorem 2",
+   "theorems": [
+    "rank_deficient_unit_gain",
+    "witness_rank_deficient_unit_gain"
+   ]
+  },
+  {
+   "id": "C4",
+   "claim": "Under the dissipation budget, a rank-deficient channel leaves the worst-case deadline unchanged.",
+   "paper": "Theorem 2",
+   "theorems": [
+    "worstcase_deadline",
+    "witness_worstcase_deadline",
+    "deadline_witness"
+   ]
+  },
+  {
+   "id": "C5",
+   "claim": "The rank-r projector with least expected cost spans a top-r eigenspace of the task second moment.",
+   "paper": "Theorem 3",
+   "theorems": [
+    "top_subspace_mean_cost",
+    "top_subspace_mean_cost_of_isSymm",
+    "witness_top_subspace_mean_cost",
+    "mean_cost_witness"
+   ]
+  },
+  {
+   "id": "C6",
+   "claim": "For isotropic tasks every rank-r projector captures r/m, with the stated mean cost.",
+   "paper": "Eq. 10 and the text after it",
+   "theorems": [
+    "isotropic_rank_fraction",
+    "witness_isotropic_rank_fraction",
+    "isotropic_strong_channel_limit"
+   ]
+  },
+  {
+   "id": "CONTROLS",
+   "claim": "A full-rank channel leaves no direction behind, and a channel that removes mobility raises cost.",
+   "paper": "Negative controls",
+   "theorems": [
+    "full_rank_control",
+    "negative_channel_control"
+   ],
+   "note": "Not in the version 1 claim inventory."
+  },
+  {
+   "id": "C7",
+   "claim": "The preregistered gate completed 18 of 18 checks.",
+   "paper": "Verification",
+   "theorems": [],
+   "note": "Numerical evidence. Not a Lean claim."
+  },
+  {
+   "id": "C8",
+   "claim": "Earlier work treats thermodynamic speed limits for co-evolving and partly controlled systems.",
+   "paper": "Related work",
+   "theorems": [],
+   "note": "Cited literature. Not a Lean claim."
+  },
+  {
+   "id": "C9",
+   "claim": "An audit service could create buyer value.",
+   "paper": "Internal",
+   "theorems": [],
+   "note": "Not a Lean claim, and not established."
+  },
+  {
+   "id": "C10",
+   "claim": "Novelty and significance are unassessed.",
+   "paper": "Limitations",
+   "theorems": [],
+   "note": "Not a Lean claim."
+  }
+ ],
+ "supporting": [
+  "one_add_kappa_pos",
+  "one_add_kappa_ne_zero",
+  "sqNorm_nonneg",
+  "sqNorm_pos",
+  "sqNorm_smul",
+  "sqNorm_split",
+  "sqNorm_proj_le",
+  "proj_quadratic",
+  "capturedFraction_nonneg",
+  "capturedFraction_le_one",
+  "quadForm_inv",
+  "quadForm_inv_pos",
+  "trace_eq_rank_of_idem",
+  "exists_unit_mem_ker",
+  "sum_le_top_sum",
+  "diag_mem_Icc_of_symm_idem",
+  "mul_transpose_eq_one",
+  "isOrthProjector_conj",
+  "trace_conj",
+  "isOrthProjector_conj'",
+  "trace_conj'",
+  "trace_mul_conj",
+  "trace_mul_diagonal",
+  "topIndicator_symm",
+  "topIndicator_idem",
+  "trace_topIndicator",
+  "card_top_filter",
+  "submatrix_perm_orthogonal",
+  "spectral_permute",
+  "exists_sorted_spectral_decomposition",
+  "P₂_isOrthProjector",
+  "P₂_trace",
+  "P₂_rank",
+  "lam₂_antitone"
+ ],
+ "negative_control": {
+  "replace": "= 2.5 * baselineCost",
+  "with": "= 3.5 * baselineCost",
+  "theorem": "negative_channel_control"
+ }
+}

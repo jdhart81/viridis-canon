@@ -2,7 +2,7 @@
  "schema": "viridis-formalization/1",
  "toolchain": "leanprover/lean4:v4.28.0",
  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
- "result_count": 53,
+ "result_count": 56,
  "results": [
   {
    "id": "afforestation",
@@ -144,6 +144,40 @@
    }
   },
   {
+   "id": "budyko-fu-evaporative-fraction",
+   "title": "Fu's Budyko curve: long-term evaporative fraction and its supply and energy limits",
+   "summary": "Evaluates Fu's form of the Budyko curve at a catchment's aridity index and Fu parameter, giving the long-term evaporative fraction E/P, its complement 1 - E/P, and the Budyko limit min(1, aridity index) that the fraction never exceeds.",
+   "kind": "decision_kernel",
+   "tier": "admitted",
+   "state": "READY",
+   "paper": "https://doi.org/10.5281/zenodo.25473952",
+   "manifest": "research/budyko-fu-evaporative-fraction/function.json",
+   "empirical_validation": "NOT_VALIDATED",
+   "lean": {
+    "module": "ViridisStatements.P11.BudykoFu",
+    "theorems": [
+     "main"
+    ],
+    "sources": [
+     {
+      "path": "research/budyko-fu-evaporative-fraction/lean/Statement.lean.txt",
+      "sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d"
+     },
+     {
+      "path": "research/budyko-fu-evaporative-fraction/lean/Proof.lean.txt",
+      "sha256": "f616a1d2ca3389f870e449d3c233057c5ff8d6dfd573d03785bd34a273377b4e"
+     }
+    ]
+   },
+   "verification": {
+    "provider": "VIRIDIS_ENGINE_LEAN",
+    "receipt": "jdhart81/viridis-research runs/2026-12-20_P11 P11.BudykoFu (statement 3713c5ac3642, candidate f616a1d2ca33)",
+    "certificate": null,
+    "depth": null,
+    "claim_inventory": null
+   }
+  },
+  {
    "id": "carbon-continuity",
    "title": "Carbon Continuity — wildfire recovery threshold diagnostic",
    "summary": "Estimates whether a forest carbon stock can recover after wildfire on its own, or whether recovery needs help, from four retention and regrowth coefficients.",
@@ -223,23 +257,24 @@
    "manifest": "series/CAST/function.json",
    "empirical_validation": "NOT_VALIDATED",
    "lean": {
-    "module": "Viridis.Run120",
+    "module": "Viridis.Run120V2",
     "theorems": [
-     "conjunctive_chain_weakest_first"
+     "conjunctive_chain_weakest_first",
+     "conjunctive_chain_weakest_first_budget"
     ],
     "sources": [
      {
-      "path": "series/CAST/ViridisRun120.lean",
-      "sha256": "4b574148b3c4854ac85d0594915a536aa1cc372414c682a726b6ff60824b7c58"
+      "path": "certificates/v2/Run-120/SOLUTION.lean",
+      "sha256": "184f2d94d7ffd25705c894053c3bd5ae5fea3f5fd3918da9c07413ce7589a141"
      }
     ]
    },
    "verification": {
-    "provider": "COMPARATOR_CLOUD",
-    "receipt": "Run-120-PaperFormalizationProof-Comparator-attempt-4-alignment-upgrade",
-    "certificate": "certificates/Run-120",
+    "provider": "COMPARATOR_PUBLIC_CI",
+    "receipt": "Run-120-ConjunctiveAuditStewardship-v2",
+    "certificate": "certificates/v2/Run-120",
     "depth": "substantial",
-    "claim_inventory": "certificates/Run-120/SEALED_CLAIM_INVENTORY.json"
+    "claim_inventory": "certificates/v2/Run-120/CLAIM_MAP.json"
    }
   },
   {
@@ -279,7 +314,7 @@
   {
    "id": "codc-synchrony-dividend-identity",
    "title": "The Corridor Overlap Duality Certificate: An exact synchrony-diversification tradeoff for two shared habitat paths",
-   "summary": "For two finite fixed paths under independent physical-edge survival, Q_A Q_B equals Q_union Q_intersection.",
+   "summary": "For two finite fixed paths whose edges survive independently, sharing edges raises the probability that both paths survive, and lowers the probability that at least one does, by the same Q_union (1 - Q_intersection).",
    "kind": "theorem_function",
    "tier": "reference",
    "state": "READY",
@@ -287,23 +322,58 @@
    "manifest": "series/CODC/function.json",
    "empirical_validation": "NOT_VALIDATED",
    "lean": {
-    "module": "Viridis.HDFM.CorridorOverlapDuality",
+    "module": "Viridis.HDFM.CorridorOverlapDualityV2",
     "theorems": [
-     "synchrony_dividend_identity"
+     "path_product_factorization",
+     "corridor_overlap_duality"
     ],
     "sources": [
      {
-      "path": "series/CODC/ViridisRun133.lean",
-      "sha256": "153531dbead8ae7e94e1bb5a98ceb73f6aed50d75498e70919500029a7e2d2aa"
+      "path": "certificates/v2/Run-133/SOLUTION.lean",
+      "sha256": "7425c15f00dbe0a909980679a695e2a239ebf87feb91d158f7b8bd15cf31efeb"
      }
     ]
    },
    "verification": {
-    "provider": "COMPARATOR_CLOUD",
-    "receipt": "Run-133-CorridorOverlapDuality-Comparator-attempt-1",
-    "certificate": "certificates/Run-133",
+    "provider": "COMPARATOR_PUBLIC_CI",
+    "receipt": "Run-133-CorridorOverlapDuality-v2",
+    "certificate": "certificates/v2/Run-133",
     "depth": "elementary",
-    "claim_inventory": "certificates/Run-133/SEALED_CLAIM_INVENTORY.json"
+    "claim_inventory": "certificates/v2/Run-133/CLAIM_MAP.json"
+   }
+  },
+  {
+   "id": "commons-dilemma-free-riding",
+   "title": "Commons dilemma: free-rider gain and cooperation gain in a linear shared pool",
+   "summary": "Evaluates the linear public-goods game for a shared pool: each member's payoff for a given contribution profile, the payoff after dropping their own contribution to 0 or raising it to the full endowment, the per-unit private loss 1 - r/n of contributing, and the payoffs when everyone or nobody contributes.",
+   "kind": "decision_kernel",
+   "tier": "admitted",
+   "state": "READY",
+   "paper": "https://doi.org/10.5281/zenodo.25473671",
+   "manifest": "research/commons-dilemma-free-riding/function.json",
+   "empirical_validation": "NOT_VALIDATED",
+   "lean": {
+    "module": "ViridisStatements.P13.CommonsDilemma",
+    "theorems": [
+     "main"
+    ],
+    "sources": [
+     {
+      "path": "research/commons-dilemma-free-riding/lean/Statement.lean.txt",
+      "sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a"
+     },
+     {
+      "path": "research/commons-dilemma-free-riding/lean/Proof.lean.txt",
+      "sha256": "f8b87a0b6cbcef9cb9d889116d9ea36092109170b99fd3f29e4c3755b75d33d3"
+     }
+    ]
+   },
+   "verification": {
+    "provider": "VIRIDIS_ENGINE_LEAN",
+    "receipt": "jdhart81/viridis-research runs/2026-12-14_P13 P13.CommonsDilemma (statement b699668e53a0, candidate f8b87a0b6cbc)",
+    "certificate": null,
+    "depth": null,
+    "claim_inventory": null
    }
   },
   {
@@ -542,23 +612,23 @@
    "manifest": "series/GACC/function.json",
    "empirical_validation": "NOT_VALIDATED",
    "lean": {
-    "module": "Viridis.GaianSystems.AlignmentCone",
+    "module": "Viridis.GaianSystems.AlignmentConeV2",
     "theorems": [
-     "aggregate_residual_bound"
+     "residual_budget"
     ],
     "sources": [
      {
-      "path": "series/GACC/ViridisRun138.lean",
-      "sha256": "1830f9cf99db8a26fb394dcdd5d343c866803495856f70258680ec9977ed4a73"
+      "path": "certificates/v2/Run-138/SOLUTION.lean",
+      "sha256": "21500cfb7a71c3cfadd8d11f3f4305aebe95c5f9be0bc5eac104e302b37c78d7"
      }
     ]
    },
    "verification": {
-    "provider": "COMPARATOR_CLOUD",
-    "receipt": "Run-138-GaianAlignmentCone-Comparator-attempt-1",
-    "certificate": "certificates/Run-138",
+    "provider": "COMPARATOR_PUBLIC_CI",
+    "receipt": "Run-138-GaianAlignmentCone-v2",
+    "certificate": "certificates/v2/Run-138",
     "depth": "elementary",
-    "claim_inventory": "certificates/Run-138/SEALED_CLAIM_INVENTORY.json"
+    "claim_inventory": "certificates/v2/Run-138/CLAIM_MAP.json"
    }
   },
   {
@@ -657,7 +727,7 @@
   {
    "id": "ghg-inventory-scope-partition",
    "title": "GHG inventory: scope totals that add up to the total",
-   "summary": "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total is always nonnegative and monotone in the factors.",
+   "summary": "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total must be nonnegative and when it cannot fall as the factors rise. It assumes one fixed emission factor per activity, and that assumption narrowly failed one test: at the typical unit among 54 Indiana power units in 2020, 10% more electricity came with about 9% more CO2. The arithmetic still holds.",
    "kind": "decision_kernel",
    "tier": "admitted",
    "state": "READY",
@@ -725,7 +795,7 @@
   {
    "id": "hcf-kl-chain-rule-habitable-partition",
    "title": "A Free-Energy Floor for Habitable-State Concentration: A Coarse-Grained Relative-Entropy Audit for Gaian Models",
-   "summary": "KL decomposes exactly into the binary H versus H-complement divergence plus two conditional divergences.",
+   "summary": "For two finite distributions, KL divergence decomposes exactly into the binary H versus H-complement divergence plus two weighted conditional divergences.",
    "kind": "theorem_function",
    "tier": "reference",
    "state": "READY",
@@ -733,23 +803,23 @@
    "manifest": "series/HCF/function.json",
    "empirical_validation": "NOT_VALIDATED",
    "lean": {
-    "module": "Viridis.Run123",
+    "module": "Viridis.Run123V2",
     "theorems": [
-     "kl_chain_rule_habitable_partition"
+     "partition_chain_rule"
     ],
     "sources": [
      {
-      "path": "series/HCF/ViridisRun123.lean",
-      "sha256": "3d63f48e2b90ecbfe02b3a1b0e2e2df9630fd6db8fe2306f5d1e663976cb438d"
+      "path": "certificates/v2/Run-123/SOLUTION.lean",
+      "sha256": "1c051de08f12b70e5a2446098df9abb151aab789321b4524fd45f7b33052dbf3"
      }
     ]
    },
    "verification": {
-    "provider": "COMPARATOR_CLOUD",
-    "receipt": "Run-123-HabitableConcentrationFloor-Comparator-attempt-4-alignment-upgrade",
-    "certificate": "certificates/Run-123",
+    "provider": "COMPARATOR_PUBLIC_CI",
+    "receipt": "Run-123-HabitableConcentrationFloor-v2",
+    "certificate": "certificates/v2/Run-123",
     "depth": "elementary",
-    "claim_inventory": "certificates/Run-123/SEALED_CLAIM_INVENTORY.json"
+    "claim_inventory": "certificates/v2/Run-123/CLAIM_MAP.json"
    }
   },
   {
@@ -831,23 +901,23 @@
    "manifest": "series/ISB/function.json",
    "empirical_validation": "NOT_VALIDATED",
    "lean": {
-    "module": "Viridis.Run121",
+    "module": "Viridis.Run121V2",
     "theorems": [
      "information_symbiosis_chain_rule"
     ],
     "sources": [
      {
-      "path": "series/ISB/ViridisRun121.lean",
-      "sha256": "6d90c74247be843e629ce558b5863516f7eeba49ff8bb2f11efad02ac4463eb3"
+      "path": "certificates/v2/Run-121/SOLUTION.lean",
+      "sha256": "682ee06e2dd7cf21bf3d8afa8889f9fe836ecb04b778cfb7635ad95f9b3b1be7"
      }
     ]
    },
    "verification": {
-    "provider": "COMPARATOR_CLOUD",
-    "receipt": "Run-121-PaperFormalizationProof-Comparator-attempt-1-alignment-upgrade",
-    "certificate": "certificates/Run-121",
+    "provider": "COMPARATOR_PUBLIC_CI",
+    "receipt": "Run-121-InformationSymbiosisBalance-v2",
+    "certificate": "certificates/v2/Run-121",
     "depth": "substantial",
-    "claim_inventory": "certificates/Run-121/SEALED_CLAIM_INVENTORY.json"
+    "claim_inventory": "certificates/v2/Run-121/CLAIM_MAP.json"
    }
   },
   {
@@ -1039,6 +1109,40 @@
    "verification": {
     "provider": "CANON_CI_SPINE_BUILD",
     "receipt": null,
+    "certificate": null,
+    "depth": null,
+    "claim_inventory": null
+   }
+  },
+  {
+   "id": "nitrogen-carbon-ceiling",
+   "title": "Nitrogen ceiling on carbon gain: the most carbon added nitrogen can buy",
+   "summary": "Computes a stand's carbon gain as the smaller of its carbon potential and C:N ratio times available nitrogen, the gain after adding nitrogen, the extra carbon and its proven ceiling r times the added nitrogen, and says whether the stand is nitrogen-limited (every added unit carries r units of carbon) or saturated (added nitrogen gives nothing).",
+   "kind": "decision_kernel",
+   "tier": "admitted",
+   "state": "READY",
+   "paper": "https://doi.org/10.5281/zenodo.25178675",
+   "manifest": "research/nitrogen-carbon-ceiling/function.json",
+   "empirical_validation": "NOT_VALIDATED",
+   "lean": {
+    "module": "ViridisStatements.P12.StoichiometricCeiling",
+    "theorems": [
+     "main"
+    ],
+    "sources": [
+     {
+      "path": "research/nitrogen-carbon-ceiling/lean/Statement.lean.txt",
+      "sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197"
+     },
+     {
+      "path": "research/nitrogen-carbon-ceiling/lean/Proof.lean.txt",
+      "sha256": "f1c20b7fbeb6e8bff9497066051bc6a037d747f50373299251158fcbe385ba0d"
+     }
+    ]
+   },
+   "verification": {
+    "provider": "VIRIDIS_ENGINE_LEAN",
+    "receipt": "jdhart81/viridis-research runs/2026-12-12_P12 P12.StoichiometricCeiling (statement 9568fea86f08, candidate f1c20b7fbeb6)",
     "certificate": null,
     "depth": null,
     "claim_inventory": null
@@ -1280,7 +1384,7 @@
   {
    "id": "sac-conjunctive-rate-upper-bound",
    "title": "The Symbiotic Accounting Certificate: Complementarity Does Not Create Thermodynamic Capacity",
-   "summary": "Any conjunctive task rate obeys R <= P/(epsilon sum_i w_i/d_i) under the frozen component and shared-budget inequalities.",
+   "summary": "If every component is needed, no split of the power budget supports a rate above P/(epsilon sum_i w_i/d_i), and one feasible split attains it.",
    "kind": "theorem_function",
    "tier": "reference",
    "state": "READY",
@@ -1288,23 +1392,24 @@
    "manifest": "series/SAC/function.json",
    "empirical_validation": "NOT_VALIDATED",
    "lean": {
-    "module": "Viridis.IntelligenceBound.SymbioticAccounting",
+    "module": "Viridis.IntelligenceBound.SymbioticAccountingV2",
     "theorems": [
-     "conjunctive_rate_upper_bound"
+     "conjunctive_rate_ceiling",
+     "attainment"
     ],
     "sources": [
      {
-      "path": "series/SAC/ViridisRun137.lean",
-      "sha256": "afe2ac826cb598d998a4e32baa19c17ffba3df7706b8dc0015d36c1ff5c65daa"
+      "path": "certificates/v2/Run-137/SOLUTION.lean",
+      "sha256": "09ce6cf6cac1a5453bca2c0515765aca8dacd0d948f7a75d254f580607f17268"
      }
     ]
    },
    "verification": {
-    "provider": "COMPARATOR_CLOUD",
-    "receipt": "Run-137-SymbioticAccountingCorrection-r1-Comparator-attempt-1",
-    "certificate": "certificates/Run-137",
+    "provider": "COMPARATOR_PUBLIC_CI",
+    "receipt": "Run-137-SymbioticAccounting-v2",
+    "certificate": "certificates/v2/Run-137",
     "depth": "elementary",
-    "claim_inventory": "certificates/Run-137/SEALED_CLAIM_INVENTORY.json"
+    "claim_inventory": "certificates/v2/Run-137/CLAIM_MAP.json"
    }
   },
   {
@@ -1441,23 +1546,23 @@
    "manifest": "series/SSC/function.json",
    "empirical_validation": "NOT_VALIDATED",
    "lean": {
-    "module": "Viridis.Applications.SufficientSanitization",
+    "module": "Viridis.Applications.SufficientSanitizationV2",
     "theorems": [
-     "relevance_chain_identity"
+     "relevance_accounting"
     ],
     "sources": [
      {
-      "path": "series/SSC/ViridisRun135.lean",
-      "sha256": "e95ad53230883a723f5e3f0cc1d744e329ff5a36e91635f7f67eaf3703d5b21c"
+      "path": "certificates/v2/Run-135/SOLUTION.lean",
+      "sha256": "18ac569e0ed674db7936a421277d0735c9d0322f3cd66e332a3ff38bacb1626e"
      }
     ]
    },
    "verification": {
-    "provider": "COMPARATOR_CLOUD",
-    "receipt": "Run-135-SufficientSanitization-Comparator-attempt-1",
-    "certificate": "certificates/Run-135",
+    "provider": "COMPARATOR_PUBLIC_CI",
+    "receipt": "Run-135-SufficientSanitization-v2",
+    "certificate": "certificates/v2/Run-135",
     "depth": "elementary",
-    "claim_inventory": "certificates/Run-135/SEALED_CLAIM_INVENTORY.json"
+    "claim_inventory": "certificates/v2/Run-135/CLAIM_MAP.json"
    }
   },
   {
@@ -1723,23 +1828,23 @@
    "manifest": "series/ZAB/function.json",
    "empirical_validation": "NOT_VALIDATED",
    "lean": {
-    "module": "Viridis.Run122.PaperFormalization",
+    "module": "Viridis.Run122V2",
     "theorems": [
      "uniform_zeno_schedule_maximizes_success"
     ],
     "sources": [
      {
-      "path": "series/ZAB/ViridisRun122.lean",
-      "sha256": "14ebbfa7c73f86cb2eccaf1c83e8e18a139d45a9f4c5d244e0aa03b56b24ac13"
+      "path": "certificates/v2/Run-122/SOLUTION.lean",
+      "sha256": "fa78ed700ab9fdebd27e111ffb346f6ab110375d8691cad1a1ad3de7a5575e83"
      }
     ]
    },
    "verification": {
-    "provider": "COMPARATOR_CLOUD",
-    "receipt": "Run-122-PaperFormalizationProof-Comparator-attempt-5-alignment-upgrade",
-    "certificate": "certificates/Run-122",
+    "provider": "COMPARATOR_PUBLIC_CI",
+    "receipt": "Run-122-ZenoAlignmentBudget-v2",
+    "certificate": "certificates/v2/Run-122",
     "depth": "substantial",
-    "claim_inventory": "certificates/Run-122/SEALED_CLAIM_INVENTORY.json"
+    "claim_inventory": "certificates/v2/Run-122/CLAIM_MAP.json"
    }
   }
  ]

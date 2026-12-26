@@ -4,7 +4,7 @@
   "id": "ssc-relevance-chain-identity",
   "kind": "theorem_function",
   "name": "The Sufficient Sanitization Certificate: Task Information, Data Minimization, and an Ideal Erasure Gap",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "summary": "For finite X,Y and deterministic S=f(X), I(Y;X)=I(Y;S)+I(Y;X|S).",
   "decision_family": null,
   "tier": "reference",
@@ -13,18 +13,18 @@
   "blocked": null,
   "doi": "10.5281/zenodo.22236775",
   "lean": {
-    "module": "Viridis.Applications.SufficientSanitization",
+    "module": "Viridis.Applications.SufficientSanitizationV2",
     "sources": [
       {
-        "path": "series/SSC/ViridisRun135.lean",
-        "sha256": "e95ad53230883a723f5e3f0cc1d744e329ff5a36e91635f7f67eaf3703d5b21c"
+        "path": "certificates/v2/Run-135/SOLUTION.lean",
+        "sha256": "18ac569e0ed674db7936a421277d0735c9d0322f3cd66e332a3ff38bacb1626e"
       }
     ],
     "theorems": [
-      "relevance_chain_identity"
+      "relevance_accounting"
     ],
-    "verification_provider": "COMPARATOR_CLOUD",
-    "verification_receipt_id": "Run-135-SufficientSanitization-Comparator-attempt-1"
+    "verification_provider": "COMPARATOR_PUBLIC_CI",
+    "verification_receipt_id": "Run-135-SufficientSanitization-v2"
   },
   "inputs": [],
   "outputs": [],
@@ -38,7 +38,7 @@
     "scaffolded_by": "tools/scaffold_function.py",
     "run_id": "Run-135",
     "theorem_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",
-    "certificate_sha256": "ea2f42c2d4022b7ad78b7778e41141375955020953ce467d1c98a30c3255553b",
+    "certificate_sha256": "3e3301f8ed8cd8b927e66e1de35f55f8a901f19e33ce21d85a67e206470f7872",
     "catalog_title": "Viridis Run135",
     "name_source": "2026-09-01.json#bundles/SSC/title",
     "summary_source": "PAPER_PACKAGE_MANIFEST.json#claim_inventory/C1",

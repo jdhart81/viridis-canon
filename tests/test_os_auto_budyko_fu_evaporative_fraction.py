@@ -59,6 +59,20 @@ class BudykoFuConformance(unittest.TestCase):
         self.assertEqual(prov["statement_sha256"], "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d")
         self.assertEqual(prov["candidate_sha256"], "f616a1d2ca3389f870e449d3c233057c5ff8d6dfd573d03785bd34a273377b4e")
 
+    def test_the_premise_tests_are_stated_wherever_users_read_the_kernel(self):
+        # runs/2026-12-25_P2 C2 and runs/2026-12-23_P13 C3 support the two premises; neither proves one.
+        manifest = json.loads((PACKAGE / "function.json").read_text(encoding="utf-8"))
+        intake = json.loads((PACKAGE / "intake.json").read_text(encoding="utf-8"))
+        ledger = json.loads((ROOT / "os" / "research_statements.json").read_text(encoding="utf-8"))
+        entry = next(e for e in ledger["entries"] if e["statement"] == "P11.BudykoFu")
+        self.assertEqual(entry["assumed"], intake["assumed"])
+        for text in (manifest["boundary"], entry["assumed"]):
+            for needle in ("runs/2026-12-25_P2", "runs/2026-12-23_P13", "670 US catchments", "2.08 predicted"):
+                self.assertIn(needle, text)
+            self.assertRegex(text, r"[Nn]ot proved|Neither is proved")
+            self.assertNotRegex(text, r"untested|not tested")
+        self.assertEqual(entry["epistemic"]["status"], "CONDITIONALLY_PROVED")
+
 
 if __name__ == "__main__":
     unittest.main()

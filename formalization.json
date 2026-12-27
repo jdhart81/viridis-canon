@@ -2,7 +2,7 @@
  "schema": "viridis-formalization/1",
  "toolchain": "leanprover/lean4:v4.28.0",
  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
- "result_count": 56,
+ "result_count": 58,
  "results": [
   {
    "id": "afforestation",
@@ -918,6 +918,74 @@
     "certificate": "certificates/v2/Run-121",
     "depth": "substantial",
     "claim_inventory": "certificates/v2/Run-121/CLAIM_MAP.json"
+   }
+  },
+  {
+   "id": "kind-separated-cover-ledger",
+   "title": "Kind-separated cover ledger: economic gain never covers an ecological shortfall",
+   "summary": "Replays a list of proposed covers over a ledger of ecological and economic accounts under the like-for-like and kind rules, reports which covers are booked and which are refused, the ledger after the history, which ecological accounts no other account in the ledger can ever cover, and the double-entry totals.",
+   "kind": "decision_kernel",
+   "tier": "admitted",
+   "state": "READY",
+   "paper": "https://doi.org/10.5281/zenodo.25213634",
+   "manifest": "research/kind-separated-cover-ledger/function.json",
+   "empirical_validation": "NOT_VALIDATED",
+   "lean": {
+    "module": "ViridisStatements.P29.KindSeparatedCover",
+    "theorems": [
+     "main"
+    ],
+    "sources": [
+     {
+      "path": "research/kind-separated-cover-ledger/lean/Statement.lean.txt",
+      "sha256": "2dff91bf019c1ad8d596a21ea23049571fcb37b5dc03e2ce62551e85ff733082"
+     },
+     {
+      "path": "research/kind-separated-cover-ledger/lean/Proof.lean.txt",
+      "sha256": "0b0605d9e2af22e3de3bd2d959d8cd6e7d1bbc4414a93db95a5ecf8ed5f5f0b4"
+     }
+    ]
+   },
+   "verification": {
+    "provider": "VIRIDIS_ENGINE_LEAN",
+    "receipt": "jdhart81/viridis-research runs/2026-12-13_P29a49127917069 P29.KindSeparatedCover (statement 2dff91bf019c, candidate 0b0605d9e2af)",
+    "certificate": null,
+    "depth": null,
+    "claim_inventory": null
+   }
+  },
+  {
+   "id": "like-for-like-cover-ledger",
+   "title": "Like-for-like cover ledger: covers are booked like for like and the books balance",
+   "summary": "Replays a list of proposed covers over a ledger of accounts under the like-for-like conditions, reports which covers are booked and which are refused, the ledger after the history, which accounts no other account in the ledger can ever cover, which accounts are not replaceable within the horizon, and the double-entry totals.",
+   "kind": "decision_kernel",
+   "tier": "admitted",
+   "state": "READY",
+   "paper": "https://doi.org/10.5281/zenodo.25213583",
+   "manifest": "research/like-for-like-cover-ledger/function.json",
+   "empirical_validation": "NOT_VALIDATED",
+   "lean": {
+    "module": "ViridisStatements.P29.LikeForLikeCover",
+    "theorems": [
+     "main"
+    ],
+    "sources": [
+     {
+      "path": "research/like-for-like-cover-ledger/lean/Statement.lean.txt",
+      "sha256": "317d16f099d59ab318702fe9ea87caafe2203f4a4140fad28cade375e1193178"
+     },
+     {
+      "path": "research/like-for-like-cover-ledger/lean/Proof.lean.txt",
+      "sha256": "9a3e4fd509b943a2690d65a8769340a256e03f6ffb083b012ccace445fd048fe"
+     }
+    ]
+   },
+   "verification": {
+    "provider": "VIRIDIS_ENGINE_LEAN",
+    "receipt": "jdhart81/viridis-research runs/2026-12-12_P29a49020690968 P29.LikeForLikeCover (statement 317d16f099d5, candidate 9a3e4fd509b9)",
+    "certificate": null,
+    "depth": null,
+    "claim_inventory": null
    }
   },
   {

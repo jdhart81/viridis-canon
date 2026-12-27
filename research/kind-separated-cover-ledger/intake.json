@@ -1,0 +1,12 @@
+{
+  "statement": "P29.KindSeparatedCover",
+  "function_id": "kind-separated-cover-ledger",
+  "class": "A",
+  "family": "finance-risk",
+  "service": "Ecological funding ledger: which proposed covers of a standing shortfall may be booked",
+  "strengthens": null,
+  "buyer_decision": "Given a ledger of ecological and economic accounts and a list of proposed covers, which covers may a funder book against which shortfalls, and which ecological shortfalls no available gain in the ledger can ever cover.",
+  "proven": "In the cover ledger model, gain from an economic account never changes an ecological account's cover; an ecological account whose every other account is economic, of a lower condition class, or in another basin keeps exactly the cover it had after any sequence of attempts; no attempt changes any account's kind; and total gain assigned out and total cover received move by the same amount.",
+  "assumed": "The modelling premise M-ClassBasinEquivalence (untested): standing complexity at one node can be replaced by gain at another node in the same basin and of the same or a higher condition class. Kinds, classes, basins, replacement times, readings, baselines and the reserve rate are supplied by the user and are not checked against the world.",
+  "reason": "No live service books or refuses covers between ecological and economic accounts; this gives funders a proven rule that economic gain never answers for an ecological shortfall (class A)."
+}

@@ -1,5 +1,5 @@
 {
-  "bench_version": "0.32.0",
+  "bench_version": "0.33.0",
   "closed": [
     {
       "closed_by": [
@@ -8768,16 +8768,16 @@
   ],
   "counts": {
     "default": {
-      "open": 20,
-      "total": 353
+      "open": 21,
+      "total": 354
     },
     "extracted": {
       "open": 12,
       "total": 108
     }
   },
-  "dataset_commit": "73770bc466fcf8f9f4bbc3ae9081234547c6b2f8",
-  "generated_at": "2026-12-26T17:41:58Z",
+  "dataset_commit": "ec7e9ac6f3c4bb4aaa5f17b06157ebb72cf114c0",
+  "generated_at": "2026-12-27T18:05:53Z",
   "open": [
     {
       "attempted_by": [
@@ -9003,6 +9003,14 @@
       "first_release": "0.30.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P27-NetRegenerative"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
+      "first_release": "0.33.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P29-RedundancyBounds"
     },
     {
       "attempted_by": [

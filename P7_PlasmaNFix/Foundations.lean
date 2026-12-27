@@ -36,7 +36,8 @@ def T_std : ℝ := 300
 -- 1.1 The Landauer-Boltzmann Information Bound
 
 /-- Axiom 1 / Axiom 3: Maximum information processing rate (bits/s)
-    for a system receiving power P at temperature T.
+    for a system receiving power P at temperature T. This is the Intelligence Bound
+    conjecture, used as an assumed premise; it is not derived in this formalization.
     İ ≤ P / (k_B · T · ln 2). -/
 def info_rate_bound (P T : ℝ) : ℝ := P / (k_B * T * Real.log 2)
 
@@ -87,9 +88,19 @@ theorem theorem1_min_energy_upper : E_min < 6.19e6 := by
     η_thermo = E_min_MJ / E_actual_MJ where both are in MJ/kg N. -/
 def η_thermo (E_actual_MJ_per_kg : ℝ) : ℝ := 6.18 / E_actual_MJ_per_kg
 
-/-- Corollary 1: Haber-Bosch efficiency ≈ 20.6%. -/
-theorem corollary1_haber_bosch : η_thermo 30 = 0.206 := by
-  unfold η_thermo; norm_num
+/-- Corollary 1: Haber-Bosch efficiency at best available technology.
+    IEA (2021), Ammonia Technology Roadmap: natural-gas BAT 28 GJ/t NH₃ (net),
+    i.e. 28 × 17.031/14.007 ≈ 34 MJ/kg N, giving η ≈ 18.2%.
+    (An earlier version used an unsourced 30 MJ/kg N and stated 20.6%.) -/
+theorem corollary1_haber_bosch :
+    0.1817 < η_thermo 34 ∧ η_thermo 34 < 0.1818 := by
+  unfold η_thermo; constructor <;> norm_num
+
+/-- Corollary 1: Haber-Bosch efficiency at the 2020 global average.
+    IEA (2021): about 41 GJ/t NH₃ (net) ≈ 49.9 MJ/kg N, giving η ≈ 12.4%. -/
+theorem corollary1_haber_bosch_global_average :
+    0.1238 < η_thermo 49.9 ∧ η_thermo 49.9 < 0.1239 := by
+  unfold η_thermo; constructor <;> norm_num
 
 /-- Corollary 1: Plasma process efficiency ≈ 24.72%. -/
 theorem corollary1_plasma : η_thermo 25 = 0.2472 := by

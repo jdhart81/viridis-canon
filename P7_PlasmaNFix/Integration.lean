@@ -91,8 +91,9 @@ theorem theorem9_energy_GJ :
 -- Section 6: Thermodynamic Economics (structural theorems)
 -- ============================================================
 
-/-- Theorem 10: The thermodynamic bound on carbon information creation.
-    For any physical rate of carbon creation, it cannot exceed P/(k_B·T·ln2). -/
+/-- Theorem 10 (conditional): the thermodynamic bound on carbon information creation.
+    The bound rate ≤ P/(k_B·T·ln2) is passed in as the hypothesis `h`; it is the Intelligence
+    Bound conjecture, an assumed premise, not derived here. Lean checks only the rearrangement. -/
 theorem theorem10_info_bound_structure (P T : ℝ) (hT : T > 0)
     (_hP : P ≥ 0) (rate : ℝ) (h : rate ≤ info_rate_bound P T) :
     rate * (k_B * T * Real.log 2) ≤ P := by

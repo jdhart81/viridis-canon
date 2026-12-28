@@ -1,5 +1,5 @@
 {
-  "catalog_digest": "385f58b493bafe020154dfc29470179135de3bab219e6da03fda8843d530d02a",
+  "catalog_digest": "7ccb9ea88c72845626c00ac9afcdbc3147f0ac8f93bb82049096cd085656dc49",
   "concept_doi": "10.5281/zenodo.19317982",
   "coverage_provenance": {
     "certifies": false,
@@ -7137,7 +7137,7 @@
       "abstract": "Thermodynamic and Stoichiometric Foundations of Plasma-Mediated Atmospheric Nitrogen Fixation for Forest Carbon Sequestration Sections 0–2: Constants, Thermodynamics, Plasma Chemistry A formally verified treatment following Hart (2026).",
       "caveat": "UNCERTIFIED — no hash-bound Viridis Comparator certificate covers this deposit's claims. Lean sources may compile but have not been independently certified. Results are conditional on the stated model assumptions.\n\nHistorical scope note: Lean checks conditional mathematics. This record is not, by itself, empirical validation, regulatory approval, or proof of a real-world magnitude.",
       "definition_count": 18,
-      "digest": "b4d94a5a7cabed6ad46414814a96026a59b9a4ca0756bfd1b5c1e57b407c29b6",
+      "digest": "b1b32ba37c396c450546c466fda5fd15319be436e39a25eec46d96e45ada47ee",
       "doi": "",
       "external_validation": "not-recorded",
       "imports": [
@@ -7146,7 +7146,7 @@
       "integrity": "not-canon-admitted",
       "lean_module": "NitrogenFixation",
       "lemma_count": 0,
-      "line_count": 160,
+      "line_count": 171,
       "metadata": {
         "aristotle_id": "",
         "artifact_type": "lean4",
@@ -7171,16 +7171,16 @@
       "paper_url": "https://github.com/jdhart81/viridis-canon/blob/main/P7_PlasmaNFix/Foundations.lean",
       "path": "P7_PlasmaNFix/Foundations.lean",
       "record_id": "p7-plasmanfix-foundations",
-      "source_sha256": "d00ed89438dd55a25fc59fbd03a96c69ef91300db910a3da5547be9a15d9f82c",
+      "source_sha256": "fe40d7f5994bac1859a86b1ab5cc5151a84fed7f8b277fac8f026d6bae2ef5ee",
       "source_url": "https://github.com/jdhart81/viridis-canon/blob/main/P7_PlasmaNFix/Foundations.lean",
       "status": "working",
-      "summary": "Lean research module with 8 theorem and lemma declarations.",
+      "summary": "Lean research module with 9 theorem and lemma declarations.",
       "tags": [
         "lean4",
         "working",
         "working-corpus"
       ],
-      "theorem_count": 8,
+      "theorem_count": 9,
       "tier": "working-corpus",
       "title": "Foundations",
       "visibility": "public"
@@ -7189,7 +7189,7 @@
       "abstract": "FragmentationHysteresis.lean — the Fragmentation Hysteresis Theorem (FHT), \"the Mender\" Viridis Aristotle Forge · nightly Run 109 · [03] HDFM Corridors × 🔥 Thermodynamic · 2026-07-25 CLAIM. Habitat loss and habitat restoration are not the same path run backwards. Destruction of the connective backbone requires no knowledge of where the backbone is; restoration does. Encode that asymmetry as a SITING EFFICIENCY q ∈ (0,1] — the fraction of restored area that lands on the connective backbone — and the degrade→restore cycle becomes irreversible: R1 effective-area map a_eff(a) = a_min + q (a - a_min) ≤ a, with equality iff q = 1 or a = a_min; hence the restoration branch of the order parameter never exceeds the degradation branch. R2 offset multiplier law recovering a lost area ΔA requires restoring x* = ΔA / q, so the compensation multiplier is exactly m = 1/q and the restoration debt (1/q - 1)ΔA is ≥ 0, vanishing iff siting is perfect. R3 Second Law for landscapes the enclosed hysteresis area W(q) = ∫ (S(a) - S(a_eff a)) da is ≥ 0, is antitone in q, is 0 at q = 1, and is STRICTLY positive whenever q < 1 on a strictly monotone order parameter. R4 dead zone below a macroscopic connectivity floor a★ restoration buys nothing until x ≥ (a★ - a_min)/q — a tax scaling as 1/q. R5 latent heat of fragmentation crossing the percolation threshold destroys the observable restoration TEMPLATE, collapsing q₁ → q₀, so the debt jumps by L = (1/q₀ - 1/q₁)·ΔA > 0: a first-order irreversibility riding on a continuous transition (no feedback, no alternative state). R6 information–area equivalence…",
       "caveat": "UNCERTIFIED — no hash-bound Viridis Comparator certificate covers this deposit's claims. Lean sources may compile but have not been independently certified. Results are conditional on the stated model assumptions.\n\nHistorical scope note: Lean checks conditional mathematics. This record is not, by itself, empirical validation, regulatory approval, or proof of a real-world magnitude.",
       "definition_count": 0,
-      "digest": "d842e117627aed380fb5ef3bb0b19cbc252c215727ec54be2cc96951a405be5e",
+      "digest": "a7d72b4eff7c95b888f33916e59d6c8ceac950b8e01b6243197717dd2ca0285b",
       "doi": "10.5281/zenodo.21609938",
       "external_validation": "not-recorded",
       "imports": [
@@ -7198,7 +7198,7 @@
       "integrity": "not-canon-admitted",
       "lean_module": "Viridis.Mender.FragmentationHysteresis",
       "lemma_count": 0,
-      "line_count": 833,
+      "line_count": 834,
       "metadata": {
         "aristotle_id": "",
         "artifact_type": "lean4",
@@ -7223,7 +7223,7 @@
       "paper_url": "https://doi.org/10.5281/zenodo.21609938",
       "path": "series/FragmentationHysteresis.lean",
       "record_id": "series-fragmentationhysteresis",
-      "source_sha256": "9094ee2038fb4d5045b78f541f96f446aea56d1b55a97e59a50c66a7ac1ab9ad",
+      "source_sha256": "fb8566e8750f36d9229c11d6633a622a8970459e063bfd14a4688805aa5895b6",
       "source_url": "https://github.com/jdhart81/viridis-canon/blob/main/series/FragmentationHysteresis.lean",
       "status": "working",
       "summary": "Lean research module with 30 theorem and lemma declarations.",
@@ -7657,7 +7657,7 @@
       "abstract": "Summary of Formally Verified Results The proof dependency DAG is verified by Lean's type checker. Each theorem only references previously defined axioms, definitions, and lemmas. The import structure ensures: Foundations.lean: A1–A7, D1–D3, L1–L3, T1–T2, C1 Energy.lean: A8–A12, D4–D5, T3–T6 (imports Foundations) Integration.lean: T7–T13, I1–I7 (imports both) Verified Theorems: T1: Minimum energy ∈ (6.17, 6.19) MJ/kg N C1: Haber-Bosch η = 20.6%, Plasma η = 24.72% at 25 MJ/kg N (17.66% at the 35 MJ/kg N used in T4: corollary1_plasma_at_T4_cost) L1: Solar info bound = η·G·A / (k_B·T·ln2) L3: Quenching rate = 30,000 K/s T2: Enhancement exponent ∈ (10.02, 10.04) T3: P_gross = 9,900 W, P_plasma = 6,200 W T4 (corrected): N production: ~0.177 g/s, ~0.638 kg/hr, ~5.10 kg/day, ~1,020 kg/yr at the assumed E_plasma = 35 MJ/kg N (v1 values were 3.6× high; see theorem4_v1_erratum_factor, theorem4_energy_closure) T5: Stoichiometric bound = 20.5 kg C/kg N T6: Decomposition amplifier = 300 kg C/kg N T7 (corrected): ΔC ≈ 35,712 kg C/yr, ΔCO₂ ≈ 130,944 kg CO₂/yr (v1: 128,800 and 472,300) T8: Fleet scaling is linear T9: Energy invested = 57.024 GJ/yr T10: Information bound structure T12: Safe deposition range: 10–37 kg N/ha/yr T13: N₂O penalty ≈ 4.29, net benefit ≈ 124.0, fraction ≈ 3.3% I1–I5, I7: System invariants verified",
       "caveat": "UNCERTIFIED — no hash-bound Viridis Comparator certificate covers this deposit's claims. Lean sources may compile but have not been independently certified. Results are conditional on the stated model assumptions.\n\nHistorical scope note: Lean checks conditional mathematics. This record is not, by itself, empirical validation, regulatory approval, or proof of a real-world magnitude.",
       "definition_count": 18,
-      "digest": "7a02bebf60b39cc7d8c15eb469885e519a0af9fee31a9d01b89e67ee6b6cdc1b",
+      "digest": "15e22160a9378528a22d6889036b9c40762f7de6d6e14578be3ff7373d1b98da",
       "doi": "",
       "external_validation": "not-recorded",
       "imports": [
@@ -7668,7 +7668,7 @@
       "integrity": "not-canon-admitted",
       "lean_module": "NitrogenFixation",
       "lemma_count": 0,
-      "line_count": 267,
+      "line_count": 268,
       "metadata": {
         "aristotle_id": "",
         "artifact_type": "lean4",
@@ -7693,7 +7693,7 @@
       "paper_url": "https://github.com/jdhart81/viridis-canon/blob/main/P7_PlasmaNFix/Integration.lean",
       "path": "P7_PlasmaNFix/Integration.lean",
       "record_id": "p7-plasmanfix-integration",
-      "source_sha256": "972174f14ca366d7677423161c625710e015d17404ebce26c5dee7dc18183122",
+      "source_sha256": "115df19cc928487c6bf6c9fca559d7fb09b39c277c54dfc0e8ac5f7aff06d821",
       "source_url": "https://github.com/jdhart81/viridis-canon/blob/main/P7_PlasmaNFix/Integration.lean",
       "status": "working",
       "summary": "Lean research module with 19 theorem and lemma declarations.",

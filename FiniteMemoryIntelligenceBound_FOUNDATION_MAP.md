@@ -120,6 +120,10 @@ The main finding: almost nothing in the canon is re-based automatically. The can
 | `P33.ToggleMemory`, `P33.LearningPowerBound` | branch `claude/p33-learner-second-law`, draft PR 55 | drafts of the toggle correction and of T1 | now proven here as T1 (not counted above) | Read only. Not changed. T1's proof follows the P33 route. Which of the two is the record of T1 is a decision for Justin. |
 | `intelligence_bound`, `finite_memory_dissipation` | `intelligence-bound-lean/IntelligenceBound/Basic.lean` | 2025 originals | needs an extra premise: MODEL, with the rate redefined | Kept unchanged, as the 2025 record. |
 
+## Where the P·D form stops (numerical, not in Lean)
+
+T4 needs the world itself to be new at every step. An independent statement-only review built a case outside that condition: one fixed fair bit, looked at k times through a sensor that errs with probability e, with a counter memory updated by zero-heat reversible steps. At e = 0.4 and k = 50 the memory holds 0.505 nats about the bit, against a P·D allowance of 0.31 nats (D = 0.04, heat 0, memory term log|M|). At e = 0.45 and k = 200 it is 0.501 against 0.106. Pooling repeated looks at something that stays put beats the product form. T1 to T3 still hold there. So any Viridis result that reads P·D as a ceiling for learning about a persistent system, such as a forest surveyed many times, cannot lean on T4.
+
 ## Three claims kept apart from the theorem
 
 None of these is proven, used or implied by T1 to T6.

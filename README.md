@@ -49,6 +49,22 @@ evidence exists.
 > "application", "ceiling", "floor" or "self-application" is conditional on the same
 > premises.
 
+> **What is now proven, and what is not (2026-12-28).** A narrower statement is a
+> machine-checked theorem: the **Finite-Memory Intelligence Bound**
+> ([`FiniteMemoryIntelligenceBound.lean`](./FiniteMemoryIntelligenceBound.lean)). A
+> learner with a finite memory, at one temperature, that reads its world without
+> altering it, cannot on average add to what its memory holds faster than
+> P/(k_B T ln 2) bits per second, where P is the heat it gives off, and never
+> faster than the news it takes in. No energy price per bit is assumed. The product
+> form with D holds when every input is new and D is the share of information the
+> sensor passes on; it is false for a world that stays put. The physics was published
+> in 2014; the finite-memory statement and its Lean proof are what is added. It does
+> not show that this kind of learning is intelligence, that the biosphere sets D, or
+> that an AI would protect living systems. Those remain conjectures, each with a
+> stated test in
+> [`FiniteMemoryIntelligenceBound_FOUNDATION_MAP.md`](./FiniteMemoryIntelligenceBound_FOUNDATION_MAP.md).
+> The 2025 Intelligence Bound above keeps its conjecture status.
+
 ## What is machine-checked today
 
 | Evidence | Count | What it means |

@@ -82,6 +82,36 @@ Quot.sound}). INV-4 closed.
 
 ---
 
+## FMIB — Finite-Memory Intelligence Bound (`FiniteMemoryIntelligenceBound.lean`, added 2026-12-28)
+
+A separately named result. It does **not** prove the 2025 Intelligence Bound, which stays a
+**Conjecture** in both its P0 form and its product form. The physics is published (Barato,
+Hartich and Seifert 2014; Horowitz and Esposito 2014; Goldt and Seifert 2017; Takahashi and
+Hayashi 2026). What is added is a discrete-time, finite-memory statement with a machine-checked
+proof and no assumed energy price per bit. Model: a finite memory at one temperature that reads
+its world without altering it; learning is the gain in what the memory holds about the world,
+caused by its own update; heat is defined by local detailed balance.
+
+| Theorem | What Lean establishes | Hypotheses | NOT established | Status |
+|---|---|---|---|---|
+| `second_law`, `total_learned_le`, `energy_bound` | heat ≥ drop in joint entropy; mean gross learning rate (bits/s) ≤ `P/(k_B T ln 2) + log₂|M|/(n·dt)` | local detailed balance as the definition of heat; one temperature; reversible support; `P` ≥ mean heat rate | that any real system fits the model; a bound on information in a learner's history; that `P` is power supplied; that summed learning is knowledge held | **Formal: Derived. Interpretive: Empirical-hypothesis** |
+| `learned_le_news`, `two_part_bound` | per step `I(M';W) − I(M;W) ≤ I(M';W | M)`; the rate is at most the smaller of the two limits | probability laws only | an outside limit on data: the news term is computed from the same update | **Definition-expansion** (chain rule and a minimum) |
+| `pd_bound`, `total_learnedW_le` | on fresh inputs, rate of learning about the world ≤ `D·(P/(k_B T ln 2) + log₂|M|/(n·dt))` | world and reading independent of the memory at every step; `D` a contraction coefficient of the sensor law | the product form for a persistent world read many times (**false** there; `fresh_inputs_needed`, and a numerical case in the foundation map); that `D` is data richness, a dissipation fraction, or set by the biosphere | **Formal: Conditional. Interpretive: Empirical-hypothesis** |
+| `isContraction_one`, `bsc_contraction` | `D = 1` always qualifies; `D = (1−2e)²` for a fair bit read with error `e` | probability laws; fair bit and symmetric noise | that `(1−2e)²` is the least such `D` for `0 < e < 1/2` (shown sharp only at `e = 0`) | **Derived** (known: data processing; Ahlswede and Gács 1976) |
+| `energy_constant_optimal` | for every `c < 1` some one-bit learner beats `learning ≤ c·heat + B` for every `B` | none beyond the model | optimality at finite speed: the constant is approached only by slow steps | **Derived** |
+
+**How this relates to the rows above and below.** The P0 premise `SatisfiesLandauerLimit` is
+about information in a learner's history. It cannot be derived for that measure: a one-bit memory
+that flips when it reads a 1 records one bit per step in its history at zero heat. FMIB derives
+the corresponding bound for information the memory *holds*. The headline inequalities of
+`BoundedMemoryDissipation` and `BoundedMemoryLearning` follow from `total_learned_le` with
+`ε = k_B T ln 2` and no assumed price per erasure, for learners that fit the model. No status
+label in this file is changed by FMIB. `FiniteMemoryIntelligenceBound_FOUNDATION_MAP.md` lists
+every result that uses the Intelligence Bound and what each would need before it could lean on
+FMIB: 2 of 69 do today.
+
+---
+
 ## BoundedMemoryLearning / BiosphereErasureBound (the recovered footing)
 
 | Result | Exact Lean conclusion | Required assumptions | NOT established | Status |
@@ -89,7 +119,7 @@ Quot.sound}). INV-4 closed.
 | `bounded_memory_forces_erasure` | `A − E ≤ M ⟹` erasure `E ≥ A − M` | acquisition `A`, capacity `M` reals | a universal per-bit constant | **Conditional** |
 | `erasure_dissipation_floor` | dissipation `≥ ε·(A−M)` | per-erasure cost `ε` as an *operating-regime* assumption | that `ε = k_B T ln 2` universally (reversible-computing loophole explicitly encoded) | **Conditional** |
 | `sustained_learning_bound` | finite-horizon inequality on sustained acquisition | bounded memory + ε-regime | infinite-horizon / acquisition-side floor | **Conditional** |
-| `reversible_regime_imposes_no_bound` | in the reversible regime, no bound | reversibility | — (this is the honest negative result) | **Derived** |
+| `reversible_regime_imposes_no_bound` | with `ε = 0`, the budget inequality holds for every `A` | `ε = 0`, `P, τ ≥ 0` | that a reversible learner escapes every bound: FMIB `total_learned_le` still holds with reversible steps, because heat must carry away the entropy the memory loses | **Derived** (about the ε-ledger only) |
 | `biosphere_erasure_floor`, `erasure_floor_positive`, `stewardship_power_floor` | positive erasure/power floors given `ε_L, D > 0` | `ε_L`, complexity `D`, rate `r` as positives | empirical values of `ε_L`, `D` | **Conditional** |
 
 **Note.** This is the post-Wolpert reconstruction and it is conducted honestly:

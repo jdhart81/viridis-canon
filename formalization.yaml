@@ -826,8 +826,8 @@ results:
       module: "NitrogenFixation"
       theorems: ["theorem10_info_bound_structure"]
       sources:
-        - {path: "P7_PlasmaNFix/Integration.lean", sha256: "972174f14ca366d7677423161c625710e015d17404ebce26c5dee7dc18183122"}
-        - {path: "P7_PlasmaNFix/Foundations.lean", sha256: "d00ed89438dd55a25fc59fbd03a96c69ef91300db910a3da5547be9a15d9f82c"}
+        - {path: "P7_PlasmaNFix/Integration.lean", sha256: "115df19cc928487c6bf6c9fca559d7fb09b39c277c54dfc0e8ac5f7aff06d821"}
+        - {path: "P7_PlasmaNFix/Foundations.lean", sha256: "fe40d7f5994bac1859a86b1ab5cc5151a84fed7f8b277fac8f026d6bae2ef5ee"}
     verification:
       provider: "CANON_CI_SPINE_BUILD"
       receipt: null

@@ -14,7 +14,7 @@ I formalized and fully proved the paper's theorems, lemmas, corollaries, and inv
 | Paper Statement | Lean Theorem | Result |
 |---|---|---|
 | **T1** (Min energy for N-fixation) | `theorem1_min_energy_lower/upper` | E_min ∈ (6.17, 6.19) MJ/kg N |
-| **C1** (Thermodynamic efficiency) | `corollary1_haber_bosch/plasma`, `corollary1_plasma_at_T4_cost` | H-B: 20.6% (at 30 MJ/kg N); Plasma: 24.72% at 25 MJ/kg N, 17.66% at the 35 MJ/kg N used in T4 |
+| **C1** (Thermodynamic efficiency) | `corollary1_haber_bosch`, `corollary1_haber_bosch_global_average`, `corollary1_plasma`, `corollary1_plasma_at_T4_cost` | H-B: about 18.2% at best available technology (34 MJ/kg N) and 12.4% at the 2020 global average (49.9 MJ/kg N), from IEA (2021) Ammonia Technology Roadmap, 28 and 41 GJ/t NH₃ net; Plasma: 24.72% at 25 MJ/kg N, 17.66% at the 35 MJ/kg N used in T4. At the T4 cost the plasma route is below best-practice Haber-Bosch and above the world average. The earlier unsourced 30 MJ/kg N (20.6%) is withdrawn. |
 | **L1** (Solar info bound) | `lemma1_solar_info_bound` | Structural identity |
 | **L3** (Quenching rate) | `lemma3_quenching_rate` | β_min = 30,000 K/s |
 | **T2** (Vibrational enhancement) | `theorem2_enhancement_exponent_*` | Exponent ∈ (10.02, 10.04) |
@@ -25,7 +25,7 @@ I formalized and fully proved the paper's theorems, lemmas, corollaries, and inv
 | **T7** (Annual C sequestration, corrected) | `theorem7_carbon/co2_bounds` | 35,712 kg C/yr, 130,944 kg CO₂/yr (v1: 128,563 / 471,398) |
 | **T8** (Fleet scaling) | `theorem8_linearity` | Linear in fleet size |
 | **T9** (Energy invested) | `theorem9_energy_GJ` | 57.024 GJ/yr |
-| **T10** (Info bound) | `theorem10_info_bound_structure` | rate × k_BT ln2 ≤ P |
+| **T10** (Info bound, conditional) | `theorem10_info_bound_structure` | rate × k_BT ln2 ≤ P, given the assumed bound as a hypothesis (the Intelligence Bound is a conjecture, not derived here) |
 | **T12** (Saturation safety) | `theorem12_safe_range_*` | 10–37 kg N/ha/yr |
 | **T13** (Net GHG balance) | `theorem13_*` | Penalty ≈ 4.29, net ≈ 124.0, fraction ≈ 3.3% |
 | **I1–I5, I7** (Invariants) | `invariant_I*_check` | All verified |

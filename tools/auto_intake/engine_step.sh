@@ -81,25 +81,33 @@ canon_releases_newest_first() {  # canon-v tags, newest first (at most 30)
     --json tagName,publishedAt \
     -q '[.[] | select(.tagName | startswith("canon-v"))] | sort_by(.publishedAt) | reverse | .[].tagName'
 }
-DIGEST_WAIT="${DIGEST_WAIT:-120}"   # S4: seconds to wait for the os-bundle workflow to attach a new DIGEST
+# S4: seconds to wait for the os-bundle workflow to attach a new release's DIGEST. The 24 releases up to
+# 2026-12-28 took 18 to 56 s, but one took 327 s (its checkout alone ran for five minutes), and the old 120 s
+# left the site a night behind. 600 covers that and still fits: the engine stops the whole fetch step at 15
+# minutes, the rest of the step takes well under one, and a fetch that is stopped loses the night's intake.
+DIGEST_WAIT="${DIGEST_WAIT:-600}"
 DIGEST_POLL="${DIGEST_POLL:-15}"
-bundle_release() {  # S4: the release the site may take: the newest with a DIGEST, waiting briefly for a fresh one
-  local latest="$1" waited=0 tag
+bundle_release() {  # S4: the release the site may take: the newest with a DIGEST, waiting for a fresh one
+  # Runs inside $(...): only the chosen tag may go to stdout. The wait is wall-clock time, so slow gh calls count.
+  local latest="$1" start=$SECONDS waited=0 nap tag
   [ -n "$latest" ] || return 0
   while ! has_digest "$latest"; do
+    waited=$((SECONDS - start))
     if [ "$waited" -ge "$DIGEST_WAIT" ]; then
       for tag in $(canon_releases_newest_first || true); do
         [ "$tag" = "$latest" ] && continue
         if has_digest "$tag"; then
-          log "release $latest has no DIGEST after ${waited}s; using $tag, the newest release that has one" >&2
+          alert "canon release $latest has no DIGEST after ${waited}s; using $tag, the newest release that has one, so the site misses what $latest adds until the next run" >&2
           echo "$tag"; return 0
         fi
       done
-      log "no released canon bundle with a DIGEST yet; site stays pinned" >&2
+      alert "canon release $latest has no DIGEST after ${waited}s and no older release has one; site stays pinned" >&2
       return 0
     fi
-    sleep "$DIGEST_POLL"; waited=$((waited + DIGEST_POLL))
+    nap=$((DIGEST_WAIT - waited)); [ "$nap" -le "$DIGEST_POLL" ] || nap=$DIGEST_POLL
+    sleep "$nap"
   done
+  waited=$((SECONDS - start))
   [ "$waited" -eq 0 ] || log "release $latest got its DIGEST after ${waited}s" >&2
   echo "$latest"
 }

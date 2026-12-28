@@ -9,8 +9,10 @@ Invariants checked:
   S2 the site moves only through the app's own scripts/sync-canon-bundle.sh, on a branch with a PR,
      never on main
   S3 an up-to-date site, or one without a sync script that reads CANON_ASSETS_DIR, is left alone
-  S4 when the newest release has no DIGEST yet, fetch waits up to DIGEST_WAIT seconds for it, then
-     falls back to the newest release that has one; a release without a DIGEST is never taken
+  S4 when the newest release has no DIGEST yet, fetch waits up to DIGEST_WAIT seconds of wall-clock
+     time for it, then falls back to the newest release that has one, with an ALERT naming both; a
+     release without a DIGEST is never taken. The default wait covers the slowest release on record
+     and leaves the rest of the engine's 15-minute fetch step room to finish
   AI-9 the build phase refuses to run with any credential in reach; the publish phase opens a PR
      only for a patch inside that change's allowed paths, and without PHASE nothing drafts
   AI-10 red, missing or stalled checks, and every refusal, are ALERT lines and lines in $AI_ALERTS
@@ -26,6 +28,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -52,6 +55,7 @@ case "$1 $2" in
   "release view")
     tag="$3"
     if [[ "$args" == *" --json assets "* ]]; then
+      [ -z "${FAKE_VIEW_SLEEP:-}" ] || sleep "$FAKE_VIEW_SLEEP"   # a slow GitHub
       if [ -n "${FAKE_DIGEST_AFTER:-}" ]; then   # the DIGEST lands after N asset views (os-bundle timing)
         n=$(( $(cat "$FAKE_LOG.views" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$FAKE_LOG.views"
         [ "$n" -ge "$FAKE_DIGEST_AFTER" ] && echo "os-bundle-$tag.DIGEST"
@@ -472,6 +476,47 @@ class Site(Base):
         origin, outs = self.s4(self.OLDER, FAKE_DIGEST_AFTER="3", DIGEST_WAIT="5")
         self.assertIn(f"release {self.NEW} got its DIGEST after", outs[0].stdout + outs[0].stderr)
         self.assertEqual(self.pinned_on_branch(origin, self.NEW), self.NEW)
+        self.assertEqual(self.alert_text(), "")   # a wait that worked is not a problem
+
+    # 2026-12-28: canon-v2026.12.28 got its DIGEST 327 s after it was published, the step gave up at
+    # 120 s, and the site stayed a night behind with one quiet log line.
+    SLOWEST_SEEN = 327          # seconds; the other 23 releases up to that day took 18 to 56
+    ENGINE_FETCH_STEP = 15 * 60  # viridis-engine nightly.yml, "auto-intake fetch" timeout-minutes
+    REST_OF_FETCH = 2 * 60      # everything else in that step; 11 s on 2026-12-28, 40 s on 2026-12-27 with the wait
+
+    def test_s4_default_wait_covers_the_slowest_release_and_fits_the_engine_step(self):
+        text = STEP.read_text()
+        wait = int(re.search(r'^DIGEST_WAIT="\$\{DIGEST_WAIT:-(\d+)\}"', text, re.M).group(1))
+        poll = int(re.search(r'^DIGEST_POLL="\$\{DIGEST_POLL:-(\d+)\}"', text, re.M).group(1))
+        self.assertGreater(wait, 1.5 * self.SLOWEST_SEEN)
+        self.assertLessEqual(wait + poll + self.REST_OF_FETCH, self.ENGINE_FETCH_STEP)
+
+    def test_s4_wait_is_wall_clock_so_slow_gh_calls_cannot_stretch_it(self):
+        start = time.monotonic()
+        _, outs = self.s4(self.OLDER, FAKE_DIGESTED=f"{self.OLD} {self.OLDER}", FAKE_VIEW_SLEEP="2",
+                          DIGEST_WAIT="3", DIGEST_POLL="1")
+        asked = self.log.read_text().count(f"gh release view {self.NEW} ")
+        self.assertLessEqual(asked, 2, "each check took 2 s, so a 3 s wait has room for two")
+        self.assertLess(time.monotonic() - start, 30)
+
+    def test_s4_last_nap_is_cut_to_the_time_left(self):
+        start = time.monotonic()
+        self.s4(self.OLDER, FAKE_DIGESTED=f"{self.OLD} {self.OLDER}", DIGEST_WAIT="1", DIGEST_POLL="60")
+        self.assertLess(time.monotonic() - start, 30)
+
+    def test_s4_fallback_is_loud(self):
+        self.s4(self.OLDER, FAKE_DIGESTED=f"{self.OLD} {self.OLDER}")
+        lines = [ln for ln in self.alert_text().splitlines() if "DIGEST" in ln]
+        self.assertEqual(len(lines), 1, self.alert_text())
+        self.assertIn(self.NEW, lines[0])
+        self.assertIn(f"using {self.OLD}", lines[0])
+        # the ALERT must not leak into the chosen tag, which is the function's stdout
+        self.assertEqual((self.tmp / "in" / "latest-release").read_text(), self.OLD + "\n")
+
+    def test_s4_no_release_with_a_digest_is_loud(self):
+        self.s4(self.OLDER, FAKE_DIGESTED="")
+        self.assertIn(f"canon release {self.NEW} has no DIGEST", self.alert_text())
+        self.assertFalse((self.tmp / "in" / "latest-release").exists())
 
     def test_s4_falls_back_to_the_newest_release_with_a_digest(self):
         origin, outs = self.s4(self.OLDER, FAKE_DIGESTED=f"{self.OLD} {self.OLDER}")

@@ -61,6 +61,13 @@ None of these mentions a cost per bit, and none restates a conclusion.
   zero heat); only T1 to T3 apply there. That case is checked numerically, not in Lean.
 * **T5** `bsc_contraction`: for a fair bit read wrongly with probability `e`, `D = (1 - 2e)²`.
 * **T6** `energy_constant_optimal`: the constant `k_B T ln 2` cannot be improved.
+* **Staleness** (`stale`: the information the memory loses when the world moves on after an
+  update). `total_learned_eq_stale`: total learning = total staleness + change in what the memory
+  holds. `total_learned_le_stale`: so learning lasts only as long as staleness does.
+  `static_world_learning_bounded`: for a world that never changes, total learning `≤ log |W|`.
+  `stale_nonneg_of_autonomous`: a world that moves by itself can only erase knowledge.
+  `cost_of_staying_current`: staleness rate (bits/s) `≤ P / (k_B T ln 2) + log₂|M| / (n dt)`.
+  Staleness is not value: a world of pure noise makes knowledge stale as fast as a living one.
 
 Non-vacuity: `sustained_learning_exists`, `sustained_world_learning_exists`.
 Negative controls: `blank_memory_learns_free`, `reversible_support_needed`, `fresh_inputs_needed`.
@@ -1442,7 +1449,213 @@ theorem energy_constant_optimal {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c < 1) :
 
 end Tight
 
-/-! ## 10. Sanity checks -/
+/-! ## 10. Staleness: learning lasts only while the world keeps moving -/
+
+section Staleness
+
+/-- Mutual information is non-negative. -/
+theorem info_nonneg {A B : Type} [Fintype A] [Fintype B] {j : A → B → ℝ} (hj : IsLaw j) :
+    0 ≤ info j := by
+  have h := strong_subadditivity (fun a b (_ : Unit) => j a b) (fun a b _ => hj.1 a b)
+  simp only [H₃, H₂, H, Finset.univ_unique, Finset.sum_singleton] at h
+  rw [hj.2] at h
+  simp only [log_one, mul_zero, neg_zero, add_zero] at h
+  unfold info H H₂ marg₁ marg₂
+  linarith
+
+/-- A pair is at least as uncertain as its second member. -/
+lemma H_marg₂_le {A B : Type} [Fintype A] [Fintype B] {j : A → B → ℝ} (hj : IsLaw j) :
+    H (marg₂ j) ≤ H₂ j := by
+  unfold H H₂ marg₂
+  rw [neg_le_neg_iff, sum_comm]
+  refine sum_le_sum fun b _ => ?_
+  rw [sum_mul]
+  refine sum_le_sum fun a _ => ?_
+  rcases (hj.1 a b).eq_or_lt with h | h
+  · rw [← h]; simp
+  · exact mul_le_mul_of_nonneg_left (log_le_log h
+      (single_le_sum (f := fun a => j a b) (fun x _ => hj.1 x b) (mem_univ a))) h.le
+
+/-- A pair is at least as uncertain as its first member. -/
+lemma H_marg₁_le {A B : Type} [Fintype A] [Fintype B] {j : A → B → ℝ} (hj : IsLaw j) :
+    H (marg₁ j) ≤ H₂ j := by
+  unfold H H₂ marg₁
+  rw [neg_le_neg_iff]
+  refine sum_le_sum fun a _ => ?_
+  rw [sum_mul]
+  refine sum_le_sum fun b _ => ?_
+  rcases (hj.1 a b).eq_or_lt with h | h
+  · rw [← h]; simp
+  · exact mul_le_mul_of_nonneg_left (log_le_log h
+      (single_le_sum (f := fun b => j a b) (fun x _ => hj.1 a x) (mem_univ b))) h.le
+
+lemma info_le_H₁ {A B : Type} [Fintype A] [Fintype B] {j : A → B → ℝ} (hj : IsLaw j) :
+    info j ≤ H (marg₁ j) := by
+  have := H_marg₂_le hj; unfold info; linarith
+
+lemma info_le_H₂ {A B : Type} [Fintype A] [Fintype B] {j : A → B → ℝ} (hj : IsLaw j) :
+    info j ≤ H (marg₂ j) := by
+  have := H_marg₁_le hj; unfold info; linarith
+
+/-- **Data processing for the world's own motion.** If the second variable is passed through a
+stochastic kernel `T` that does not look at the first, the information they share cannot rise. -/
+theorem info_postprocess_le {A B C : Type} [Fintype A] [Fintype B] [Fintype C]
+    {j : A → B → ℝ} (hj : IsLaw j) (T : B → C → ℝ) (hT0 : ∀ b c, 0 ≤ T b c)
+    (hT1 : ∀ b, ∑ c, T b c = 1) :
+    info (fun a c => ∑ b, j a b * T b c) ≤ info j := by
+  have ssa := strong_subadditivity (fun a b c => j a b * T b c)
+    (fun a b c => mul_nonneg (hj.1 a b) (hT0 b c))
+  have hterm : ∀ a b c, j a b * T b c * log (j a b * T b c) =
+      T b c * (j a b * log (j a b)) + j a b * (T b c * log (T b c)) := by
+    intro a b c
+    rcases eq_or_ne (j a b) 0 with h | h
+    · simp [h]
+    rcases eq_or_ne (T b c) 0 with h' | h'
+    · simp [h']
+    rw [log_mul h h']; ring
+  have hterm2 : ∀ b c, marg₂ j b * T b c * log (marg₂ j b * T b c) =
+      T b c * (marg₂ j b * log (marg₂ j b)) + marg₂ j b * (T b c * log (T b c)) := by
+    intro b c
+    rcases eq_or_ne (marg₂ j b) 0 with h | h
+    · simp [h]
+    rcases eq_or_ne (T b c) 0 with h' | h'
+    · simp [h']
+    rw [log_mul h h']; ring
+  -- `H(A,B,C) = H(A,B) + S` and `H(B,C) = H(B) + S`, with `S` the mean entropy of `T`
+  have m3 : H₃ (fun a b c => j a b * T b c) =
+      H₂ j - ∑ b, marg₂ j b * ∑ c, T b c * log (T b c) := by
+    unfold H₃ H₂
+    simp_rw [hterm, sum_add_distrib, ← sum_mul, ← mul_sum, hT1, one_mul]
+    rw [show ∑ a, ∑ b, j a b * ∑ c, T b c * log (T b c) =
+      ∑ b, ∑ a, j a b * ∑ c, T b c * log (T b c) from sum_comm]
+    simp_rw [← sum_mul]
+    simp only [marg₂]; ring
+  have m2 : H₂ (fun b c => ∑ a, j a b * T b c) =
+      H (marg₂ j) - ∑ b, marg₂ j b * ∑ c, T b c * log (T b c) := by
+    have e : (fun b c => ∑ a, j a b * T b c) = fun b c => marg₂ j b * T b c := by
+      funext b c; simp only [marg₂]; rw [sum_mul]
+    rw [e]
+    unfold H₂ H
+    simp_rw [hterm2, sum_add_distrib, ← sum_mul, ← mul_sum, hT1, one_mul]
+    ring
+  have eA : marg₁ (fun a c => ∑ b, j a b * T b c) = marg₁ j := by
+    funext a; simp only [marg₁]; rw [sum_comm]
+    exact sum_congr rfl fun b _ => by rw [← mul_sum, hT1, mul_one]
+  have eC : marg₂ (fun a c => ∑ b, j a b * T b c) = fun c => ∑ a, ∑ b, j a b * T b c := rfl
+  rw [m3, m2] at ssa
+  unfold info
+  rw [eA, eC]
+  linarith
+
+variable {M W : Type} [Fintype M] [Fintype W]
+
+/-- **Staleness** in step `t` (nats): the information about the world that the memory loses when
+the world moves on after the update, `I(M';W) - I(M';W_next)`. -/
+noncomputable def stale (R : Run M W) (t : ℕ) : ℝ :=
+  info (push (R.U t).K (R.j t)) - info (R.j (t + 1))
+
+/-- **Learning balances staleness.** Over any run, total learning equals total staleness plus the
+change in what the memory holds. -/
+theorem total_learned_eq_stale (R : Run M W) (n : ℕ) :
+    ∑ t ∈ range n, learned (R.U t).K (R.j t) =
+      ∑ t ∈ range n, stale R t + (info (R.j n) - info (R.j 0)) := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [sum_range_succ, sum_range_succ, ih]; unfold learned stale; ring
+
+lemma nonempty_of_run (R : Run M W) : Nonempty M ∧ Nonempty W := by
+  have h := (R.law 0).2
+  constructor
+  · by_contra hne; rw [not_nonempty_iff] at hne; simp at h
+  · by_contra hne; rw [not_nonempty_iff] at hne; simp at h
+
+/-- **No staleness, no sustained learning.** Total learning is at most total staleness plus what
+one memory, or one world state, can hold. A learner goes on learning only as fast as the world
+goes on making its knowledge out of date. -/
+theorem total_learned_le_stale (R : Run M W) (n : ℕ) :
+    ∑ t ∈ range n, learned (R.U t).K (R.j t) ≤
+      ∑ t ∈ range n, stale R t + min (log (Fintype.card M)) (log (Fintype.card W)) := by
+  obtain ⟨hM, hW⟩ := nonempty_of_run R
+  have h0 := info_nonneg (R.law 0)
+  have h1 := (info_le_H₁ (R.law n)).trans (H_le_log_card (marg₁_pmf (R.law n)))
+  have h2 := (info_le_H₂ (R.law n)).trans (H_le_log_card (marg₂_pmf (R.law n)))
+  rw [total_learned_eq_stale]
+  have := le_min h1 h2
+  linarith
+
+/-- **A world that stays put.** If the world never changes, so the joint law after each update is
+carried to the next step as it is, total learning is at most `log |W|` however long the run and
+whatever the energy spent. The mean learning rate tends to zero. -/
+theorem static_world_learning_bounded (R : Run M W)
+    (hstatic : ∀ t, R.j (t + 1) = push (R.U t).K (R.j t)) (n : ℕ) :
+    ∑ t ∈ range n, learned (R.U t).K (R.j t) ≤ log (Fintype.card W) := by
+  have h := total_learned_le_stale R n
+  have hz : ∑ t ∈ range n, stale R t = 0 :=
+    sum_eq_zero fun t _ => by unfold stale; rw [hstatic t, sub_self]
+  rw [hz, zero_add] at h
+  exact h.trans (min_le_right _ _)
+
+/-- **A world that moves by itself.** If the world's next state depends only on its present
+state, through a stochastic kernel `T` that does not look at the memory, staleness is never
+negative: the world's own motion can only erase what the memory knows about it. -/
+theorem stale_nonneg_of_autonomous (R : Run M W) (t : ℕ) (T : W → W → ℝ)
+    (hT0 : ∀ w w', 0 ≤ T w w') (hT1 : ∀ w, ∑ w', T w w' = 1)
+    (hmove : R.j (t + 1) = fun m w' => ∑ w, push (R.U t).K (R.j t) m w * T w w') :
+    0 ≤ stale R t := by
+  unfold stale
+  rw [hmove]
+  have := info_postprocess_le (push_law (R.U t) (R.law t)) T hT0 hT1
+  linarith
+
+/-- T1 with the memory entropies kept. -/
+lemma total_learned_le_entropy (R : Run M W) (n : ℕ) :
+    ∑ t ∈ range n, learned (R.U t).K (R.j t) ≤
+      ∑ t ∈ range n, heat (R.U t).K (R.j t) + (H (marg₁ (R.j n)) - H (marg₁ (R.j 0))) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_range_succ, sum_range_succ]
+    have := learned_le_heat_add_memory (R.U n) (R.law n)
+    rw [← R.memory_kept n] at this; linarith
+
+/-- **The cost of staying current, summed.** Total staleness is at most total heat plus
+`log |M|` (nats; heat in units of `k_B T`). -/
+theorem total_stale_le_heat (R : Run M W) (n : ℕ) :
+    ∑ t ∈ range n, stale R t ≤
+      ∑ t ∈ range n, heat (R.U t).K (R.j t) + log (Fintype.card M) := by
+  obtain ⟨hM, _⟩ := nonempty_of_run R
+  have h1 := total_learned_le_entropy R n
+  have h2 := total_learned_eq_stale R n
+  have h3 := info_nonneg (R.law n)
+  have h4 := info_le_H₁ (R.law 0)
+  have h5 := H_le_log_card (marg₁_pmf (R.law n))
+  linarith
+
+/-- **The cost of staying current.** To keep up with a world whose motion makes the memory's
+knowledge stale at a given mean rate (bits per second), a finite-memory reader at temperature `T`
+must give off heat at a mean rate of at least `k_B T ln 2` times that rate, up to the memory
+term: staleness rate `≤ P / (k_B T ln 2) + log₂|M| / (n dt)`. -/
+theorem cost_of_staying_current (R : Run M W) (n : ℕ) (kB T dt P : ℝ)
+    (hn : 1 ≤ n) (hkB : 0 < kB) (hT : 0 < T) (hdt : 0 < dt)
+    (hP : kB * T * ∑ t ∈ range n, heat (R.U t).K (R.j t) ≤ P * (n * dt)) :
+    (∑ t ∈ range n, stale R t) / log 2 / (n * dt) ≤
+      P / (kB * T * log 2) + log (Fintype.card M) / log 2 / (n * dt) :=
+  rate_of_total hn hkB hT hdt (total_stale_le_heat R n) hP
+
+/-- Non-vacuity: in the copier run a fresh bit arrives each step, and everything learned in a
+step goes stale in the next. Staleness is the same positive amount in every step. -/
+theorem staleness_exists :
+    ∃ (R : Run Bool Bool) (c : ℝ), 0 < c ∧ ∀ t, stale R t = c := by
+  refine ⟨copierRun, learned copier.K (fun _ _ => 1 / 4), copier_learns, fun t => ?_⟩
+  have e : info (fun _ _ : Bool => (1 / 4 : ℝ)) = 0 := by
+    have : (fun _ _ : Bool => (1 / 4 : ℝ)) = indep (fun _ => 1 / 2) (fun _ => 1 / 2) := by
+      funext a b; norm_num [indep]
+    rw [this]; exact info_indep uniform_pmf uniform_pmf
+  simp only [stale, learned, copierRun, e, sub_zero]
+
+end Staleness
+
+/-! ## 11. Sanity checks -/
 
 /-- Heat is not zero by definition: a memory bit that settles to `false` with probability `3/4`
 and to `true` with probability `1/4`, started in `true`, gives off `(3/4) log 3 > 0`. -/

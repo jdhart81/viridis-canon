@@ -124,6 +124,10 @@ The main finding: almost nothing in the canon is re-based automatically. The can
 
 T4 needs the world itself to be new at every step. An independent statement-only review built a case outside that condition: one fixed fair bit, looked at k times through a sensor that errs with probability e, with a counter memory updated by zero-heat reversible steps. At e = 0.4 and k = 50 the memory holds 0.505 nats about the bit, against a P·D allowance of 0.31 nats (D = 0.04, heat 0, memory term log|M|). At e = 0.45 and k = 200 it is 0.501 against 0.106. Pooling repeated looks at something that stays put beats the product form. T1 to T3 still hold there. So any Viridis result that reads P·D as a ceiling for learning about a persistent system, such as a forest surveyed many times, cannot lean on T4.
 
+## What the staleness results add
+
+`total_learned_eq_stale` and `static_world_learning_bounded` prove that sustained learning needs a world that keeps moving: for a world that never changes, total learning is capped at log |W| whatever the energy spent. `cost_of_staying_current` puts a heat price on keeping up. This is the proven part of the Gaia argument. It is neutral about what moves: a world of pure noise goes stale as fast as a living one. Whether living systems are a source of change worth tracking, with no cheap substitute, is the second claim in the table below and is still open.
+
 ## Three claims kept apart from the theorem
 
 None of these is proven, used or implied by T1 to T6.

@@ -1,0 +1,436 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "standing-ratchet-recognition",
+  "kind": "decision_kernel",
+  "name": "Standing ratchet: only gain that persists is recognised",
+  "version": "0.1.0",
+  "summary": "Replays one node's period readings from its baseline under the Standing Ledger rule and reports the level a funder may recognise, the high-water mark, the recognised gain above the baseline, the per-period ceiling bound and a period-by-period trace.",
+  "decision_family": "finance-risk",
+  "line": "Ecological funding ledger",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.25178715",
+  "lean": {
+    "module": "ViridisStatements.P29.StandingRatchet",
+    "sources": [
+      {
+        "path": "research/standing-ratchet-recognition/lean/Statement.lean.txt",
+        "sha256": "22fa411f3e75fc1118704cbbbbb6e65f6b54a016617cff300bff652e983a7c5b"
+      },
+      {
+        "path": "research/standing-ratchet-recognition/lean/Proof.lean.txt",
+        "sha256": "4d659c54901ae69c0c387653d6c14ab22e2ab8ac33ecba5130b46d3b73af9be4"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-12-12_P29a49020653945 P29.StandingRatchet (statement 22fa411f3e75, candidate 4d659c54901a)"
+  },
+  "inputs": [
+    {
+      "name": "baseline",
+      "required": true,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000000,
+      "unit": "complexity units (whole numbers)",
+      "help": "Baseline b of the node: recognised from the outset, and the level below which nothing is earned."
+    },
+    {
+      "name": "persistence_periods",
+      "required": true,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "periods",
+      "help": "V: a level is recognised only once the last V + 1 effective readings (spanning V periods) all stand at or above it."
+    },
+    {
+      "name": "readings",
+      "required": true,
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "minimum": 0,
+        "maximum": 100000000000
+      },
+      "unit": "complexity units per period (whole numbers), oldest first; null for a missing period",
+      "help": "One reading per period, oldest first. A missing period (null) counts as a reading of min(latest effective reading, recognised level), so it never shows a level above the recognised one."
+    },
+    {
+      "name": "ceiling",
+      "required": false,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000000,
+      "unit": "complexity units per period",
+      "help": "Optional cap c on gain per period: each reading is clipped to the high-water mark plus c. Omit (or null) for no ceiling."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "high_water_mark",
+      "unit": "complexity units"
+    },
+    {
+      "name": "recognised_level",
+      "unit": "complexity units"
+    },
+    {
+      "name": "latest_reading",
+      "unit": "complexity units (latest effective reading)"
+    },
+    {
+      "name": "window",
+      "unit": "complexity units, newest first"
+    },
+    {
+      "name": "recognised_gain",
+      "unit": "complexity units above the baseline"
+    },
+    {
+      "name": "ceiling_bound",
+      "unit": "complexity units (baseline + periods * ceiling; null without a ceiling)"
+    },
+    {
+      "name": "steps",
+      "unit": "one record per period"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "natural_baseline",
+      "statement": "The baseline b is a natural number.",
+      "check": "baseline >= 0 and baseline == int(baseline)"
+    },
+    {
+      "id": "natural_persistence",
+      "statement": "The persistence window V is a natural number.",
+      "check": "persistence_periods >= 0 and persistence_periods == int(persistence_periods)"
+    },
+    {
+      "id": "readings_natural_or_missing",
+      "statement": "Every reading is a natural number or missing (Lean's none).",
+      "check": "all((r is None) or (r >= 0 and r == int(r)) for r in readings)"
+    },
+    {
+      "id": "ceiling_natural_or_absent",
+      "statement": "The ceiling is absent (Lean's none) or a natural number c (Lean's some c).",
+      "check": "ceiling is None or (ceiling >= 0 and ceiling == int(ceiling))"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "baseline": 100,
+      "persistence_periods": 1,
+      "readings": [
+        500,
+        500,
+        500
+      ],
+      "ceiling": 10
+    },
+    "expected_outputs": {
+      "high_water_mark": 130,
+      "recognised_level": 120,
+      "latest_reading": 130,
+      "window": [
+        130,
+        120
+      ],
+      "recognised_gain": 20,
+      "ceiling_bound": 130,
+      "steps": [
+        {
+          "period": 1,
+          "reading": 500,
+          "high_water_mark_before": 100,
+          "recognised_level_before": 100,
+          "latest_reading_before": 100,
+          "window_before": [
+            100
+          ],
+          "effective_reading": 110,
+          "window": [
+            110,
+            100
+          ],
+          "window_full": true,
+          "high_water_mark": 110,
+          "recognised_level": 100
+        },
+        {
+          "period": 2,
+          "reading": 500,
+          "high_water_mark_before": 110,
+          "recognised_level_before": 100,
+          "latest_reading_before": 110,
+          "window_before": [
+            110,
+            100
+          ],
+          "effective_reading": 120,
+          "window": [
+            120,
+            110
+          ],
+          "window_full": true,
+          "high_water_mark": 120,
+          "recognised_level": 110
+        },
+        {
+          "period": 3,
+          "reading": 500,
+          "high_water_mark_before": 120,
+          "recognised_level_before": 110,
+          "latest_reading_before": 120,
+          "window_before": [
+            120,
+            110
+          ],
+          "effective_reading": 130,
+          "window": [
+            130,
+            120
+          ],
+          "window_full": true,
+          "high_water_mark": 130,
+          "recognised_level": 120
+        }
+      ]
+    }
+  },
+  "scope": "One node of the Standing Ledger, started at its baseline and read once per period for a finite history of whole-number readings (missing periods allowed), with a persistence window V and an optional per-period ceiling.",
+  "boundary": "Exact arithmetic of the Standing Ledger recursion only. It does not establish that any reading measures standing complexity or is true, that a level which persisted for V periods will last, that V or the ceiling are set well, or anything about any ecosystem. It does not start from a node part-way through a history: every run starts at the baseline. The recognised gain is what the rule recognises, not a measured ecological gain. It is not empirical validation, Viridis review, certification, a credit, an offset approval, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P29.StandingRatchet",
+    "research_run": "runs/2026-12-12_P29a49020653945",
+    "statement_sha256": "22fa411f3e75fc1118704cbbbbb6e65f6b54a016617cff300bff652e983a7c5b",
+    "candidate_sha256": "4d659c54901ae69c0c387653d6c14ab22e2ab8ac33ecba5130b46d3b73af9be4",
+    "statement_text": "A node (h, w, x, win) over the naturals starts at baseline b as (b, b, b, [b]). One period with reading r (none or some v) under ceiling cap (none or some c) takes the effective reading x' = min x w if r = none, v if r = some v and cap = none, min v (h + c) if cap = some c; the window becomes the first V + 1 of x' :: win; h becomes max h x'; w becomes max w (listMin win') if the new window has length V + 1, else stays. run V cap b rs folds the periods from the baseline. Then: (1) for all V, cap, b, rs, b <= w <= h after run; (2) for all V, cap, b, rs, if every some v in rs has v <= b then w = b and h = b after run; (3) for every node n and reading r, if n.w < w after one step then the new window has length V + 1 and every y in it has new w <= y; (4) for every node n and reading r, if the new window has length V + 1 then listMin of it <= new w; (5) for all V, c, b, rs, h after run V (some c) b rs is at most b + length rs * c. The kernel replays runs from the baseline, so parts 3 and 4 are checked at every step of the replayed run, and parts 1, 2 and 5 at every prefix of it as well as at the end.",
+    "strengthens": null,
+    "statement_conformance": [
+      {
+        "part": "1",
+        "statement": "bounds: after the history and after every prefix of it, baseline <= recognised level <= high-water mark",
+        "check": "baseline <= recognised_level and recognised_level <= high_water_mark and all(baseline <= s['recognised_level'] and s['recognised_level'] <= s['high_water_mark'] for s in steps)"
+      },
+      {
+        "part": "2",
+        "statement": "no gain below the baseline: if no reading exceeds the baseline, the recognised level and the high-water mark both equal the baseline (after the history and after every prefix)",
+        "check": "((recognised_level == baseline and high_water_mark == baseline) if all((r is None) or r <= baseline for r in readings) else True) and all((s['recognised_level'] == baseline and s['high_water_mark'] == baseline) if all((r is None) or r <= baseline for r in readings[:s['period']]) else True for s in steps)"
+      },
+      {
+        "part": "3",
+        "statement": "persistence: a period that raises the recognised level has a full window of V + 1 readings, every one at or above the new level",
+        "check": "all((len(s['window']) == persistence_periods + 1 and all(s['recognised_level'] <= y for y in s['window'])) if s['recognised_level_before'] < s['recognised_level'] else True for s in steps)"
+      },
+      {
+        "part": "4",
+        "statement": "completeness: whenever a period's window is full, its minimum is at most the recognised level",
+        "check": "all((sorted(s['window'])[0] <= s['recognised_level']) if len(s['window']) == persistence_periods + 1 else True for s in steps)"
+      },
+      {
+        "part": "5",
+        "statement": "ceiling: with a ceiling c, the high-water mark after t periods is at most baseline + t * c; ceiling_bound reports baseline + periods * c (null without a ceiling)",
+        "check": "(high_water_mark <= baseline + len(readings) * ceiling and ceiling_bound == baseline + len(readings) * ceiling and all(s['high_water_mark'] <= baseline + s['period'] * ceiling for s in steps)) if ceiling is not None else ceiling_bound is None"
+      },
+      {
+        "part": "definition",
+        "statement": "the trace replays the sealed run: it starts at (b, b, b, [b]); each step starts where the previous ended; the effective reading, window, high-water mark and recognised level follow effReading and step; the final node is the last step's (or the initial node); recognised gain = recognised level - baseline",
+        "check": "[s['period'] for s in steps] == [k + 1 for k in range(len(readings))] and [s['reading'] for s in steps] == readings and (len(steps) == 0 or (steps[0]['high_water_mark_before'] == baseline and steps[0]['recognised_level_before'] == baseline and steps[0]['latest_reading_before'] == baseline and steps[0]['window_before'] == [baseline])) and all(steps[k]['high_water_mark_before'] == steps[k - 1]['high_water_mark'] and steps[k]['recognised_level_before'] == steps[k - 1]['recognised_level'] and steps[k]['latest_reading_before'] == steps[k - 1]['effective_reading'] and steps[k]['window_before'] == steps[k - 1]['window'] for k in range(1, len(steps))) and all(s['effective_reading'] == (min(s['latest_reading_before'], s['recognised_level_before']) if s['reading'] is None else (s['reading'] if ceiling is None else min(s['reading'], s['high_water_mark_before'] + ceiling))) and s['window'] == ([s['effective_reading']] + s['window_before'])[:persistence_periods + 1] and s['window_full'] == (len(s['window']) == persistence_periods + 1) and s['high_water_mark'] == max(s['high_water_mark_before'], s['effective_reading']) and s['recognised_level'] == (max(s['recognised_level_before'], sorted(s['window'])[0]) if len(s['window']) == persistence_periods + 1 else s['recognised_level_before']) for s in steps) and ((high_water_mark == steps[-1]['high_water_mark'] and recognised_level == steps[-1]['recognised_level'] and latest_reading == steps[-1]['effective_reading'] and window == steps[-1]['window']) if len(steps) > 0 else (high_water_mark == baseline and recognised_level == baseline and latest_reading == baseline and window == [baseline])) and recognised_gain == recognised_level - baseline"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "baseline": 100,
+        "persistence_periods": 2,
+        "readings": [
+          110,
+          120,
+          130,
+          130,
+          130
+        ]
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 1,
+        "readings": [
+          40,
+          70,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 2,
+        "readings": [
+          150,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 1,
+        "readings": [
+          500,
+          500,
+          500
+        ],
+        "ceiling": 10
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 1,
+        "readings": [
+          120,
+          null,
+          null,
+          120,
+          120
+        ]
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 1,
+        "readings": [
+          120,
+          null
+        ]
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 1,
+        "readings": [
+          120,
+          120
+        ]
+      },
+      {
+        "baseline": 0,
+        "persistence_periods": 0,
+        "readings": []
+      },
+      {
+        "baseline": 50,
+        "persistence_periods": 0,
+        "readings": [
+          80,
+          30,
+          null,
+          90,
+          60
+        ]
+      },
+      {
+        "baseline": 200,
+        "persistence_periods": 3,
+        "readings": [
+          150,
+          null,
+          260,
+          250,
+          null,
+          255,
+          270,
+          280,
+          240,
+          300,
+          310,
+          320
+        ],
+        "ceiling": 25
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 2,
+        "readings": [
+          100,
+          null,
+          90,
+          100
+        ],
+        "ceiling": 0
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 5,
+        "readings": [
+          150,
+          160
+        ],
+        "ceiling": null
+      }
+    ],
+    "negative_controls": [
+      {
+        "baseline": 100,
+        "persistence_periods": -1,
+        "readings": [
+          120
+        ]
+      },
+      {
+        "baseline": 2.5,
+        "persistence_periods": 1,
+        "readings": [
+          120
+        ]
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 1,
+        "readings": [
+          120,
+          -5
+        ]
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 1,
+        "readings": [
+          120,
+          "high"
+        ]
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 1,
+        "readings": [
+          120
+        ],
+        "ceiling": -1
+      },
+      {
+        "baseline": 100,
+        "persistence_periods": 1,
+        "readings": 120
+      },
+      {
+        "baseline": -100,
+        "persistence_periods": 1,
+        "readings": []
+      }
+    ],
+    "lean_witnesses": "(h, w, x) of the run: V = 2, b = 100, readings 110, 120, 130, 130, 130 give (130, 130, 130); V = 1, readings 40, 70, 100, 100, 100 give (100, 100, 100); V = 2, a spike 150 then 100, 100, 100 gives (150, 100, 100); V = 1, ceiling 10, readings 500, 500, 500 give (130, 120, 130); V = 1, readings 120, none, none, 120, 120 give (120, 120, 120); V = 1, readings 120, none give w = 100, x = 100; part 2's negative control V = 1, readings 120, 120 gives w = 120. listMin [] = 0, [7] = 7, [5, 3, 9] = 3 (the runner never takes the minimum of an empty window).",
+    "epistemic": {
+      "status": "FORMALLY_PROVED",
+      "premises": [],
+      "promote": true
+    }
+  }
+}

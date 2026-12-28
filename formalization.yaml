@@ -14,7 +14,7 @@
 schema: "viridis-formalization/1"
 toolchain: "leanprover/lean4:v4.28.0"
 mathlib_rev: "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-result_count: 58
+result_count: 59
 results:
   - id: "afforestation"
     title: "Afforestation — seeding efficiency and the 8× edge-hostility lever"
@@ -1020,6 +1020,27 @@ results:
       certificate: "certificates/v2/Run-135"
       depth: "elementary"
       claim_inventory: "certificates/v2/Run-135/CLAIM_MAP.json"
+  - id: "standing-ratchet-recognition"
+    title: "Standing ratchet: only gain that persists is recognised"
+    summary: "Replays one node's period readings from its baseline under the Standing Ledger rule and reports the level a funder may recognise, the high-water mark, the recognised gain above the baseline, the per-period ceiling bound and a period-by-period trace."
+    kind: "decision_kernel"
+    tier: "admitted"
+    state: "READY"
+    paper: "https://doi.org/10.5281/zenodo.25178715"
+    manifest: "research/standing-ratchet-recognition/function.json"
+    empirical_validation: "NOT_VALIDATED"
+    lean:
+      module: "ViridisStatements.P29.StandingRatchet"
+      theorems: ["main"]
+      sources:
+        - {path: "research/standing-ratchet-recognition/lean/Statement.lean.txt", sha256: "22fa411f3e75fc1118704cbbbbb6e65f6b54a016617cff300bff652e983a7c5b"}
+        - {path: "research/standing-ratchet-recognition/lean/Proof.lean.txt", sha256: "4d659c54901ae69c0c387653d6c14ab22e2ab8ac33ecba5130b46d3b73af9be4"}
+    verification:
+      provider: "VIRIDIS_ENGINE_LEAN"
+      receipt: "jdhart81/viridis-research runs/2026-12-12_P29a49020653945 P29.StandingRatchet (statement 22fa411f3e75, candidate 4d659c54901a)"
+      certificate: null
+      depth: null
+      claim_inventory: null
   - id: "stewardship-setpoint-direction"
     title: "Stewardship setpoint — which way to move capacity toward D*"
     summary: "Given regeneration rate ρ, carrying capacity K, discount r and current capacity D, reports the sustainable setpoint D* = (K/2)(1 − r/ρ) and checks that the marginal signal points toward it (raise capacity below D*, lower it above)."

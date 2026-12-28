@@ -162,6 +162,13 @@
       "warrant_verdict": "ADMITTED",
       "evidence": "Research statement P29.LikeForLikeCover PROVEN in jdhart81/viridis-research runs/2026-12-12_P29a49020690968 (statement sha256 317d16f099d5, DOI 10.5281/zenodo.25213583); auto-intake gates, conformance tests, canon tests and the OS build passed.",
       "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function like-for-like-cover-ledger"
+    },
+    {
+      "id": "standing-ratchet-recognition",
+      "tier": "admitted",
+      "warrant_verdict": "ADMITTED",
+      "evidence": "Research statement P29.StandingRatchet PROVEN in jdhart81/viridis-research runs/2026-12-12_P29a49020653945 (statement sha256 22fa411f3e75, DOI 10.5281/zenodo.25178715); auto-intake gates, conformance tests, canon tests and the OS build passed.",
+      "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function standing-ratchet-recognition"
     }
   ]
 }

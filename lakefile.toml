@@ -36,6 +36,7 @@ defaultTargets = [
   "MutualisticAttestation",
   "ThermodynamicAttention",
   "StewardshipSetpoint",
+  "FiniteMemoryIntelligenceBound",
   "TreesCannotCut_Insertion",
   "AxiomAudit"
 ]
@@ -254,6 +255,10 @@ globs = ["ThermodynamicAttention"]
 [[lean_lib]]
 name = "StewardshipSetpoint"
 globs = ["StewardshipSetpoint"]
+
+[[lean_lib]]
+name = "FiniteMemoryIntelligenceBound"
+globs = ["FiniteMemoryIntelligenceBound"]
 
 # Trees Cannot Cut, rung L2 (engine run 2026-11-09_P1, task P1-T003): single-pixel
 # insertion leaves enclosed - C8 + euler unchanged. Both files are byte-identical to the

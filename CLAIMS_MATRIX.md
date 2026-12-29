@@ -82,6 +82,49 @@ Quot.sound}). INV-4 closed.
 
 ---
 
+## FMIB — Finite-Memory Intelligence Bound (`FiniteMemoryIntelligenceBound.lean`, added 2026-12-28)
+
+A separately named result. It does **not** prove the 2025 Intelligence Bound, which stays a
+**Conjecture** in both its P0 form and its product form. The physics is published (Barato,
+Hartich and Seifert 2014; Horowitz and Esposito 2014; Goldt and Seifert 2017; Takahashi and
+Hayashi 2026). What is added is a discrete-time, finite-memory statement with a machine-checked
+proof and no assumed energy price per bit. Model: a finite memory at one temperature that reads
+its world without altering it; learning is the gain in what the memory holds about the world,
+caused by its own update; heat is defined by local detailed balance.
+
+| Theorem | What Lean establishes | Hypotheses | NOT established | Status |
+|---|---|---|---|---|
+| `second_law`, `total_learned_le`, `energy_bound` | heat ≥ drop in joint entropy; mean gross learning rate (bits/s) ≤ `P/(k_B T ln 2) + log₂|M|/(n·dt)` | local detailed balance as the definition of heat; one temperature; reversible support; `P` ≥ mean heat rate | that any real system fits the model; a bound on information in a learner's history; that `P` is power supplied; that summed learning is knowledge held | **Formal: Derived. Interpretive: Empirical-hypothesis** |
+| `learned_le_news`, `two_part_bound` | per step `I(M';W) − I(M;W) ≤ I(M';W | M)`; the rate is at most the smaller of the two limits | probability laws only | an outside limit on data: the news term is computed from the same update | **Definition-expansion** (chain rule and a minimum) |
+| `pd_bound`, `total_learnedW_le` | on fresh inputs, rate of learning about the world ≤ `D·(P/(k_B T ln 2) + log₂|M|/(n·dt))` | world and reading independent of the memory at every step; `D` a contraction coefficient of the sensor law | the product form for a persistent world read many times (**false** there; `fresh_inputs_needed`, and a numerical case in the foundation map); that `D` is data richness, a dissipation fraction, or set by the biosphere | **Formal: Conditional. Interpretive: Empirical-hypothesis** |
+| `isContraction_one`, `bsc_contraction` | `D = 1` always qualifies; `D = (1−2e)²` for a fair bit read with error `e` | probability laws; fair bit and symmetric noise | that `(1−2e)²` is the least such `D` for `0 < e < 1/2` (shown sharp only at `e = 0`) | **Derived** (known: data processing; Ahlswede and Gács 1976) |
+| `energy_constant_optimal` | for every `c < 1` some one-bit learner beats `learning ≤ c·heat + B` for every `B` | none beyond the model | optimality at finite speed: the constant is approached only by slow steps | **Derived** |
+| `total_learned_eq_stale`, `total_learned_le_stale`, `static_world_learning_bounded` | total learning = total staleness + change in information held; for a world that never changes, total learning ≤ `log |W|` | probability laws; the run model | that staleness measures anything of value: pure noise makes knowledge stale as fast as a living system does | **Derived** (a telescoping identity plus `0 ≤ I ≤ log`) |
+| `stale_nonneg_of_autonomous`, `cost_of_staying_current` | a world that moves by its own kernel can only lower what the memory knows; staleness rate (bits/s) ≤ `P/(k_B T ln 2) + log₂|M|/(n·dt)` | world's next state depends on its present state only (first result); the T1 hypotheses (second) | a floor on the power any real monitor needs; anything about which changes are worth tracking | **Formal: Derived. Interpretive: Empirical-hypothesis** |
+| `stale_can_be_negative` | counterexample: a run in which the world copies the memory has staleness `-log 2`; staleness is a loss only under a further condition | — | — | **Formal: Derived (counterexample)** |
+| `rich_world_capacity`, `states_double`, `one_more_part_one_more_bit` | for a world of `n` two-state parts, every memory holds ≤ `n` bits about it; a perfect copy of fair independent parts holds exactly `n`; the state count is `2^n` | finite model; uniform world for the attained half | that a real ecosystem with more species has more independent parts; any exponential growth of information (the count of states is exponential, the information is linear) | **Formal: Derived. Interpretive: Empirical-hypothesis** |
+| `locked_parts_hold_one_bit`, `modes_single` | negative controls: parts locked together hold one bit; one dominant part gives one effective mode, however many parts | world carried by two configurations; one non-zero variance | — | **Formal: Derived** |
+| `one_le_modes`, `modes_le_card`, `modes_const` | effective modes `(Σv)²/Σv²` lie between 1 and the number of parts, equal to it when all vary equally | non-negative variances, not all zero | that field estimates of modes are unbiased | **Formal: Derived (Definition-expansion)** |
+| `ceiling_mono_power`, `ceiling_anti_temp`, `ceiling_ratio` | the T1 ceiling rises with power, falls with temperature, and cooling `T → T'` multiplies it by exactly `T/T'` | `k_B, T, T' > 0` | that cooling by vegetation raises the ceiling materially (3 K near 300 K is about 1%); that richer biomes capture more power | **Formal: Derived (Definition-expansion). Interpretive: Empirical-hypothesis** |
+| `memory_must_match_world`, `static_rich_world_total` | a memory that fully knows a world has at least as many states; a static world of `n` parts yields ≤ `n` bits in total | finite model; static world for the second | anything about what an AI should preserve | **Formal: Derived** |
+| `core_statement`, `substitute_teaches_nothing`, `capacity_strictMono`, `parts_gained_bits_gained`, `learner_prefers_richer_world` | six-part core statement: learning ≤ news; `n` independent parts hold exactly `n` bits; `k` parts gained or lost are `k` bits; a source independent of the world teaches nothing at any energy; a static world yields a finite total; a learner whose value strictly increases with what it can know values a richer world more | finite model; WANTS (value strictly increasing in knowledge) for the last part | RICH (more species means more independent parts), NOSUB (no other source supplies the same news), RESTORE (restoration adds independent parts): all empirical, none proven; that any AI satisfies WANTS; the 2025 Intelligence Bound | **Formal: Derived. Interpretive: Empirical-hypothesis** |
+| `coarse_graining_loses`, `collapse_loses_all` | merging world states by any map never raises what a memory holds about the world; merging a fair bit's two states loses the whole bit | finite model | that a given real loss of species is such a merging; how much is lost in any real case | **Formal: Derived. Interpretive: Empirical-hypothesis** |
+| `info_prodLaw`, `independent_part_adds`, `unknown_part_adds_nothing` | information adds over independent (memory, world) pairs of any finite size; a part the memory is independent of adds nothing | the two pairs are independent of each other | that parts of a real ecosystem are independent | **Formal: Derived** |
+| `memory_states_ge_exp` | a memory holding `I` nats has at least `exp I` states | finite model | anything about real overseers | **Formal: Derived** |
+| `core_conditional`, `no_gain_without_RICH` | with RICH, WANTS and RESTORE as hypotheses, the learner values the restored world strictly more; without RICH nothing changes | RICH, WANTS, RESTORE (all assumed, none proven) | RICH, RESTORE (empirical); WANTS (a premise about the learner) | **Formal: Derived (Definition-expansion). Interpretive: Empirical-hypothesis** |
+
+**How this relates to the rows above and below.** The P0 premise `SatisfiesLandauerLimit` is
+about information in a learner's history. It cannot be derived for that measure: a one-bit memory
+that flips when it reads a 1 records one bit per step in its history at zero heat. FMIB derives
+the corresponding bound for information the memory *holds*. The headline inequalities of
+`BoundedMemoryDissipation` and `BoundedMemoryLearning` follow from `total_learned_le` with
+`ε = k_B T ln 2` and no assumed price per erasure, for learners that fit the model. No status
+label in this file is changed by FMIB. `FiniteMemoryIntelligenceBound_FOUNDATION_MAP.md` lists
+every result that uses the Intelligence Bound and what each would need before it could lean on
+FMIB: 2 of 69 do today.
+
+---
+
 ## BoundedMemoryLearning / BiosphereErasureBound (the recovered footing)
 
 | Result | Exact Lean conclusion | Required assumptions | NOT established | Status |
@@ -89,7 +132,7 @@ Quot.sound}). INV-4 closed.
 | `bounded_memory_forces_erasure` | `A − E ≤ M ⟹` erasure `E ≥ A − M` | acquisition `A`, capacity `M` reals | a universal per-bit constant | **Conditional** |
 | `erasure_dissipation_floor` | dissipation `≥ ε·(A−M)` | per-erasure cost `ε` as an *operating-regime* assumption | that `ε = k_B T ln 2` universally (reversible-computing loophole explicitly encoded) | **Conditional** |
 | `sustained_learning_bound` | finite-horizon inequality on sustained acquisition | bounded memory + ε-regime | infinite-horizon / acquisition-side floor | **Conditional** |
-| `reversible_regime_imposes_no_bound` | in the reversible regime, no bound | reversibility | — (this is the honest negative result) | **Derived** |
+| `reversible_regime_imposes_no_bound` | with `ε = 0`, the budget inequality holds for every `A` | `ε = 0`, `P, τ ≥ 0` | that a reversible learner escapes every bound: FMIB `total_learned_le` still holds with reversible steps, because heat must carry away the entropy the memory loses | **Derived** (about the ε-ledger only) |
 | `biosphere_erasure_floor`, `erasure_floor_positive`, `stewardship_power_floor` | positive erasure/power floors given `ε_L, D > 0` | `ε_L`, complexity `D`, rate `r` as positives | empirical values of `ε_L`, `D` | **Conditional** |
 
 **Note.** This is the post-Wolpert reconstruction and it is conducted honestly:

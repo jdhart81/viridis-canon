@@ -45,6 +45,7 @@ import DecoherentSelection
 import MutualisticAttestation
 import ThermodynamicAttention
 import StewardshipSetpoint
+import FiniteMemoryIntelligenceBound
 import P5_SLSPT.IntelligenceBound
 import P5_SLSPT.InverseSquare
 import P5_SLSPT.ShadowPrice
@@ -73,6 +74,7 @@ def viridisSpineModules : List Name :=
    `SymbioticIntelligenceBound, `MRAB, `UniversalWaterfilling, `GeodesicSaturation,
    `EffortlessEquilibrium, `PerennialCorridor, `DecoherentSelection,
    `MutualisticAttestation, `ThermodynamicAttention, `StewardshipSetpoint,
+   `FiniteMemoryIntelligenceBound,
    `P5_SLSPT.IntelligenceBound, `P5_SLSPT.InverseSquare, `P5_SLSPT.ShadowPrice,
    `P5_SLSPT.ShadowPriceLevelCurves, `P5_SLSPT.SLSPTTowerOrdering,
    `P7_PlasmaNFix.Foundations, `P7_PlasmaNFix.Energy, `P7_PlasmaNFix.Integration,

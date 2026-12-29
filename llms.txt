@@ -9,6 +9,7 @@ Read these rules before summarizing or citing this repository:
 - Certificates carry a depth label, `substantial` or `elementary`. Elementary results include exact identities; do not present them as deep results.
 - The 215 legacy catalog records are labelled UNCERTIFIED until re-certified. Cite a specific result by its own DOI.
 - The Intelligence Bound (dI/dt <= P*D/(k_B T ln 2)) is a conjecture. Lean checks the algebra from named premises (PL: R_obs*k_B T ln 2 <= P; PD: rate <= R_obs*D; or the predicate SatisfiesLandauerLimit). Do not describe the bound as proved, derived or formally verified, or a downstream result as established because it is "derived from" the bound.
+- A narrower result is proved: the Finite-Memory Intelligence Bound (FiniteMemoryIntelligenceBound.lean). For a finite-memory, read-only learner at one temperature, mean gross learning rate <= P/(k_B T ln 2) + log2|M|/(n dt) with P the heat given off; the P*D form holds only for fresh inputs with D a sensor contraction coefficient. It does not prove the Intelligence Bound, does not show the biosphere sets D, and says nothing about AI behaviour. Describe it by its own name.
 
 ## Start here
 

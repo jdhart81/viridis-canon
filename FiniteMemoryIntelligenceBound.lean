@@ -103,6 +103,15 @@ the model; that this kind of learning
 is intelligence; that the biosphere sets `D`; anything about how an AI would treat living
 systems. The 2025 Intelligence Bound remains a conjecture.
 
+Section 12 (richness lemmas, added 2026-12-28): a world of `n` independent two-state parts holds
+exactly `n` bits to be known while its state count is `2 ^ n` (`rich_world_capacity`,
+`states_double`); locked parts hold one bit (`locked_parts_hold_one_bit`); the ceiling rises with
+power and scales as `T / T'` under cooling (`ceiling_mono_power`, `ceiling_ratio`); effective
+modes lie between 1 and the number of parts (`one_le_modes`, `modes_le_card`); a memory that
+fully knows a world is at least as large (`memory_must_match_world`). These are mathematics about
+the model. They do not show that any real ecosystem has more independent parts, or captures more
+power, when it has more species; that is an empirical question.
+
 Toolchain: leanprover/lean4:v4.28.0
 Mathlib pin: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
 -/
@@ -1667,5 +1676,203 @@ example (K : Unit → Bool → Bool → ℝ) (h : ∀ m m', K () m m' = if m' th
 second, using `log 2 > 0.69`. An upper limit, not a prediction. -/
 example (h : (0.69 : ℝ) < log 2) : 1 / (1.380649e-23 * 300 * log 2) < (3.5e20 : ℝ) := by
   rw [div_lt_iff₀ (by positivity)]; nlinarith
+
+/-! ## 12. Richness: what there is to know, the ceiling, and effective modes -/
+
+section Richness
+
+
+/-- **R1.** No memory can hold more about a world than the log of the number of states the world
+can be in. -/
+theorem info_le_log_card_world {M W : Type} [Fintype M] [Fintype W] [Nonempty W]
+    {j : M → W → ℝ} (hj : IsLaw j) : info j ≤ log (Fintype.card W) :=
+  (info_le_H₂ hj).trans (H_le_log_card (marg₂_pmf hj))
+
+/-- A world of `n` two-state parts has `2 ^ n` states, so its log-count is `n log 2`. -/
+lemma log_card_parts (n : ℕ) : log (Fintype.card (Fin n → Bool) : ℝ) = n * log 2 := by
+  have h : (Fintype.card (Fin n → Bool) : ℝ) = 2 ^ n := by simp
+  rw [h, log_pow]
+
+/-- Each added part doubles the number of world states: the state count is exponential in the
+number of parts. -/
+theorem states_double (n : ℕ) :
+    Fintype.card (Fin (n + 1) → Bool) = 2 * Fintype.card (Fin n → Bool) := by
+  simp [pow_succ, mul_comm]
+
+/-- **R2.** What can be known about a world of `n` two-state parts is at most `n` bits
+(`n log 2` nats). -/
+theorem info_le_parts {M : Type} [Fintype M] (n : ℕ) {j : M → (Fin n → Bool) → ℝ}
+    (hj : IsLaw j) : info j ≤ n * log 2 := by
+  have := info_le_log_card_world hj
+  rwa [log_card_parts] at this
+
+/-- A memory that is a perfect copy of a uniformly distributed world. -/
+noncomputable def copyLaw (A : Type) [Fintype A] [DecidableEq A] : A → A → ℝ :=
+  fun a b => if a = b then (Fintype.card A : ℝ)⁻¹ else 0
+
+/-- The perfect copy is a joint law. -/
+lemma copyLaw_law (A : Type) [Fintype A] [DecidableEq A] [Nonempty A] : IsLaw (copyLaw A) := by
+  have hc : (Fintype.card A : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  refine ⟨fun a b => ?_, ?_⟩
+  · unfold copyLaw; split_ifs <;> positivity
+  · simp [copyLaw, hc]
+
+/-- A perfect copy of a uniform world holds exactly `log |A|`. -/
+theorem info_copyLaw (A : Type) [Fintype A] [DecidableEq A] [Nonempty A] :
+    info (copyLaw A) = log (Fintype.card A) := by
+  have hc : (Fintype.card A : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  have m1 : marg₁ (copyLaw A) = fun _ => (Fintype.card A : ℝ)⁻¹ := by
+    funext a; simp [marg₁, copyLaw]
+  have m2 : marg₂ (copyLaw A) = fun _ => (Fintype.card A : ℝ)⁻¹ := by
+    funext b; simp [marg₂, copyLaw]
+  have hH : H (fun _ : A => (Fintype.card A : ℝ)⁻¹) = log (Fintype.card A) := by
+    simp [H, log_inv, hc]
+  have h2 : H₂ (copyLaw A) = log (Fintype.card A) := by
+    have e : ∀ a : A, ∑ b, copyLaw A a b * log (copyLaw A a b)
+        = (Fintype.card A : ℝ)⁻¹ * log ((Fintype.card A : ℝ)⁻¹) := by
+      intro a
+      rw [Finset.sum_eq_single a]
+      · simp [copyLaw]
+      · intro b _ hb; simp [copyLaw, Ne.symm hb]
+      · simp
+    simp [H₂, e, log_inv, hc]
+  rw [info, m1, m2, hH, h2]; ring
+
+/-- **R3 · Richness sets what there is to know.** For a world of `n` two-state parts, every memory
+holds at most `n` bits about it, and a perfect copy of the uniform world holds exactly `n` bits.
+So what there is to know grows in step with the number of parts (linearly), while the number of
+states grows exponentially (`states_double`). Non-vacuity: the second half exhibits the law.
+Negative control: `locked_parts_hold_one_bit`. -/
+theorem rich_world_capacity (n : ℕ) :
+    (∀ (M : Type) [Fintype M] (j : M → (Fin n → Bool) → ℝ), IsLaw j → info j ≤ n * log 2) ∧
+    info (copyLaw (Fin n → Bool)) = n * log 2 := by
+  refine ⟨fun M _ j hj => info_le_parts n hj, ?_⟩
+  rw [info_copyLaw, log_card_parts]
+
+/-- One more independent part adds exactly one bit to what a perfect copy holds. -/
+theorem one_more_part_one_more_bit (n : ℕ) :
+    info (copyLaw (Fin (n + 1) → Bool)) = info (copyLaw (Fin n → Bool)) + log 2 := by
+  rw [(rich_world_capacity (n + 1)).2, (rich_world_capacity n).2]; push_cast; ring
+
+/-- The energy ceiling of T1, in bits per unit time, as a function of power and temperature. -/
+noncomputable def ceiling (kB T P : ℝ) : ℝ := P / (kB * T * log 2)
+
+/-- **R4.** More power raises the ceiling. -/
+theorem ceiling_mono_power {kB T P P' : ℝ} (hkB : 0 < kB) (hT : 0 < T) (h : P ≤ P') :
+    ceiling kB T P ≤ ceiling kB T P' := by
+  have := log_pos (by norm_num : (1 : ℝ) < 2)
+  unfold ceiling; gcongr
+
+/-- **R5.** A lower temperature raises the ceiling. -/
+theorem ceiling_anti_temp {kB T T' P : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hTT : T ≤ T')
+    (hP : 0 ≤ P) : ceiling kB T' P ≤ ceiling kB T P := by
+  have := log_pos (by norm_num : (1 : ℝ) < 2)
+  unfold ceiling; gcongr
+
+/-- **R6.** Cooling from `T` to `T'` at fixed power multiplies the ceiling by exactly `T / T'`.
+A few kelvin near 300 K is about one percent (see the example below): any large rise in the
+ceiling has to come from power, not from cooling. -/
+theorem ceiling_ratio {kB T T' P : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hT' : 0 < T') (hP : P ≠ 0) :
+    ceiling kB T' P / ceiling kB T P = T / T' := by
+  have := (log_pos (by norm_num : (1 : ℝ) < 2)).ne'
+  unfold ceiling; field_simp
+
+/-- Worked number: cooling from 300 K to 297 K raises the ceiling by less than 1.1 percent. -/
+example : (300 : ℝ) / 297 < 1.011 := by norm_num
+
+/-- Effective number of independently varying parts (participation ratio) of non-negative
+variances `v`: `(Σ v)² / Σ v²`. This is the quantity estimated from field data. -/
+noncomputable def modes {ι : Type} [Fintype ι] (v : ι → ℝ) : ℝ := (∑ i, v i) ^ 2 / ∑ i, v i ^ 2
+
+/-- **R7.** The effective number of modes never exceeds the number of parts. -/
+theorem modes_le_card {ι : Type} [Fintype ι] (v : ι → ℝ) (h : 0 < ∑ i, v i ^ 2) :
+    modes v ≤ Fintype.card ι := by
+  unfold modes; rw [div_le_iff₀ h]
+  simpa using sq_sum_le_card_mul_sum_sq (s := (univ : Finset ι)) (f := v)
+
+/-- The effective number of modes is at least one. -/
+theorem one_le_modes {ι : Type} [Fintype ι] (v : ι → ℝ) (hv : ∀ i, 0 ≤ v i)
+    (h : 0 < ∑ i, v i ^ 2) : 1 ≤ modes v := by
+  unfold modes; rw [le_div_iff₀ h, one_mul]
+  calc ∑ i, v i ^ 2 ≤ ∑ i, v i * ∑ k, v k := sum_le_sum fun i _ => by
+        rw [sq]; exact mul_le_mul_of_nonneg_left
+          (single_le_sum (fun k _ => hv k) (mem_univ i)) (hv i)
+    _ = (∑ i, v i) ^ 2 := by rw [← sum_mul, sq]
+
+/-- Non-vacuity for R7: when every part varies equally, modes equal the number of parts. -/
+theorem modes_const {ι : Type} [Fintype ι] [Nonempty ι] {c : ℝ} (hc : 0 < c) :
+    modes (fun _ : ι => c) = Fintype.card ι := by
+  have hn : (Fintype.card ι : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  simp [modes]; field_simp
+
+/-- Negative control for "richer means more modes": if one part carries all the variation, there
+is one mode however many parts there are. Richness alone does not force more modes. -/
+theorem modes_single {ι : Type} [Fintype ι] [DecidableEq ι] (i₀ : ι) {c : ℝ} (hc : c ≠ 0) :
+    modes (fun i => if i = i₀ then c else 0) = 1 := by
+  simp [modes, hc]
+
+/-- No memory can hold more than the log of its own number of states. -/
+theorem info_le_log_card_memory {M W : Type} [Fintype M] [Fintype W] [Nonempty M]
+    {j : M → W → ℝ} (hj : IsLaw j) : info j ≤ log (Fintype.card M) :=
+  (info_le_H₁ hj).trans (H_le_log_card (marg₁_pmf hj))
+
+/-- **R8 · A learner must be as rich as what it fully knows.** A memory that holds everything
+about a world (`log |W|`) has at least as many states as the world. -/
+theorem memory_must_match_world {M W : Type} [Fintype M] [Fintype W] [Nonempty M] [Nonempty W]
+    {j : M → W → ℝ} (hj : IsLaw j) (hfull : info j = log (Fintype.card W)) :
+    Fintype.card W ≤ Fintype.card M := by
+  have h := info_le_log_card_memory hj
+  rw [hfull] at h
+  have := (log_le_log_iff (by exact_mod_cast Fintype.card_pos)
+    (by exact_mod_cast Fintype.card_pos)).mp h
+  exact_mod_cast this
+
+/-- **R9.** A static world of `n` parts yields at most `n` bits in total, however long the run
+and whatever the energy spent (T-static with the count made explicit). -/
+theorem static_rich_world_total {M : Type} [Fintype M] (n : ℕ) (R : Run M (Fin n → Bool))
+    (hstatic : ∀ t, R.j (t + 1) = push (R.U t).K (R.j t)) (k : ℕ) :
+    ∑ t ∈ range k, learned (R.U t).K (R.j t) ≤ n * log 2 := by
+  have := static_world_learning_bounded R hstatic k
+  rwa [log_card_parts] at this
+
+/-- A law carried by two points has entropy at most one bit. -/
+lemma H_le_log_two_of_two_point {A : Type} [Fintype A] [DecidableEq A] {p : A → ℝ}
+    (hp : IsPMF p) {c₁ c₂ : A} (hne : c₁ ≠ c₂) (hsupp : ∀ a, a ≠ c₁ → a ≠ c₂ → p a = 0) :
+    H p ≤ log 2 := by
+  have hsum : ∀ f : A → ℝ, (∀ a, a ≠ c₁ → a ≠ c₂ → f a = 0) → ∑ a, f a = f c₁ + f c₂ := by
+    intro f hf
+    rw [← Finset.sum_subset (Finset.subset_univ ({c₁, c₂} : Finset A)) (fun a _ ha => by
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at ha
+      exact hf a ha.1 ha.2), Finset.sum_pair hne]
+  let q : Bool → ℝ := fun b => if b then p c₁ else p c₂
+  have hq : IsPMF q := ⟨fun b => by cases b <;> simp [q, hp.1], by
+    have := hsum p hsupp
+    simp only [Fintype.sum_bool, q]; simp only [if_true, Bool.false_eq_true, if_false]
+    rw [← this]; exact hp.2⟩
+  have hHq := H_le_log_card hq
+  have e : H p = H q := by
+    unfold H
+    rw [hsum (fun a => p a * log (p a)) (fun a h1 h2 => by simp [hsupp a h1 h2])]
+    simp [q]
+  rw [e]; simpa using hHq
+
+/-- **Negative control for R3: the parts must vary independently.** If the `n + 1` parts are
+locked together (the world is always all-true or all-false), no memory holds more than one bit
+about it, however many parts there are. Counting parts is not enough. -/
+theorem locked_parts_hold_one_bit (n : ℕ) {M : Type} [Fintype M]
+    {j : M → (Fin (n + 1) → Bool) → ℝ} (hj : IsLaw j)
+    (hlock : ∀ w, w ≠ (fun _ => true) → w ≠ (fun _ => false) → marg₂ j w = 0) :
+    info j ≤ log 2 :=
+  (info_le_H₂ hj).trans (H_le_log_two_of_two_point (marg₂_pmf hj)
+    (by intro h; have := congrFun h 0; simp at this) hlock)
+
+/-- The locked-world hypothesis can be met. -/
+example (n : ℕ) : ∃ j : Unit → (Fin (n + 1) → Bool) → ℝ, IsLaw j ∧
+    ∀ w, w ≠ (fun _ => true) → w ≠ (fun _ => false) → marg₂ j w = 0 := by
+  classical
+  refine ⟨fun _ w => if w = (fun _ => true) then 1 else 0, ⟨fun _ w => by dsimp only; split_ifs <;> norm_num,
+    by simp⟩, fun w h _ => by simp [marg₂, h]⟩
+
+end Richness
 
 end Viridis.FiniteMemoryIntelligenceBound

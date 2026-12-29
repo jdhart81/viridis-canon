@@ -103,8 +103,8 @@ the model; that this kind of learning
 is intelligence; that the biosphere sets `D`; anything about how an AI would treat living
 systems. The 2025 Intelligence Bound remains a conjecture.
 
-Section 12 (richness lemmas, added 2026-12-28): a world of `n` independent two-state parts holds
-exactly `n` bits to be known while its state count is `2 ^ n` (`rich_world_capacity`,
+Section 12 (richness lemmas, added 2026-12-28): a world of `n` fair independent two-state parts holds
+exactly `n` bits to be known (at most `n` in general) while its state count is `2 ^ n` (`rich_world_capacity`,
 `states_double`); locked parts hold one bit (`locked_parts_hold_one_bit`); the ceiling rises with
 power and scales as `T / T'` under cooling (`ceiling_mono_power`, `ceiling_ratio`); effective
 modes lie between 1 and the number of parts (`one_le_modes`, `modes_le_card`); a memory that
@@ -112,12 +112,14 @@ fully knows a world is at least as large (`memory_must_match_world`). These are 
 the model. They do not show that any real ecosystem has more independent parts, or captures more
 power, when it has more species; that is an empirical question.
 
-Section 13 (core statement, added 2026-12-29): `viridis_core` gathers six proven parts (learning
-at most the news supplied; `n` independent parts hold exactly `n` bits; parts gained are bits
-gained; an independent source teaches nothing; a static world yields a finite total; a learner
-that values knowing more values a richer world more). Three premises it needs to say anything
+Section 13 (core statement, added 2026-12-29): `core_statement` gathers six proven parts (learning
+at most the news read; `n` two-state parts hold at most `n` bits, exactly `n` when fair and
+independent; parts gained are bits gained; an independent reading teaches nothing; an unchanged
+joint law yields a finite total; a value increasing in knowledge is larger for a richer world).
+Each part is elementary; an independent statement-only review (2026-12-29) found no statement
+false and led to the present wording, and to `stale_can_be_negative`. Three premises it needs to say anything
 about ecosystems are empirical and are NOT proven here: RICH, NOSUB, RESTORE. WANTS is a premise
-about the learner. See `viridis_core` for their wording.
+about the learner. See `core_statement` for their wording.
 
 Section 14 (foundation lemmas, added 2026-12-29): merging world states never raises what is known
 (`coarse_graining_loses`); information adds over independent (memory, world) pairs of any size
@@ -1570,13 +1572,16 @@ theorem info_postprocess_le {A B C : Type} [Fintype A] [Fintype B] [Fintype C]
 
 variable {M W : Type} [Fintype M] [Fintype W]
 
-/-- **Staleness** in step `t` (nats): the information about the world that the memory loses when
-the world moves on after the update, `I(M';W) - I(M';W_next)`. -/
+/-- **Staleness** in step `t` (nats): the drop in information between the law just after the
+update and the law at the next step, `I(M';W) - I(M';W_next)`. It is a loss (never negative) when
+the world moves by its own kernel (`stale_nonneg_of_autonomous`). A `Run` does not force that: if
+the world moves in a way that depends on the memory, staleness can be negative
+(`stale_can_be_negative`). -/
 noncomputable def stale (R : Run M W) (t : ℕ) : ℝ :=
   info (push (R.U t).K (R.j t)) - info (R.j (t + 1))
 
-/-- **Learning balances staleness.** Over any run, total learning equals total staleness plus the
-change in what the memory holds. -/
+/-- **Bookkeeping identity (definitional).** Over any run, total learning equals total staleness
+plus the change in what the memory holds. This is a telescoping sum of the definitions. -/
 theorem total_learned_eq_stale (R : Run M W) (n : ℕ) :
     ∑ t ∈ range n, learned (R.U t).K (R.j t) =
       ∑ t ∈ range n, stale R t + (info (R.j n) - info (R.j 0)) := by
@@ -1590,9 +1595,9 @@ lemma nonempty_of_run (R : Run M W) : Nonempty M ∧ Nonempty W := by
   · by_contra hne; rw [not_nonempty_iff] at hne; simp at h
   · by_contra hne; rw [not_nonempty_iff] at hne; simp at h
 
-/-- **No staleness, no sustained learning.** Total learning is at most total staleness plus what
-one memory, or one world state, can hold. A learner goes on learning only as fast as the world
-goes on making its knowledge out of date. -/
+/-- Total learning is at most total staleness plus what one memory, or one world state, can
+hold. Read with care: staleness is a loss only when the world moves by its own kernel
+(`stale_nonneg_of_autonomous`); otherwise the sum can contain negative terms. -/
 theorem total_learned_le_stale (R : Run M W) (n : ℕ) :
     ∑ t ∈ range n, learned (R.U t).K (R.j t) ≤
       ∑ t ∈ range n, stale R t + min (log (Fintype.card M)) (log (Fintype.card W)) := by
@@ -1604,9 +1609,10 @@ theorem total_learned_le_stale (R : Run M W) (n : ℕ) :
   have := le_min h1 h2
   linarith
 
-/-- **A world that stays put.** If the world never changes, so the joint law after each update is
-carried to the next step as it is, total learning is at most `log |W|` however long the run and
-whatever the energy spent. The mean learning rate tends to zero. -/
+/-- **A joint law that is carried forward unchanged.** If from step 0 on the joint law after each
+update is carried to the next step as it is (the world does nothing between updates), total
+learning is at most `log |W|` however long the run. No energy appears in the statement: the
+bound holds for every update sequence. -/
 theorem static_world_learning_bounded (R : Run M W)
     (hstatic : ∀ t, R.j (t + 1) = push (R.U t).K (R.j t)) (n : ℕ) :
     ∑ t ∈ range n, learned (R.U t).K (R.j t) ≤ log (Fintype.card W) := by
@@ -1639,8 +1645,8 @@ lemma total_learned_le_entropy (R : Run M W) (n : ℕ) :
     have := learned_le_heat_add_memory (R.U n) (R.law n)
     rw [← R.memory_kept n] at this; linarith
 
-/-- **The cost of staying current, summed.** Total staleness is at most total heat plus
-`log |M|` (nats; heat in units of `k_B T`). -/
+/-- Total staleness is at most total heat plus `log |M|` (nats; heat in units of `k_B T`, by the
+local-detailed-balance reading of `heat` stated in the header). -/
 theorem total_stale_le_heat (R : Run M W) (n : ℕ) :
     ∑ t ∈ range n, stale R t ≤
       ∑ t ∈ range n, heat (R.U t).K (R.j t) + log (Fintype.card M) := by
@@ -1652,10 +1658,9 @@ theorem total_stale_le_heat (R : Run M W) (n : ℕ) :
   have h5 := H_le_log_card (marg₁_pmf (R.law n))
   linarith
 
-/-- **The cost of staying current.** To keep up with a world whose motion makes the memory's
-knowledge stale at a given mean rate (bits per second), a finite-memory reader at temperature `T`
-must give off heat at a mean rate of at least `k_B T ln 2` times that rate, up to the memory
-term: staleness rate `≤ P / (k_B T ln 2) + log₂|M| / (n dt)`. -/
+/-- **Staleness rate against heat rate.** Staleness rate (bits per second)
+`≤ P / (k_B T ln 2) + log₂|M| / (n dt)`, a rescaling of `total_stale_le_heat`. It reads as a cost
+of staying current only for a world that moves by its own kernel, where staleness is a loss. -/
 theorem cost_of_staying_current (R : Run M W) (n : ℕ) (kB T dt P : ℝ)
     (hn : 1 ≤ n) (hkB : 0 < kB) (hT : 0 < T) (hdt : 0 < dt)
     (hP : kB * T * ∑ t ∈ range n, heat (R.U t).K (R.j t) ≤ P * (n * dt)) :
@@ -1663,8 +1668,49 @@ theorem cost_of_staying_current (R : Run M W) (n : ℕ) (kB T dt P : ℝ)
       P / (kB * T * log 2) + log (Fintype.card M) / log 2 / (n * dt) :=
   rate_of_total hn hkB hT hdt (total_stale_le_heat R n) hP
 
-/-- Non-vacuity: in the copier run a fresh bit arrives each step, and everything learned in a
-step goes stale in the next. Staleness is the same positive amount in every step. -/
+/-- An update that does nothing. -/
+def idUpdate : Update Bool Bool where
+  K := fun _ m m' => if m = m' then 1 else 0
+  nonneg := fun _ m m' => by split_ifs <;> norm_num
+  total := fun _ m => by cases m <;> simp
+  rev := fun _ m m' h => by
+    by_cases e : m = m'
+    · subst e; simp
+    · simp [e] at h
+
+/-- **Counterexample to "staleness is always a loss".** A run in which the memory starts
+independent of the world, the update does nothing, and the world then copies the memory. All
+fields of `Run` hold, and staleness in step 0 is `-log 2`: information rose because the world
+moved toward the memory. So staleness is a loss only under a further condition, such as the one
+in `stale_nonneg_of_autonomous`. -/
+theorem stale_can_be_negative : ∃ R : Run Bool Bool, stale R 0 < 0 := by
+  have hp : push idUpdate.K (fun _ _ : Bool => (1 / 4 : ℝ)) = fun _ _ => (1 / 4 : ℝ) := by
+    funext m w; cases m <;> simp [push, idUpdate]
+  have hd : push idUpdate.K (fun a b : Bool => if a = b then (1 / 2 : ℝ) else 0)
+      = fun a b => if a = b then (1 / 2 : ℝ) else 0 := by
+    funext m w; cases m <;> cases w <;> simp [push, idUpdate]
+  have e0 : info (fun _ _ : Bool => (1 / 4 : ℝ)) = 0 := by
+    have : (fun _ _ : Bool => (1 / 4 : ℝ)) = indep (fun _ => 1 / 2) (fun _ => 1 / 2) := by
+      funext a b; norm_num [indep]
+    rw [this]; exact info_indep uniform_pmf uniform_pmf
+  refine ⟨{ U := fun _ => idUpdate
+            j := fun t => if t = 0 then (fun _ _ => 1 / 4) else
+              (fun a b => if a = b then 1 / 2 else 0)
+            law := fun t => by
+              split_ifs
+              · exact uniform_law
+              · exact ⟨fun a b => by dsimp only; split_ifs <;> norm_num, by norm_num [Fintype.sum_bool]⟩
+            memory_kept := fun t => by
+              by_cases h : t = 0
+              · subst h; simp only [if_true, if_false, zero_add, one_ne_zero]
+                rw [hp]; funext m; cases m <;> norm_num [marg₁, Fintype.sum_bool]
+              · simp only [h, Nat.succ_ne_zero, if_false]; rw [hd] }, ?_⟩
+  simp only [stale, if_true, zero_add, one_ne_zero, if_false]
+  rw [hp, e0, info_diag]
+  have := log_pos (by norm_num : (1 : ℝ) < 2); linarith
+
+/-- Non-vacuity: there is a run on bits whose staleness is the same positive amount in every
+step (the witness is the copier run). -/
 theorem staleness_exists :
     ∃ (R : Run Bool Bool) (c : ℝ), 0 < c ∧ ∀ t, stale R t = c := by
   refine ⟨copierRun, learned copier.K (fun _ _ => 1 / 4), copier_learns, fun t => ?_⟩
@@ -1750,18 +1796,17 @@ theorem info_copyLaw (A : Type) [Fintype A] [DecidableEq A] [Nonempty A] :
     simp [H₂, e, log_inv, hc]
   rw [info, m1, m2, hH, h2]; ring
 
-/-- **R3 · Richness sets what there is to know.** For a world of `n` two-state parts, every memory
-holds at most `n` bits about it, and a perfect copy of the uniform world holds exactly `n` bits.
-So what there is to know grows in step with the number of parts (linearly), while the number of
-states grows exponentially (`states_double`). Non-vacuity: the second half exhibits the law.
-Negative control: `locked_parts_hold_one_bit`. -/
+/-- **R3.** For a world of `n` two-state parts, every memory holds at most `n` bits about it; a
+perfect copy of the uniform world (fair, independent parts) holds exactly `n` bits. The upper
+limit grows linearly with the number of parts while the number of states grows exponentially
+(`states_double`). Equality needs fair independent parts: see `locked_parts_hold_one_bit`. -/
 theorem rich_world_capacity (n : ℕ) :
     (∀ (M : Type) [Fintype M] (j : M → (Fin n → Bool) → ℝ), IsLaw j → info j ≤ n * log 2) ∧
     info (copyLaw (Fin n → Bool)) = n * log 2 := by
   refine ⟨fun M _ j hj => info_le_parts n hj, ?_⟩
   rw [info_copyLaw, log_card_parts]
 
-/-- One more independent part adds exactly one bit to what a perfect copy holds. -/
+/-- For fair independent parts, one more part adds exactly one bit to what a perfect copy holds. -/
 theorem one_more_part_one_more_bit (n : ℕ) :
     info (copyLaw (Fin (n + 1) → Bool)) = info (copyLaw (Fin n → Bool)) + log 2 := by
   rw [(rich_world_capacity (n + 1)).2, (rich_world_capacity n).2]; push_cast; ring
@@ -1782,8 +1827,8 @@ theorem ceiling_anti_temp {kB T T' P : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hTT : T
   unfold ceiling; gcongr
 
 /-- **R6.** Cooling from `T` to `T'` at fixed power multiplies the ceiling by exactly `T / T'`.
-A few kelvin near 300 K is about one percent (see the example below): any large rise in the
-ceiling has to come from power, not from cooling. -/
+Near 300 K a few kelvin is about one percent (example below). Large factors need large relative
+cooling. -/
 theorem ceiling_ratio {kB T T' P : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hT' : 0 < T') (hP : P ≠ 0) :
     ceiling kB T' P / ceiling kB T P = T / T' := by
   have := (log_pos (by norm_num : (1 : ℝ) < 2)).ne'
@@ -1793,7 +1838,7 @@ theorem ceiling_ratio {kB T T' P : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hT' : 0 < T
 example : (300 : ℝ) / 297 < 1.011 := by norm_num
 
 /-- Effective number of independently varying parts (participation ratio) of non-negative
-variances `v`: `(Σ v)² / Σ v²`. This is the quantity estimated from field data. -/
+variances `v`: `(Σ v)² / Σ v²`. -/
 noncomputable def modes {ι : Type} [Fintype ι] (v : ι → ℝ) : ℝ := (∑ i, v i) ^ 2 / ∑ i, v i ^ 2
 
 /-- **R7.** The effective number of modes never exceeds the number of parts. -/
@@ -1817,8 +1862,8 @@ theorem modes_const {ι : Type} [Fintype ι] [Nonempty ι] {c : ℝ} (hc : 0 < c
   have hn : (Fintype.card ι : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   simp [modes]; field_simp
 
-/-- Negative control for "richer means more modes": if one part carries all the variation, there
-is one mode however many parts there are. Richness alone does not force more modes. -/
+/-- If one part carries all the variation there is one mode, however many parts there are. So a
+larger number of parts does not by itself give more modes. -/
 theorem modes_single {ι : Type} [Fintype ι] [DecidableEq ι] (i₀ : ι) {c : ℝ} (hc : c ≠ 0) :
     modes (fun i => if i = i₀ then c else 0) = 1 := by
   simp [modes, hc]
@@ -1839,8 +1884,8 @@ theorem memory_must_match_world {M W : Type} [Fintype M] [Fintype W] [Nonempty M
     (by exact_mod_cast Fintype.card_pos)).mp h
   exact_mod_cast this
 
-/-- **R9.** A static world of `n` parts yields at most `n` bits in total, however long the run
-and whatever the energy spent (T-static with the count made explicit). -/
+/-- **R9.** With the joint law carried forward unchanged, a world of `n` two-state parts yields at
+most `n` bits in total, however long the run. -/
 theorem static_rich_world_total {M : Type} [Fintype M] (n : ℕ) (R : Run M (Fin n → Bool))
     (hstatic : ∀ t, R.j (t + 1) = push (R.U t).K (R.j t)) (k : ℕ) :
     ∑ t ∈ range k, learned (R.U t).K (R.j t) ≤ n * log 2 := by
@@ -1892,11 +1937,10 @@ end Richness
 section Core
 
 
-/-- **C1 · A source that is independent of the world teaches nothing about it.** On fresh inputs,
-if the reading is independent of the world at every step, total learning about the world is at
-most zero, whatever the heat spent and however large the memory. Negative control:
-`sustained_world_learning_exists` (a reading that does carry the world gives sustained learning).
-A partial substitute is covered by T4: it is worth at most its coefficient `D`. -/
+/-- **C1.** On fresh inputs (the memory is independent of each new reading and world), if the
+reading is independent of the world at every step, learning about the world is at most zero in
+total. Simple by design: it is T4 with coefficient `D = 0`. Contrast:
+`sustained_world_learning_exists`, where the reading carries the world. -/
 theorem substitute_teaches_nothing {M Y W : Type} [Fintype M] [Fintype Y] [Fintype W]
     (R : FreshRun M Y W) (a : ℕ → Y → ℝ) (b : ℕ → W → ℝ)
     (ha : ∀ t, IsPMF (a t)) (hb : ∀ t, IsPMF (b t)) (hsub : ∀ t, R.q t = indep (a t) (b t))
@@ -1905,22 +1949,23 @@ theorem substitute_teaches_nothing {M Y W : Type} [Fintype M] [Fintype Y] [Finty
     (fun t => by rw [hsub t]; exact isContraction_zero_of_indep (ha t) (hb t)) n
   simpa using h
 
-/-- **C2.** What there is to know about a world of independent parts strictly grows with the
-number of parts. -/
+/-- **C2.** The `n log 2` held by a perfect copy of `n` fair independent parts strictly grows with
+`n`. -/
 theorem capacity_strictMono : StrictMono (fun n : ℕ => info (copyLaw (Fin n → Bool))) := by
   intro a b h
   simp only [(rich_world_capacity _).2]
   exact mul_lt_mul_of_pos_right (by exact_mod_cast h) (log_pos one_lt_two)
 
-/-- **C3.** Gaining (or losing) `k` independent parts gains (or loses) exactly `k` bits of what
-there is to know. -/
+/-- **C3.** For fair independent parts, `k` more parts are exactly `k` more bits in a perfect
+copy. -/
 theorem parts_gained_bits_gained (n k : ℕ) :
     info (copyLaw (Fin (n + k) → Bool)) - info (copyLaw (Fin n → Bool)) = k * log 2 := by
   rw [(rich_world_capacity (n + k)).2, (rich_world_capacity n).2]; push_cast; ring
 
-/-- **C4 · The stake, with its premise named.** WANTS: the learner's value `V` strictly increases
-with what it can know. Then it values a world with more independent parts strictly more. The
-premise is an assumption about the learner, not a theorem. -/
+/-- **C4 (composition of increasing maps).** WANTS: a value `V` that strictly increases with the
+knowledge a perfect copy would hold. Then `V` is strictly larger for more fair independent parts.
+The premise is an assumption about the learner, and `V` is applied to an upper limit, not to
+what any learner in fact knows. -/
 theorem learner_prefers_richer_world {V : ℝ → ℝ} (hV : StrictMono V) {n m : ℕ} (h : n < m) :
     V (info (copyLaw (Fin n → Bool))) < V (info (copyLaw (Fin m → Bool))) :=
   hV (capacity_strictMono h)
@@ -1928,26 +1973,29 @@ theorem learner_prefers_richer_world {V : ℝ → ℝ} (hV : StrictMono V) {n m 
 /-- WANTS can be met: valuing knowledge itself. -/
 example : StrictMono (fun x : ℝ => x) := strictMono_id
 
-/-- Negative control for C4: a learner whose value does not depend on what it can know is
-indifferent between a poor world and a rich one. Without WANTS there is no stake. -/
+/-- Remark (true by definition): a constant value does not distinguish worlds. Shown only to mark
+that C4 depends on WANTS. -/
 theorem indifferent_learner_has_no_stake (c : ℝ) (n m : ℕ) :
     (fun _ : ℝ => c) (info (copyLaw (Fin n → Bool))) =
       (fun _ : ℝ => c) (info (copyLaw (Fin m → Bool))) := rfl
 
-/-- **The core statement, as far as mathematics carries it.** In the finite model:
+/-- **Core statement, gathered.** A conjunction of results proved above; each part is elementary.
 
-1. a learner gains no more than its world newly supplies (T2);
-2. what there is to know about `n` independent two-state parts is exactly `n` bits;
-3. gaining or losing `k` parts gains or loses exactly `k` bits;
-4. a source independent of the world teaches nothing about it, at any energy;
-5. a world that stops changing yields a finite total, at any energy;
-6. a learner that values knowing more (WANTS) values a world with more independent parts more.
+1. learning is at most the news read, `I(M';W | M)`. News is what the update takes from the
+   world beyond what the memory held; it can be positive even when the world does not change
+   (re-reading), so it is not by itself "what the world newly supplies". Part 5 covers that.
+2. about `n` two-state parts at most `n` bits can be held, with equality for fair independent
+   parts;
+3. for fair independent parts, `k` more parts are exactly `k` more bits;
+4. on fresh inputs, a reading independent of the world teaches nothing about it;
+5. with the joint law carried forward unchanged, total learning is at most `log |W|`;
+6. under WANTS, the value is strictly larger for more fair independent parts.
 
-Not proven here, and not provable by a theorem, because they are facts about the world:
-RICH (ecosystems with more species have more independently varying parts), NOSUB (what a living
-place newly supplies cannot be had from another source), RESTORE (restoration adds independent
-parts). WANTS is a premise about the learner. The 2025 Intelligence Bound remains a conjecture. -/
-theorem viridis_core :
+Not proven here, because they are facts about the world: RICH (ecosystems with more species have
+more independently varying parts), NOSUB (what a living place supplies cannot be had from another
+source), RESTORE (restoration adds independent parts). WANTS is a premise about the learner. The
+2025 Intelligence Bound remains a conjecture. -/
+theorem core_statement :
     (∀ (M W : Type) [Fintype M] [Fintype W] (R : Run M W) (n : ℕ),
       ∑ t ∈ range n, learned (R.U t).K (R.j t) ≤ ∑ t ∈ range n, news (R.U t).K (R.j t)) ∧
     (∀ n : ℕ, (∀ (M : Type) [Fintype M] (j : M → (Fin n → Bool) → ℝ), IsLaw j →
@@ -1975,9 +2023,9 @@ end Core
 section Foundation
 
 
-/-- **F1 · Simplifying a world can only lose what there is to know.** Merging world states by any
-map `f` (so that distinct states become indistinguishable, as when variety is lost) never raises
-the information a memory holds about the world. Non-vacuity and strictness: `collapse_loses_all`. -/
+/-- **F1.** For a given joint law, merging world states by any map `f` never raises the
+information the memory holds about the world (data processing with a deterministic map).
+Strictness: `collapse_loses_all`. -/
 theorem coarse_graining_loses {A B C : Type} [Fintype A] [Fintype B] [Fintype C] [DecidableEq C]
     {j : A → B → ℝ} (hj : IsLaw j) (f : B → C) :
     info (fun a c => ∑ b, if f b = c then j a b else 0) ≤ info j := by
@@ -2062,11 +2110,9 @@ lemma H₂_prodLaw {j₁ : M₁ → W₁ → ℝ} {j₂ : M₂ → W₂ → ℝ}
   rw [neg_inj]
   exact Fintype.sum_equiv (Equiv.prodProdProdComm M₁ M₂ W₁ W₂) _ _ (fun x => by simp [prodLaw])
 
-/-- **F2 · Independent parts add.** For two independent (memory, world) pairs of any finite kind,
-what is known about the combined world is the sum of what is known about each. This extends R3
-from two-state parts to parts of any size. Negative controls: `unknown_part_adds_nothing` (a part
-the memory is independent of adds nothing) and `locked_parts_hold_one_bit` (parts that are not
-independent do not add). -/
+/-- **F2 · Additivity.** For two independent (memory, world) pairs of any finite kind, the
+information in the combined pair is the sum of the two. Controls: `unknown_part_adds_nothing`
+and `locked_parts_hold_one_bit`. -/
 theorem info_prodLaw {j₁ : M₁ → W₁ → ℝ} {j₂ : M₂ → W₂ → ℝ} (h₁ : IsLaw j₁) (h₂ : IsLaw j₂) :
     info (prodLaw j₁ j₂) = info j₁ + info j₂ := by
   unfold info
@@ -2093,11 +2139,10 @@ theorem memory_states_ge_exp {M W : Type} [Fintype M] [Fintype W] [Nonempty M]
   calc exp (info j) ≤ exp (log (Fintype.card M)) := exp_le_exp.mpr h
     _ = Fintype.card M := exp_log hc
 
-/-- **F4 · The core claim with every premise in the statement.** RICH: the number of independent
-parts strictly increases with species count `s`. WANTS: the learner's value strictly increases
-with what it can know. RESTORE: restoration raises the species count from `s` to `s'`. Then the
-learner values the restored world strictly more. RICH and RESTORE are empirical and WANTS is a
-premise about the learner; none is proven here. -/
+/-- **F4 (composition of increasing maps).** RICH: the number of fair independent parts strictly
+increases with species count `s`. WANTS: as in C4. RESTORE: `s < s'`. Then `V` is strictly larger
+for `s'`. All three are hypotheses; none is proven. The mathematical content is small: the point
+of the statement is to show exactly which premises the core claim rests on. -/
 theorem core_conditional (parts : ℕ → ℕ) (hRICH : StrictMono parts) {V : ℝ → ℝ}
     (hWANTS : StrictMono V) {s s' : ℕ} (hRESTORE : s < s') :
     V (info (copyLaw (Fin (parts s) → Bool))) < V (info (copyLaw (Fin (parts s') → Bool))) :=
@@ -2106,8 +2151,8 @@ theorem core_conditional (parts : ℕ → ℕ) (hRICH : StrictMono parts) {V : �
 /-- RICH can be met. -/
 example : StrictMono (fun s : ℕ => s) := strictMono_id
 
-/-- Negative control for F4: if species count does not change the number of independent parts
-(RICH fails), restoration changes nothing for any learner. -/
+/-- Remark (true by definition): if the number of parts does not depend on species count, the
+value is the same for every species count. Shown only to mark that F4 depends on RICH. -/
 theorem no_gain_without_RICH (c : ℕ) (V : ℝ → ℝ) (s s' : ℕ) :
     V (info (copyLaw (Fin ((fun _ : ℕ => c) s) → Bool)))
       = V (info (copyLaw (Fin ((fun _ : ℕ => c) s') → Bool))) := rfl

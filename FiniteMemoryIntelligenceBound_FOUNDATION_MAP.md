@@ -139,3 +139,18 @@ None of these is proven, used or implied by T1 to T6.
 | An AI would therefore protect living systems. | Conjecture (behavioural and economic). It needs the two claims above, plus that living systems are a data source with no cheaper substitute, plus that the system acts on this. | (a) Measure bits learned per joule and task gain per joule for a capable model trained with and without biosphere-derived data, against synthetic or archived substitutes. The claim fails if removing live ecological data costs no measurable capability. (b) Put agents in resource-allocation trials where preserving a living data source competes with a cheaper substitute. The claim fails if capable agents reliably take the substitute. Note that the energy limit is far from binding: at 20 W and 300 K it allows about 7 × 10²¹ bits/s. |
 
 **The physical claim itself** (LDB plus MODEL describes a real memory) is also testable and is not established by Lean. A bead in a two-well optical trap, used as a one-bit memory that tracks a randomly switching signal: sustained average heat below k_B T ln 2 (about 2.9 × 10⁻²¹ J at 300 K) per bit of `learned`, over many cycles, would refute it. Run the toggle as a control.
+
+
+## Corrections after the independent statement-only review (2026-12-29)
+
+A reviewer who saw only the statements of sections 10, 12, 13 and 14 tested 61 statements on at
+least 20,000 random instances each. None was false. The review changed the wording as follows.
+
+- Staleness is a loss only when the world moves by its own kernel. In a general run it can be
+  negative; `stale_can_be_negative` proves an instance. Read the staleness bounds with that limit.
+- "News" is what the update reads from the world beyond what the memory held. It can be positive
+  when the world does not change, so it is not by itself "what the world newly supplies".
+- "Exactly `n` bits" holds for fair independent parts; in general `n` bits is an upper limit.
+- `core_statement` (first pushed as `viridis_core`) is a conjunction of elementary results. Its
+  last part, and `core_conditional`, are compositions of increasing maps: they show which premises
+  the core claim rests on (RICH, NOSUB, RESTORE, WANTS) and prove none of them.

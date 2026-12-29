@@ -119,6 +119,11 @@ that values knowing more values a richer world more). Three premises it needs to
 about ecosystems are empirical and are NOT proven here: RICH, NOSUB, RESTORE. WANTS is a premise
 about the learner. See `viridis_core` for their wording.
 
+Section 14 (foundation lemmas, added 2026-12-29): merging world states never raises what is known
+(`coarse_graining_loses`); information adds over independent (memory, world) pairs of any size
+(`info_prodLaw`); a memory holding `I` nats has at least `exp I` states (`memory_states_ge_exp`);
+`core_conditional` states the core claim with RICH, WANTS and RESTORE as explicit hypotheses.
+
 Toolchain: leanprover/lean4:v4.28.0
 Mathlib pin: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
 -/
@@ -1964,5 +1969,149 @@ theorem viridis_core :
    fun _ hV _ _ h => learner_prefers_richer_world hV h⟩
 
 end Core
+
+/-! ## 14. Foundation lemmas: loss by simplification, additivity, memory size, the conditional core -/
+
+section Foundation
+
+
+/-- **F1 · Simplifying a world can only lose what there is to know.** Merging world states by any
+map `f` (so that distinct states become indistinguishable, as when variety is lost) never raises
+the information a memory holds about the world. Non-vacuity and strictness: `collapse_loses_all`. -/
+theorem coarse_graining_loses {A B C : Type} [Fintype A] [Fintype B] [Fintype C] [DecidableEq C]
+    {j : A → B → ℝ} (hj : IsLaw j) (f : B → C) :
+    info (fun a c => ∑ b, if f b = c then j a b else 0) ≤ info j := by
+  have h := info_postprocess_le hj (fun b c => if f b = c then 1 else 0)
+    (fun b c => by dsimp only; split_ifs <;> norm_num) (fun b => by simp)
+  have e : (fun a c => ∑ b, j a b * (if f b = c then (1 : ℝ) else 0))
+      = fun a c => ∑ b, if f b = c then j a b else 0 := by
+    funext a c; exact sum_congr rfl fun b _ => by split_ifs <;> simp
+  rwa [e] at h
+
+/-- Merging the two states of a fair bit into one loses the whole bit: information falls from
+`log 2` to `0`. So the loss in F1 can be total. -/
+theorem collapse_loses_all :
+    info (fun a (c : Unit) => ∑ b : Bool, if (fun _ : Bool => ()) b = c
+      then (if a = b then (1 / 2 : ℝ) else 0) else 0) = 0 ∧
+    info (fun a b : Bool => if a = b then (1 / 2 : ℝ) else 0) = log 2 := by
+  refine ⟨?_, info_diag⟩
+  simp only [info, H, H₂, marg₁, marg₂, Fintype.sum_bool, Finset.univ_unique, sum_singleton]
+  norm_num
+
+/-- Entropy adds over independent variables. -/
+lemma H_prod {A B : Type} [Fintype A] [Fintype B] {p : A → ℝ} {q : B → ℝ}
+    (hp : ∑ a, p a = 1) (hq : ∑ b, q b = 1) :
+    H (fun x : A × B => p x.1 * q x.2) = H p + H q := by
+  unfold H
+  rw [Fintype.sum_prod_type]
+  have t : ∀ a b, p a * q b * log (p a * q b)
+      = q b * (p a * log (p a)) + p a * (q b * log (q b)) := by
+    intro a b
+    rcases eq_or_ne (p a) 0 with h | h
+    · simp [h]
+    rcases eq_or_ne (q b) 0 with h' | h'
+    · simp [h']
+    rw [log_mul h h']; ring
+  have e : ∀ a, ∑ b, p a * q b * log (p a * q b)
+      = p a * log (p a) + p a * ∑ b, q b * log (q b) := by
+    intro a
+    simp_rw [t, sum_add_distrib, ← sum_mul, ← mul_sum, hq, one_mul]
+  simp_rw [e, sum_add_distrib, ← sum_mul, hp, one_mul]
+  ring
+
+/-- Joint entropy as the entropy of the pair. -/
+lemma H₂_eq_H {A B : Type} [Fintype A] [Fintype B] (f : A → B → ℝ) :
+    H₂ f = H (fun x : A × B => f x.1 x.2) := by
+  unfold H₂ H; rw [Fintype.sum_prod_type]
+
+/-- Two (memory, world) pairs side by side, independent of each other. -/
+def prodLaw {M₁ M₂ W₁ W₂ : Type} (j₁ : M₁ → W₁ → ℝ) (j₂ : M₂ → W₂ → ℝ) :
+    M₁ × M₂ → W₁ × W₂ → ℝ := fun m w => j₁ m.1 w.1 * j₂ m.2 w.2
+
+variable {M₁ M₂ W₁ W₂ : Type} [Fintype M₁] [Fintype M₂] [Fintype W₁] [Fintype W₂]
+
+/-- Two independent pairs form a joint law. -/
+lemma prodLaw_law {j₁ : M₁ → W₁ → ℝ} {j₂ : M₂ → W₂ → ℝ} (h₁ : IsLaw j₁) (h₂ : IsLaw j₂) :
+    IsLaw (prodLaw j₁ j₂) := by
+  refine ⟨fun m w => mul_nonneg (h₁.1 _ _) (h₂.1 _ _), ?_⟩
+  simp only [prodLaw, Fintype.sum_prod_type]
+  have : ∀ m₁ m₂, ∑ w₁, ∑ w₂, j₁ m₁ w₁ * j₂ m₂ w₂ = (∑ w₁, j₁ m₁ w₁) * ∑ w₂, j₂ m₂ w₂ :=
+    fun m₁ m₂ => (Finset.sum_mul_sum _ _ _ _).symm
+  simp_rw [this]
+  rw [← Finset.sum_mul_sum, h₁.2, h₂.2, mul_one]
+
+omit [Fintype M₁] [Fintype M₂] in
+/-- The memory law of two independent pairs is the product of the memory laws. -/
+lemma marg₁_prodLaw (j₁ : M₁ → W₁ → ℝ) (j₂ : M₂ → W₂ → ℝ) :
+    marg₁ (prodLaw j₁ j₂) = fun m => marg₁ j₁ m.1 * marg₁ j₂ m.2 := by
+  funext m; simp only [marg₁, prodLaw, Fintype.sum_prod_type]; exact (Finset.sum_mul_sum _ _ _ _).symm
+
+omit [Fintype W₁] [Fintype W₂] in
+/-- The world law of two independent pairs is the product of the world laws. -/
+lemma marg₂_prodLaw (j₁ : M₁ → W₁ → ℝ) (j₂ : M₂ → W₂ → ℝ) :
+    marg₂ (prodLaw j₁ j₂) = fun w => marg₂ j₁ w.1 * marg₂ j₂ w.2 := by
+  funext w; simp only [marg₂, prodLaw, Fintype.sum_prod_type]; exact (Finset.sum_mul_sum _ _ _ _).symm
+
+/-- Joint entropy adds over two independent pairs. -/
+lemma H₂_prodLaw {j₁ : M₁ → W₁ → ℝ} {j₂ : M₂ → W₂ → ℝ} (h₁ : IsLaw j₁) (h₂ : IsLaw j₂) :
+    H₂ (prodLaw j₁ j₂) = H₂ j₁ + H₂ j₂ := by
+  rw [H₂_eq_H, H₂_eq_H j₁, H₂_eq_H j₂,
+    ← H_prod (p := fun x : M₁ × W₁ => j₁ x.1 x.2) (q := fun x : M₂ × W₂ => j₂ x.1 x.2)
+      (by rw [Fintype.sum_prod_type]; exact h₁.2) (by rw [Fintype.sum_prod_type]; exact h₂.2)]
+  unfold H
+  rw [neg_inj]
+  exact Fintype.sum_equiv (Equiv.prodProdProdComm M₁ M₂ W₁ W₂) _ _ (fun x => by simp [prodLaw])
+
+/-- **F2 · Independent parts add.** For two independent (memory, world) pairs of any finite kind,
+what is known about the combined world is the sum of what is known about each. This extends R3
+from two-state parts to parts of any size. Negative controls: `unknown_part_adds_nothing` (a part
+the memory is independent of adds nothing) and `locked_parts_hold_one_bit` (parts that are not
+independent do not add). -/
+theorem info_prodLaw {j₁ : M₁ → W₁ → ℝ} {j₂ : M₂ → W₂ → ℝ} (h₁ : IsLaw j₁) (h₂ : IsLaw j₂) :
+    info (prodLaw j₁ j₂) = info j₁ + info j₂ := by
+  unfold info
+  rw [marg₁_prodLaw, marg₂_prodLaw, H_prod (marg₁_pmf h₁).2 (marg₁_pmf h₂).2,
+    H_prod (marg₂_pmf h₁).2 (marg₂_pmf h₂).2, H₂_prodLaw h₁ h₂]
+  ring
+
+/-- A further independent part that the memory knows something about strictly raises the total. -/
+theorem independent_part_adds {j₁ : M₁ → W₁ → ℝ} {j₂ : M₂ → W₂ → ℝ} (h₁ : IsLaw j₁)
+    (h₂ : IsLaw j₂) (hpos : 0 < info j₂) : info j₁ < info (prodLaw j₁ j₂) := by
+  rw [info_prodLaw h₁ h₂]; linarith
+
+/-- Negative control for F2: a part the memory is independent of adds nothing. A part has to be
+read to count. -/
+theorem unknown_part_adds_nothing {j₁ : M₁ → W₁ → ℝ} {p : M₂ → ℝ} {q : W₂ → ℝ} (h₁ : IsLaw j₁)
+    (hp : IsPMF p) (hq : IsPMF q) : info (prodLaw j₁ (indep p q)) = info j₁ := by
+  rw [info_prodLaw h₁ (indep_law hp hq), info_indep hp hq, add_zero]
+
+/-- **F3.** A memory holding `I` nats has at least `exp I` states (so `b` bits need `2 ^ b`). -/
+theorem memory_states_ge_exp {M W : Type} [Fintype M] [Fintype W] [Nonempty M]
+    {j : M → W → ℝ} (hj : IsLaw j) : exp (info j) ≤ Fintype.card M := by
+  have h := info_le_log_card_memory hj
+  have hc : (0 : ℝ) < Fintype.card M := by exact_mod_cast Fintype.card_pos
+  calc exp (info j) ≤ exp (log (Fintype.card M)) := exp_le_exp.mpr h
+    _ = Fintype.card M := exp_log hc
+
+/-- **F4 · The core claim with every premise in the statement.** RICH: the number of independent
+parts strictly increases with species count `s`. WANTS: the learner's value strictly increases
+with what it can know. RESTORE: restoration raises the species count from `s` to `s'`. Then the
+learner values the restored world strictly more. RICH and RESTORE are empirical and WANTS is a
+premise about the learner; none is proven here. -/
+theorem core_conditional (parts : ℕ → ℕ) (hRICH : StrictMono parts) {V : ℝ → ℝ}
+    (hWANTS : StrictMono V) {s s' : ℕ} (hRESTORE : s < s') :
+    V (info (copyLaw (Fin (parts s) → Bool))) < V (info (copyLaw (Fin (parts s') → Bool))) :=
+  learner_prefers_richer_world hWANTS (hRICH hRESTORE)
+
+/-- RICH can be met. -/
+example : StrictMono (fun s : ℕ => s) := strictMono_id
+
+/-- Negative control for F4: if species count does not change the number of independent parts
+(RICH fails), restoration changes nothing for any learner. -/
+theorem no_gain_without_RICH (c : ℕ) (V : ℝ → ℝ) (s s' : ℕ) :
+    V (info (copyLaw (Fin ((fun _ : ℕ => c) s) → Bool)))
+      = V (info (copyLaw (Fin ((fun _ : ℕ => c) s') → Bool))) := rfl
+
+end Foundation
 
 end Viridis.FiniteMemoryIntelligenceBound

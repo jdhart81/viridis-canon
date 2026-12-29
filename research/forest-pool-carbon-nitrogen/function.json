@@ -1,0 +1,463 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "forest-pool-carbon-nitrogen",
+  "kind": "decision_kernel",
+  "name": "Forest pool stoichiometry: carbon held by pool and the carbon effect of moving nitrogen",
+  "version": "0.1.0",
+  "summary": "Computes the carbon held by pools (wood, foliage, litter, soil) as the sum of each pool's C:N ratio times its nitrogen, its proven bound at the largest ratio times total nitrogen, and the exact carbon change, (r_to - r_from) times the amount, when nitrogen is moved from one pool to another.",
+  "decision_family": "restoration-design",
+  "line": "Nutrient-limited carbon gain",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.25719001",
+  "lean": {
+    "module": "ViridisStatements.P12.PoolStoichiometry",
+    "sources": [
+      {
+        "path": "research/forest-pool-carbon-nitrogen/lean/Statement.lean.txt",
+        "sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa"
+      },
+      {
+        "path": "research/forest-pool-carbon-nitrogen/lean/Proof.lean.txt",
+        "sha256": "739b9596d600bf6d238f6a0297ebc9eaa35ee1c85780c9df0e1b0df681940a51"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-12-21_P12 P12.PoolStoichiometry (statement 1e0206883300, candidate 739b9596d600)"
+  },
+  "inputs": [
+    {
+      "name": "nitrogen",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 64,
+      "unit": "g N per m2 (any one area used for every pool)",
+      "help": "Nitrogen N_i held in each pool, one entry per pool (for example wood, foliage, litter, soil); each 0 or more."
+    },
+    {
+      "name": "cn_ratios",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 64,
+      "unit": "g C per g N",
+      "help": "C:N ratio r_i of each pool, in the same order as nitrogen; each 0 or more."
+    },
+    {
+      "name": "from_pool",
+      "required": true,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": "pool index",
+      "help": "Index (from 0, in the order of nitrogen) of the pool the nitrogen is moved out of."
+    },
+    {
+      "name": "to_pool",
+      "required": true,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": "pool index",
+      "help": "Index (from 0) of the pool the nitrogen is moved into; must differ from from_pool."
+    },
+    {
+      "name": "transfer_amount",
+      "required": true,
+      "type": "number",
+      "unit": "g N per m2",
+      "help": "Nitrogen delta moved from from_pool to to_pool; any real number, negative meaning the reverse move. The kernel does not check that a pool keeps nonnegative nitrogen after the move."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pool_carbon",
+      "unit": "g C per m2, per pool"
+    },
+    {
+      "name": "carbon_held",
+      "unit": "g C per m2"
+    },
+    {
+      "name": "total_nitrogen",
+      "unit": "g N per m2"
+    },
+    {
+      "name": "max_ratio",
+      "unit": "g C per g N"
+    },
+    {
+      "name": "carbon_bound",
+      "unit": "g C per m2"
+    },
+    {
+      "name": "nitrogen_after",
+      "unit": "g N per m2, per pool"
+    },
+    {
+      "name": "carbon_after",
+      "unit": "g C per m2"
+    },
+    {
+      "name": "carbon_change",
+      "unit": "g C per m2"
+    },
+    {
+      "name": "carbon_per_nitrogen_moved",
+      "unit": "g C per g N"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "matched_pools",
+      "statement": "Each pool has one nitrogen value and one C:N ratio, and there are at least two pools.",
+      "check": "len(nitrogen) >= 2 and len(nitrogen) == len(cn_ratios)"
+    },
+    {
+      "id": "nonnegative_nitrogen",
+      "statement": "Every pool's nitrogen is nonnegative (0 <= N_i).",
+      "check": "all(x >= 0 for x in nitrogen)"
+    },
+    {
+      "id": "nonnegative_ratio",
+      "statement": "Every pool's C:N ratio is nonnegative (0 <= r_i); rmax is taken as the largest r_i, so r_i <= rmax.",
+      "check": "all(r >= 0 for r in cn_ratios)"
+    },
+    {
+      "id": "pools_in_set",
+      "statement": "The pools lo and hi are both among the pools (lo, hi in s).",
+      "check": "0 <= from_pool and from_pool < len(nitrogen) and 0 <= to_pool and to_pool < len(nitrogen)"
+    },
+    {
+      "id": "distinct_pools",
+      "statement": "Nitrogen is moved between two different pools (lo != hi).",
+      "check": "from_pool != to_pool"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "nitrogen": [
+        1,
+        10
+      ],
+      "cn_ratios": [
+        300,
+        12
+      ],
+      "from_pool": 1,
+      "to_pool": 0,
+      "transfer_amount": 0.1
+    },
+    "expected_outputs": {
+      "pool_carbon": [
+        300.0,
+        120.0
+      ],
+      "carbon_held": 420.0,
+      "total_nitrogen": 11.0,
+      "max_ratio": 300.0,
+      "carbon_bound": 3300.0,
+      "nitrogen_after": [
+        1.1,
+        9.9
+      ],
+      "carbon_after": 448.8,
+      "carbon_change": 28.8,
+      "carbon_per_nitrogen_moved": 288.0
+    }
+  },
+  "scope": "One ecosystem at one time, split into pools that each hold nitrogen at a fixed C:N ratio, with carbon held equal to the sum of each pool's ratio times its nitrogen, and one bookkeeping move of nitrogen between two of the pools.",
+  "boundary": "Exact arithmetic of the fixed-ratio pool model only. It does not establish any real C:N ratio, pool size, nitrogen stock or carbon stock; it does not establish whether, how fast, or how much nitrogen actually moves between pools, or that a pool's ratio stays fixed when nitrogen is added or removed, which is assumed and untested; it never checks that a pool keeps nonnegative nitrogen after the move; it is not empirical validation, Viridis review, a fertilisation or management recommendation, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P12.PoolStoichiometry",
+    "research_run": "runs/2026-12-21_P12",
+    "statement_sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa",
+    "candidate_sha256": "739b9596d600bf6d238f6a0297ebc9eaa35ee1c85780c9df0e1b0df681940a51",
+    "statement_text": "With carbon s N r = sum over i in s of r i * N i and transfer N lo hi delta the nitrogen with N lo replaced by N lo - delta and N hi by N hi + delta, for every type of pools with decidable equality: (1) for every finite set s, N, r and rmax, if 0 <= N i and 0 <= r i <= rmax for every i in s, then carbon s N r <= rmax * sum over i in s of N i and 0 <= carbon s N r; (2) for every finite s, N, r, lo, hi and real delta with lo in s, hi in s and lo != hi, carbon s (transfer N lo hi delta) r - carbon s N r = (r hi - r lo) * delta.",
+    "statement_conformance": [
+      {
+        "part": "definition",
+        "statement": "pool carbon is r_i * N_i, carbon held is their sum, total nitrogen is the sum of N_i, rmax is the largest r_i and the bound is rmax times total nitrogen",
+        "check": "all(approx_eq(pool_carbon[i], cn_ratios[i] * nitrogen[i]) for i in range(len(nitrogen))) and approx_eq(carbon_held, sum([cn_ratios[i] * nitrogen[i] for i in range(len(nitrogen))]), carbon_bound) and approx_eq(total_nitrogen, sum(nitrogen)) and approx_eq(max_ratio, sorted(cn_ratios)[-1]) and approx_eq(carbon_bound, max_ratio * total_nitrogen)"
+      },
+      {
+        "part": "transfer definition",
+        "statement": "after the move, N_lo becomes N_lo - delta, N_hi becomes N_hi + delta, every other pool is unchanged, and carbon after is the sum of r_i times the new N_i",
+        "check": "all(approx_eq(nitrogen_after[i], (nitrogen[i] - transfer_amount) if i == from_pool else ((nitrogen[i] + transfer_amount) if i == to_pool else nitrogen[i]), total_nitrogen + abs(transfer_amount)) for i in range(len(nitrogen))) and approx_eq(carbon_after, sum([cn_ratios[i] * nitrogen_after[i] for i in range(len(nitrogen))]), max_ratio * (total_nitrogen + abs(transfer_amount)))"
+      },
+      {
+        "part": "1",
+        "statement": "0 <= carbon held <= rmax * total nitrogen for every rmax at least the largest ratio",
+        "check": "approx_le(0, carbon_held) and all(approx_le(carbon_held, m * total_nitrogen, carbon_bound) for m in [max_ratio, max_ratio + 1, 2 * max_ratio + 10])"
+      },
+      {
+        "part": "2",
+        "statement": "moving delta of nitrogen from pool lo to a different pool hi changes the carbon held by exactly (r_hi - r_lo) * delta",
+        "check": "approx_eq(carbon_per_nitrogen_moved, cn_ratios[to_pool] - cn_ratios[from_pool]) and approx_eq(carbon_change, carbon_after - carbon_held, max_ratio * (total_nitrogen + abs(transfer_amount))) and approx_eq(carbon_change, (cn_ratios[to_pool] - cn_ratios[from_pool]) * transfer_amount, max_ratio * (total_nitrogen + abs(transfer_amount)))"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "nitrogen": [
+          1,
+          10
+        ],
+        "cn_ratios": [
+          300,
+          12
+        ],
+        "from_pool": 1,
+        "to_pool": 0,
+        "transfer_amount": 0.1
+      },
+      {
+        "nitrogen": [
+          1,
+          10
+        ],
+        "cn_ratios": [
+          300,
+          12
+        ],
+        "from_pool": 0,
+        "to_pool": 1,
+        "transfer_amount": 0.5
+      },
+      {
+        "nitrogen": [
+          1,
+          10
+        ],
+        "cn_ratios": [
+          300,
+          12
+        ],
+        "from_pool": 1,
+        "to_pool": 0,
+        "transfer_amount": -0.1
+      },
+      {
+        "nitrogen": [
+          0.8,
+          2.5,
+          3.0,
+          40
+        ],
+        "cn_ratios": [
+          350,
+          45,
+          60,
+          12
+        ],
+        "from_pool": 3,
+        "to_pool": 0,
+        "transfer_amount": 2
+      },
+      {
+        "nitrogen": [
+          0.8,
+          2.5,
+          3.0,
+          40
+        ],
+        "cn_ratios": [
+          350,
+          45,
+          60,
+          12
+        ],
+        "from_pool": 1,
+        "to_pool": 2,
+        "transfer_amount": 0
+      },
+      {
+        "nitrogen": [
+          0,
+          0
+        ],
+        "cn_ratios": [
+          0,
+          25
+        ],
+        "from_pool": 0,
+        "to_pool": 1,
+        "transfer_amount": 0
+      },
+      {
+        "nitrogen": [
+          1,
+          10
+        ],
+        "cn_ratios": [
+          300,
+          12
+        ],
+        "from_pool": 0,
+        "to_pool": 1,
+        "transfer_amount": 3
+      },
+      {
+        "nitrogen": [
+          5,
+          5,
+          5
+        ],
+        "cn_ratios": [
+          20,
+          20,
+          20
+        ],
+        "from_pool": 2,
+        "to_pool": 0,
+        "transfer_amount": 1.25
+      }
+    ],
+    "negative_controls": [
+      {
+        "nitrogen": [
+          -1,
+          1
+        ],
+        "cn_ratios": [
+          0,
+          1
+        ],
+        "from_pool": 0,
+        "to_pool": 1,
+        "transfer_amount": 0
+      },
+      {
+        "nitrogen": [
+          1,
+          10
+        ],
+        "cn_ratios": [
+          -300,
+          12
+        ],
+        "from_pool": 1,
+        "to_pool": 0,
+        "transfer_amount": 0.1
+      },
+      {
+        "nitrogen": [
+          1,
+          10
+        ],
+        "cn_ratios": [
+          300,
+          12
+        ],
+        "from_pool": 1,
+        "to_pool": 1,
+        "transfer_amount": 0.1
+      },
+      {
+        "nitrogen": [
+          1,
+          10
+        ],
+        "cn_ratios": [
+          300,
+          12
+        ],
+        "from_pool": 1,
+        "to_pool": 2,
+        "transfer_amount": 0.1
+      },
+      {
+        "nitrogen": [
+          1,
+          10
+        ],
+        "cn_ratios": [
+          300
+        ],
+        "from_pool": 1,
+        "to_pool": 0,
+        "transfer_amount": 0.1
+      },
+      {
+        "nitrogen": [
+          1
+        ],
+        "cn_ratios": [
+          300
+        ],
+        "from_pool": 0,
+        "to_pool": 0,
+        "transfer_amount": 0
+      },
+      {
+        "nitrogen": [
+          1,
+          "10"
+        ],
+        "cn_ratios": [
+          300,
+          12
+        ],
+        "from_pool": 1,
+        "to_pool": 0,
+        "transfer_amount": 0.1
+      },
+      {
+        "nitrogen": [
+          1,
+          10
+        ],
+        "cn_ratios": [
+          300,
+          12
+        ],
+        "from_pool": 1.0,
+        "to_pool": 0,
+        "transfer_amount": 0.1
+      },
+      {
+        "nitrogen": [
+          1,
+          10
+        ],
+        "cn_ratios": [
+          300,
+          12
+        ],
+        "from_pool": 1,
+        "to_pool": 0
+      }
+    ],
+    "strengthens": null,
+    "lean_witnesses": "Wood (N = 1, r = 300) and soil (N = 10, r = 12) hold 300 + 120 = 420, below the bound 300 * 11 = 3300 (part 1); moving 1/10 of nitrogen from soil to wood adds (300 - 12) * 1/10 = 144/5 = 28.8 (part 2); the control N = [-1, 1], r = [0, 1] holds carbon 1 above 1 * 0 = 0 and is refused.",
+    "epistemic": {
+      "status": "CONDITIONALLY_PROVED",
+      "premises": [
+        {
+          "id": "M-PoolFixedCN",
+          "kind": "modelling",
+          "text": "Each ecosystem pool (wood, foliage, litter, soil) holds carbon at a C:N ratio that does not change when nitrogen is added to or removed from it, so nitrogen gained by a pool adds carbon at that pool's existing ratio."
+        }
+      ],
+      "promote": false
+    }
+  }
+}

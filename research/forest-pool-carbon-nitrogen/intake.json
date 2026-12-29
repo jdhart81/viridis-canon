@@ -1,0 +1,12 @@
+{
+  "statement": "P12.PoolStoichiometry",
+  "function_id": "forest-pool-carbon-nitrogen",
+  "class": "A",
+  "family": "restoration-design",
+  "service": "Forest carbon-nitrogen pool accounting (carbon held by pool and the carbon effect of moving nitrogen between pools)",
+  "strengthens": null,
+  "buyer_decision": "How much carbon a stand's nitrogen can hold given where it sits (wood, foliage, litter, soil), the most carbon that nitrogen could hold at the highest pool ratio, and how much carbon a claim that nitrogen ends up in one pool rather than another (for example soil to wood) adds or removes.",
+  "proven": "For pools with nitrogen N_i and C:N ratios r_i, with carbon held defined as the sum of r_i * N_i: if every N_i >= 0 and 0 <= r_i <= rmax, the carbon held is between 0 and rmax times the total nitrogen; and for two distinct pools lo and hi and any real amount delta, moving delta of nitrogen from lo to hi changes the carbon held by exactly (r_hi - r_lo) * delta.",
+  "assumed": "Each pool holds carbon at a C:N ratio that does not change when nitrogen is added to or removed from it, so nitrogen gained by a pool adds carbon at that pool's existing ratio. This premise is untested, and the pool nitrogen and ratios supplied are taken as the real ones; nothing is assumed or shown about whether, or how fast, nitrogen actually moves between pools.",
+  "reason": "A new callable kernel for carbon held across pools of different C:N ratio and the carbon effect of moving nitrogen between them; nitrogen-carbon-ceiling covers new growth under a nitrogen limit, not pool allocation, and no live kernel covers it (class A)."
+}

@@ -2,7 +2,7 @@
  "schema": "viridis-formalization/1",
  "toolchain": "leanprover/lean4:v4.28.0",
  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
- "result_count": 59,
+ "result_count": 60,
  "results": [
   {
    "id": "afforestation",
@@ -596,6 +596,40 @@
    "verification": {
     "provider": "CANON_CI_SPINE_BUILD",
     "receipt": null,
+    "certificate": null,
+    "depth": null,
+    "claim_inventory": null
+   }
+  },
+  {
+   "id": "forest-pool-carbon-nitrogen",
+   "title": "Forest pool stoichiometry: carbon held by pool and the carbon effect of moving nitrogen",
+   "summary": "Computes the carbon held by pools (wood, foliage, litter, soil) as the sum of each pool's C:N ratio times its nitrogen, its proven bound at the largest ratio times total nitrogen, and the exact carbon change, (r_to - r_from) times the amount, when nitrogen is moved from one pool to another.",
+   "kind": "decision_kernel",
+   "tier": "admitted",
+   "state": "READY",
+   "paper": "https://doi.org/10.5281/zenodo.25719001",
+   "manifest": "research/forest-pool-carbon-nitrogen/function.json",
+   "empirical_validation": "NOT_VALIDATED",
+   "lean": {
+    "module": "ViridisStatements.P12.PoolStoichiometry",
+    "theorems": [
+     "main"
+    ],
+    "sources": [
+     {
+      "path": "research/forest-pool-carbon-nitrogen/lean/Statement.lean.txt",
+      "sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa"
+     },
+     {
+      "path": "research/forest-pool-carbon-nitrogen/lean/Proof.lean.txt",
+      "sha256": "739b9596d600bf6d238f6a0297ebc9eaa35ee1c85780c9df0e1b0df681940a51"
+     }
+    ]
+   },
+   "verification": {
+    "provider": "VIRIDIS_ENGINE_LEAN",
+    "receipt": "jdhart81/viridis-research runs/2026-12-21_P12 P12.PoolStoichiometry (statement 1e0206883300, candidate 739b9596d600)",
     "certificate": null,
     "depth": null,
     "claim_inventory": null

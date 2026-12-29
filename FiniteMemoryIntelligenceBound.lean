@@ -112,6 +112,13 @@ fully knows a world is at least as large (`memory_must_match_world`). These are 
 the model. They do not show that any real ecosystem has more independent parts, or captures more
 power, when it has more species; that is an empirical question.
 
+Section 13 (core statement, added 2026-12-29): `viridis_core` gathers six proven parts (learning
+at most the news supplied; `n` independent parts hold exactly `n` bits; parts gained are bits
+gained; an independent source teaches nothing; a static world yields a finite total; a learner
+that values knowing more values a richer world more). Three premises it needs to say anything
+about ecosystems are empirical and are NOT proven here: RICH, NOSUB, RESTORE. WANTS is a premise
+about the learner. See `viridis_core` for their wording.
+
 Toolchain: leanprover/lean4:v4.28.0
 Mathlib pin: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
 -/
@@ -1874,5 +1881,88 @@ example (n : ℕ) : ∃ j : Unit → (Fin (n + 1) → Bool) → ℝ, IsLaw j ∧
     by simp⟩, fun w h _ => by simp [marg₂, h]⟩
 
 end Richness
+
+/-! ## 13. The core statement: what the theorems establish and which premises remain -/
+
+section Core
+
+
+/-- **C1 · A source that is independent of the world teaches nothing about it.** On fresh inputs,
+if the reading is independent of the world at every step, total learning about the world is at
+most zero, whatever the heat spent and however large the memory. Negative control:
+`sustained_world_learning_exists` (a reading that does carry the world gives sustained learning).
+A partial substitute is covered by T4: it is worth at most its coefficient `D`. -/
+theorem substitute_teaches_nothing {M Y W : Type} [Fintype M] [Fintype Y] [Fintype W]
+    (R : FreshRun M Y W) (a : ℕ → Y → ℝ) (b : ℕ → W → ℝ)
+    (ha : ∀ t, IsPMF (a t)) (hb : ∀ t, IsPMF (b t)) (hsub : ∀ t, R.q t = indep (a t) (b t))
+    (n : ℕ) : ∑ t ∈ range n, learnedW (R.U t).K (R.pM t) (R.q t) ≤ 0 := by
+  have h := total_learnedW_le R le_rfl
+    (fun t => by rw [hsub t]; exact isContraction_zero_of_indep (ha t) (hb t)) n
+  simpa using h
+
+/-- **C2.** What there is to know about a world of independent parts strictly grows with the
+number of parts. -/
+theorem capacity_strictMono : StrictMono (fun n : ℕ => info (copyLaw (Fin n → Bool))) := by
+  intro a b h
+  simp only [(rich_world_capacity _).2]
+  exact mul_lt_mul_of_pos_right (by exact_mod_cast h) (log_pos one_lt_two)
+
+/-- **C3.** Gaining (or losing) `k` independent parts gains (or loses) exactly `k` bits of what
+there is to know. -/
+theorem parts_gained_bits_gained (n k : ℕ) :
+    info (copyLaw (Fin (n + k) → Bool)) - info (copyLaw (Fin n → Bool)) = k * log 2 := by
+  rw [(rich_world_capacity (n + k)).2, (rich_world_capacity n).2]; push_cast; ring
+
+/-- **C4 · The stake, with its premise named.** WANTS: the learner's value `V` strictly increases
+with what it can know. Then it values a world with more independent parts strictly more. The
+premise is an assumption about the learner, not a theorem. -/
+theorem learner_prefers_richer_world {V : ℝ → ℝ} (hV : StrictMono V) {n m : ℕ} (h : n < m) :
+    V (info (copyLaw (Fin n → Bool))) < V (info (copyLaw (Fin m → Bool))) :=
+  hV (capacity_strictMono h)
+
+/-- WANTS can be met: valuing knowledge itself. -/
+example : StrictMono (fun x : ℝ => x) := strictMono_id
+
+/-- Negative control for C4: a learner whose value does not depend on what it can know is
+indifferent between a poor world and a rich one. Without WANTS there is no stake. -/
+theorem indifferent_learner_has_no_stake (c : ℝ) (n m : ℕ) :
+    (fun _ : ℝ => c) (info (copyLaw (Fin n → Bool))) =
+      (fun _ : ℝ => c) (info (copyLaw (Fin m → Bool))) := rfl
+
+/-- **The core statement, as far as mathematics carries it.** In the finite model:
+
+1. a learner gains no more than its world newly supplies (T2);
+2. what there is to know about `n` independent two-state parts is exactly `n` bits;
+3. gaining or losing `k` parts gains or loses exactly `k` bits;
+4. a source independent of the world teaches nothing about it, at any energy;
+5. a world that stops changing yields a finite total, at any energy;
+6. a learner that values knowing more (WANTS) values a world with more independent parts more.
+
+Not proven here, and not provable by a theorem, because they are facts about the world:
+RICH (ecosystems with more species have more independently varying parts), NOSUB (what a living
+place newly supplies cannot be had from another source), RESTORE (restoration adds independent
+parts). WANTS is a premise about the learner. The 2025 Intelligence Bound remains a conjecture. -/
+theorem viridis_core :
+    (∀ (M W : Type) [Fintype M] [Fintype W] (R : Run M W) (n : ℕ),
+      ∑ t ∈ range n, learned (R.U t).K (R.j t) ≤ ∑ t ∈ range n, news (R.U t).K (R.j t)) ∧
+    (∀ n : ℕ, (∀ (M : Type) [Fintype M] (j : M → (Fin n → Bool) → ℝ), IsLaw j →
+        info j ≤ n * log 2) ∧ info (copyLaw (Fin n → Bool)) = n * log 2) ∧
+    (∀ n k : ℕ, info (copyLaw (Fin (n + k) → Bool)) - info (copyLaw (Fin n → Bool))
+        = k * log 2) ∧
+    (∀ (M Y W : Type) [Fintype M] [Fintype Y] [Fintype W] (R : FreshRun M Y W)
+        (a : ℕ → Y → ℝ) (b : ℕ → W → ℝ), (∀ t, IsPMF (a t)) → (∀ t, IsPMF (b t)) →
+        (∀ t, R.q t = indep (a t) (b t)) → ∀ n : ℕ,
+        ∑ t ∈ range n, learnedW (R.U t).K (R.pM t) (R.q t) ≤ 0) ∧
+    (∀ (M W : Type) [Fintype M] [Fintype W] (R : Run M W),
+        (∀ t, R.j (t + 1) = push (R.U t).K (R.j t)) → ∀ n : ℕ,
+        ∑ t ∈ range n, learned (R.U t).K (R.j t) ≤ log (Fintype.card W)) ∧
+    (∀ V : ℝ → ℝ, StrictMono V → ∀ n m : ℕ, n < m →
+        V (info (copyLaw (Fin n → Bool))) < V (info (copyLaw (Fin m → Bool)))) :=
+  ⟨fun _ _ _ _ R n => total_learned_le_news R n, rich_world_capacity, parts_gained_bits_gained,
+   fun _ _ _ _ _ _ R a b ha hb hsub n => substitute_teaches_nothing R a b ha hb hsub n,
+   fun _ _ _ _ R hs n => static_world_learning_bounded R hs n,
+   fun _ hV _ _ h => learner_prefers_richer_world hV h⟩
+
+end Core
 
 end Viridis.FiniteMemoryIntelligenceBound

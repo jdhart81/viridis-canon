@@ -1,0 +1,278 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "proportional-benefit-share",
+  "kind": "decision_kernel",
+  "name": "Proportional benefit sharing: co-op shares, budget balance and the keep-whole condition",
+  "version": "0.1.0",
+  "summary": "Splits a co-op's earned value among its members in proportion to their recorded contributions, reports that the shares add up to the value, and reports whether the value covers total contributions, the condition under which every member gets back at least what they put in.",
+  "decision_family": "governance-coordination",
+  "line": "Shared-pool co-op design",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.25719039",
+  "lean": {
+    "module": "ViridisStatements.P13.ProportionalShare",
+    "sources": [
+      {
+        "path": "research/proportional-benefit-share/lean/Statement.lean.txt",
+        "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de"
+      },
+      {
+        "path": "research/proportional-benefit-share/lean/Proof.lean.txt",
+        "sha256": "14d1236188ad80c42792ac2aaf6c71dde6ad8253475dc87c2998fb938eeb75b8"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-12-23_P13 P13.ProportionalShare (statement 1e3b491bbbef, candidate 14d1236188ad)"
+  },
+  "inputs": [
+    {
+      "name": "contributions",
+      "required": true,
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "minItems": 1,
+      "maxItems": 1000,
+      "unit": "any common unit (for example money), the same for every contribution and for the value; one entry per member",
+      "help": "Recorded contribution c_i of each member, each at least 0, with a total above 0. The list length is the number of members."
+    },
+    {
+      "name": "value",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "unit": "same unit as the contributions",
+      "help": "Value V the co-op earned and is sharing out, at least 0."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "member_count",
+      "unit": "members (n)"
+    },
+    {
+      "name": "total_contribution",
+      "unit": "contribution units (C = sum c_j)"
+    },
+    {
+      "name": "shares",
+      "unit": "contribution units, one per member: V * c_i / C"
+    },
+    {
+      "name": "share_sum",
+      "unit": "contribution units: sum of the shares"
+    },
+    {
+      "name": "value_covers_contributions",
+      "unit": "boolean: C <= V (decided exactly)"
+    },
+    {
+      "name": "net_returns",
+      "unit": "contribution units, one per member: share minus contribution"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "contributions_nonnegative",
+      "statement": "Every contribution is nonnegative, 0 <= c_j.",
+      "check": "all(c >= 0 for c in contributions)"
+    },
+    {
+      "id": "total_positive",
+      "statement": "The total contribution is positive, 0 < sum c_j.",
+      "check": "sum(contributions) > 0"
+    },
+    {
+      "id": "value_nonnegative",
+      "statement": "The co-op's value is nonnegative, 0 <= V.",
+      "check": "value >= 0"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "contributions": [
+        1,
+        3
+      ],
+      "value": 8
+    },
+    "expected_outputs": {
+      "member_count": 2,
+      "total_contribution": 4.0,
+      "shares": [
+        2.0,
+        6.0
+      ],
+      "share_sum": 8.0,
+      "value_covers_contributions": true,
+      "net_returns": [
+        1.0,
+        3.0
+      ]
+    }
+  },
+  "scope": "One co-op sharing one earned value among its members in proportion to recorded contributions measured in the same unit as the value.",
+  "boundary": "Exact arithmetic of the proportional sharing rule only. It does not establish that contributions and value can be measured in one unit in a real co-op, that the recorded contributions capture all of what members put in (land, labour, forgone use), that members regard proportional shares as fair, or that any co-op, payment scheme or social outcome works. These premises are assumed and untested. The rule ignores need and any effort not counted in the contributions. It does not recommend proportional sharing over other rules, and it is not empirical validation, Viridis review, a legal or fairness determination, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P13.ProportionalShare",
+    "research_run": "runs/2026-12-23_P13",
+    "statement_sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
+    "candidate_sha256": "14d1236188ad80c42792ac2aaf6c71dde6ad8253475dc87c2998fb938eeb75b8",
+    "statement_text": "Let share(V, c, i) = V * c_i / sum_j c_j for c : Fin n -> R. For all n : N, c : Fin n -> R and real V with 0 <= c_j for every j, 0 < sum_j c_j and 0 <= V: (1) sum_i share(V, c, i) = V; (2) for all i, j, if c_i <= c_j then share(V, c, i) <= share(V, c, j); (3) if sum_j c_j <= V then c_i <= share(V, c, i) for every i.",
+    "statement_conformance": [
+      {
+        "part": "definition",
+        "statement": "share_i = V * c_i / C with C = sum c_j; net return_i = share_i - c_i; the keep-whole flag is C <= V",
+        "check": "member_count == len(contributions) and len(shares) == len(contributions) and len(net_returns) == len(contributions) and approx_eq(total_contribution, sum(contributions), sum(contributions)) and all(approx_eq(shares[i], value * contributions[i] / sum(contributions), value) for i in range(len(contributions))) and all(approx_eq(net_returns[i], shares[i] - contributions[i], value + sum(contributions)) for i in range(len(contributions))) and value_covers_contributions == (sum(contributions) <= value)"
+      },
+      {
+        "part": "1",
+        "statement": "the shares add up to exactly V (budget balance)",
+        "check": "approx_eq(share_sum, value, value) and approx_eq(sum(shares), value, value)"
+      },
+      {
+        "part": "2",
+        "statement": "if c_i <= c_j then share_i <= share_j (monotone)",
+        "check": "all(all((approx_le(shares[i], shares[j], value) if contributions[i] <= contributions[j] else True) for j in range(len(contributions))) for i in range(len(contributions)))"
+      },
+      {
+        "part": "3",
+        "statement": "if C <= V then c_i <= share_i for every member (nobody loses)",
+        "check": "(not value_covers_contributions) or (all(approx_le(contributions[i], shares[i], value) for i in range(len(contributions))) and all(approx_le(0, r, value) for r in net_returns))"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "contributions": [
+          1,
+          3
+        ],
+        "value": 8
+      },
+      {
+        "contributions": [
+          1,
+          3
+        ],
+        "value": 4.4
+      },
+      {
+        "contributions": [
+          1,
+          3
+        ],
+        "value": 2
+      },
+      {
+        "contributions": [
+          1,
+          3
+        ],
+        "value": 4
+      },
+      {
+        "contributions": [
+          0,
+          5,
+          5
+        ],
+        "value": 10
+      },
+      {
+        "contributions": [
+          2
+        ],
+        "value": 0
+      },
+      {
+        "contributions": [
+          0.5,
+          0.25,
+          0.25,
+          3
+        ],
+        "value": 7
+      },
+      {
+        "contributions": [
+          10,
+          10,
+          20,
+          60
+        ],
+        "value": 1000000
+      }
+    ],
+    "negative_controls": [
+      {
+        "contributions": [
+          -1,
+          3
+        ],
+        "value": 4
+      },
+      {
+        "contributions": [
+          0,
+          0
+        ],
+        "value": 5
+      },
+      {
+        "contributions": [
+          1,
+          3
+        ],
+        "value": -1
+      },
+      {
+        "contributions": [],
+        "value": 1
+      },
+      {
+        "contributions": [
+          1,
+          3
+        ]
+      },
+      {
+        "contributions": [
+          1,
+          3
+        ],
+        "value": "8"
+      }
+    ],
+    "strengthens": null,
+    "lean_witnesses": "Contributions 1 and 3 with V = 8 give shares 2 and 6, which add up to 8, each at least its contribution; with V = 4.4 they give 1.1 and 3.3 (an equal split of 2.2 each would leave the second member 0.8 short); with V = 2 < C = 4 the member who put in 3 gets back only 1.5. Negative control from the proof: contributions -1 and 3 with V = 4 give member 0 a share of -2 < -1; it is refused because 0 <= c_j fails.",
+    "epistemic": {
+      "status": "CONDITIONALLY_PROVED",
+      "premises": [
+        {
+          "id": "M-CommensurableContributions",
+          "kind": "modelling",
+          "text": "Each member's input to a community co-op and the co-op's earned value can be measured in one common unit, so that 'value at least total contributions' means the co-op returned at least what members put in."
+        },
+        {
+          "id": "M-ContributionCapturesInput",
+          "kind": "modelling",
+          "text": "The recorded contribution c_i of each co-op member counts all that member's relevant inputs (land, labour, forgone use), so that paying in proportion to c_i pays in proportion to what was actually put in."
+        }
+      ],
+      "promote": false
+    }
+  }
+}

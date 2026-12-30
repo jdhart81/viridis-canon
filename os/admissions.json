@@ -176,6 +176,13 @@
       "warrant_verdict": "ADMITTED",
       "evidence": "Research statement P12.PoolStoichiometry PROVEN in jdhart81/viridis-research runs/2026-12-21_P12 (statement sha256 1e0206883300, DOI 10.5281/zenodo.25719001); auto-intake gates, conformance tests, canon tests and the OS build passed.",
       "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function forest-pool-carbon-nitrogen"
+    },
+    {
+      "id": "proportional-benefit-share",
+      "tier": "admitted",
+      "warrant_verdict": "ADMITTED",
+      "evidence": "Research statement P13.ProportionalShare PROVEN in jdhart81/viridis-research runs/2026-12-23_P13 (statement sha256 1e3b491bbbef, DOI 10.5281/zenodo.25719039); auto-intake gates, conformance tests, canon tests and the OS build passed.",
+      "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function proportional-benefit-share"
     }
   ]
 }

@@ -270,6 +270,42 @@
       }
     },
     {
+      "statement": "P13.ProportionalShare",
+      "class": "A",
+      "status": "LIVE",
+      "function_id": "proportional-benefit-share",
+      "strengthens": null,
+      "service": "Co-op proportional benefit-sharing calculator",
+      "buyer_decision": "For a community co-op that has recorded each member's contribution and the value it earned in the same unit, what each member receives under the proportional rule, that the shares add up to exactly the value, and whether the value covers total contributions so that the rule returns every member at least what they put in.",
+      "proven": "For any n members with contributions c_j >= 0, total C = sum c_j > 0, and value V >= 0, the proportional shares V * c_i / C add up to exactly V; a member with c_i <= c_j receives no more than member j; and if C <= V, every member receives at least c_i.",
+      "assumed": "Contributions and the co-op's value can be measured in one common unit, and each recorded contribution counts all that member's relevant inputs (land, labour, forgone use). Both premises are untested; the kernel does not measure contributions or value, and the rule ignores need and any effort not counted in c. It says nothing about whether members regard the shares as fair.",
+      "reason": "A new callable kernel that computes proportional co-op shares and checks budget balance and the keep-whole condition; no live kernel splits a co-op's earned value among members (class A).",
+      "run_dir": "runs/2026-12-23_P13",
+      "doi": "10.5281/zenodo.25719039",
+      "statement_sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
+      "decided_at": "2026-12-30T01:44:44Z",
+      "decided_by": "auto-intake",
+      "live_at": "2026-12-30T01:44:46Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function proportional-benefit-share",
+      "epistemic": {
+        "status": "CONDITIONALLY_PROVED",
+        "premises": [
+          {
+            "id": "M-CommensurableContributions",
+            "kind": "modelling",
+            "text": "Each member's input to a community co-op and the co-op's earned value can be measured in one common unit, so that 'value at least total contributions' means the co-op returned at least what members put in."
+          },
+          {
+            "id": "M-ContributionCapturesInput",
+            "kind": "modelling",
+            "text": "The recorded contribution c_i of each co-op member counts all that member's relevant inputs (land, labour, forgone use), so that paying in proportion to c_i pays in proportion to what was actually put in."
+          }
+        ],
+        "promote": false
+      }
+    },
+    {
       "statement": "P2.Afforestation",
       "class": "RECERT",
       "status": "DECLINED",

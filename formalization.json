@@ -2,7 +2,7 @@
  "schema": "viridis-formalization/1",
  "toolchain": "leanprover/lean4:v4.28.0",
  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
- "result_count": 60,
+ "result_count": 61,
  "results": [
   {
    "id": "afforestation",
@@ -1381,6 +1381,40 @@
     "certificate": "certificates/Run-127",
     "depth": "substantial",
     "claim_inventory": "certificates/Run-127/SEALED_CLAIM_INVENTORY.json"
+   }
+  },
+  {
+   "id": "proportional-benefit-share",
+   "title": "Proportional benefit sharing: co-op shares, budget balance and the keep-whole condition",
+   "summary": "Splits a co-op's earned value among its members in proportion to their recorded contributions, reports that the shares add up to the value, and reports whether the value covers total contributions, the condition under which every member gets back at least what they put in.",
+   "kind": "decision_kernel",
+   "tier": "admitted",
+   "state": "READY",
+   "paper": "https://doi.org/10.5281/zenodo.25719039",
+   "manifest": "research/proportional-benefit-share/function.json",
+   "empirical_validation": "NOT_VALIDATED",
+   "lean": {
+    "module": "ViridisStatements.P13.ProportionalShare",
+    "theorems": [
+     "main"
+    ],
+    "sources": [
+     {
+      "path": "research/proportional-benefit-share/lean/Statement.lean.txt",
+      "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de"
+     },
+     {
+      "path": "research/proportional-benefit-share/lean/Proof.lean.txt",
+      "sha256": "14d1236188ad80c42792ac2aaf6c71dde6ad8253475dc87c2998fb938eeb75b8"
+     }
+    ]
+   },
+   "verification": {
+    "provider": "VIRIDIS_ENGINE_LEAN",
+    "receipt": "jdhart81/viridis-research runs/2026-12-23_P13 P13.ProportionalShare (statement 1e3b491bbbef, candidate 14d1236188ad)",
+    "certificate": null,
+    "depth": null,
+    "claim_inventory": null
    }
   },
   {

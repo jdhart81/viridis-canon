@@ -1,0 +1,12 @@
+{
+  "statement": "P13.ProportionalShare",
+  "function_id": "proportional-benefit-share",
+  "class": "A",
+  "family": "governance-coordination",
+  "service": "Co-op proportional benefit-sharing calculator",
+  "strengthens": null,
+  "buyer_decision": "For a community co-op that has recorded each member's contribution and the value it earned in the same unit, what each member receives under the proportional rule, that the shares add up to exactly the value, and whether the value covers total contributions so that the rule returns every member at least what they put in.",
+  "proven": "For any n members with contributions c_j >= 0, total C = sum c_j > 0, and value V >= 0, the proportional shares V * c_i / C add up to exactly V; a member with c_i <= c_j receives no more than member j; and if C <= V, every member receives at least c_i.",
+  "assumed": "Contributions and the co-op's value can be measured in one common unit, and each recorded contribution counts all that member's relevant inputs (land, labour, forgone use). Both premises are untested; the kernel does not measure contributions or value, and the rule ignores need and any effort not counted in c. It says nothing about whether members regard the shares as fair.",
+  "reason": "A new callable kernel that computes proportional co-op shares and checks budget balance and the keep-whole condition; no live kernel splits a co-op's earned value among members (class A)."
+}

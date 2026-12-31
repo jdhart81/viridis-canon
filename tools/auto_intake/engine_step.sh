@@ -16,8 +16,10 @@
 #     B ViridisOS refresh from canon main, with its tests
 #     S site: move the pinned bundle with the app's scripts/sync-canon-bundle.sh, offline from $AI_IN
 #     C plan; draft at most one candidate ($DRAFT); verify, apply, go-live, gates (AI-1..AI-3, AI-6)
+#     E evidence: os/evidence.json follows the certified index, so a test reaches the nodes it bears on
+#        (docs/nodes/README.md); its own branch, that one file
 #     D print the owner's note for the kernel-flag email (AI-7)
-#     Each change is written to $AI_OUT/<canon|viridisos|site>/ as a branch name, a patch and a body.
+#     Each change is written to $AI_OUT/<canon|evidence|viridisos|site>/ as a branch name, a patch and a body.
 #   PHASE=publish  token, runner user. Runs only gh and git. For each change in $AI_OUT it clones
 #     the target repo fresh, refuses any patch outside that change's allowed paths (AI-9), applies
 #     it with hooks off, commits, pushes the branch and opens the PR. It never runs repo code.
@@ -27,10 +29,10 @@
 #
 # Every problem is an ALERT line in the log and, with $AI_ALERTS set, a line in that file (build
 # writes $AI_OUT/alerts); the engine turns those lines into a GitHub issue (AI-10).
-# STEPS (default "A R B S C D") limits which steps run; the tests use it.
+# STEPS (default "A R B S C E D") limits which steps run; the tests use it.
 set -euo pipefail
 PHASE="${PHASE:-legacy}"
-STEPS="${STEPS:-A R B S C D}"
+STEPS="${STEPS:-A R B S C E D}"
 want() { case " $STEPS " in *" $1 "*) return 0;; *) return 1;; esac; }
 log() { echo "auto-intake: $*"; }
 alert() {
@@ -197,7 +199,7 @@ phase_fetch() {
     if [ -z "$last" ]; then
       alert "no canon-v release found; the site cannot move"
     elif ! git -C "$CANON" diff --quiet "$last" origin/main -- \
-         os/core.json os/admissions.json os/research_statements.json research/; then
+         os/core.json os/admissions.json os/research_statements.json os/evidence.json research/; then
       tag="canon-v$(date -u +%Y.%m.%d)"
       if gh release view "$tag" -R "$CANON_REPO" >/dev/null 2>&1; then
         log "release $tag already exists; the next run releases any later change"
@@ -404,6 +406,28 @@ for h in d.get("held", []) + d.get("held_after_entry", []): print(h["log"])' "$p
     fi
   fi
 
+  # E. evidence: a test published tonight reaches the nodes it bears on (canon_core/nodes.py N2)
+  if want E; then
+    pushd "$CANON" >/dev/null
+    git checkout -q --detach origin/main
+    if [ ! -f canon_core/nodes.py ]; then log "this canon has no node register; no evidence refresh"
+    elif [ ! -f "$INDEX" ]; then alert "evidence refresh: no certified index at $INDEX"
+    elif python3 -m canon_core nodes check --index "$INDEX" >/dev/null 2>&1; then log "node evidence already follows the research record"
+    else
+      branch="auto-intake/evidence-$(sha256sum < "$INDEX" | head -c 12)"
+      if is_open "$CANON_REPO" "$branch"; then log "$branch already has a PR"
+      elif python3 -m canon_core nodes write --index "$INDEX" && python3 -m canon_core nodes check --index "$INDEX" >/dev/null \
+           && git add os/evidence.json \
+           && emit evidence "$branch" "$CANON" "Copies the assumptions and test results of the certified index into os/evidence.json. No kernel, tier or live list changes."; then
+        log "prepared the evidence refresh $branch"
+      else
+        alert "evidence refresh failed; the nodes keep yesterday's labels"
+      fi
+      git reset -q --hard && git clean -qfd
+    fi
+    popd >/dev/null
+  fi
+
   # D. owner note
   if want D; then (cd "$CANON" && git checkout -q --detach origin/main && python3 -m canon_core auto-intake note --since "$SINCE"); fi
 }
@@ -431,6 +455,8 @@ check_patch() {  # check_patch <kind> <clone> <patch>; prints "ok <fid>" or the 
   case "$kind" in
     viridisos)
       [ "$paths" = "runtime/canon_auto_kernels.json" ] || { echo "touches more than runtime/canon_auto_kernels.json"; return; } ;;
+    evidence)
+      [ "$paths" = "os/evidence.json" ] || { echo "touches more than os/evidence.json"; return; } ;;
     site)
       while IFS= read -r p; do
         case "$p" in os-bundle/*) ;; *) echo "touches $p outside os-bundle/"; return ;; esac
@@ -457,6 +483,7 @@ publish_one() {
   branch=$(head -n1 "$dir/branch" | head -c 200)
   case "$kind" in
     canon)     repo="$CANON_REPO"; [[ "$branch" =~ ^auto-intake/[A-Za-z0-9][A-Za-z0-9._-]*$ ]] ;;
+    evidence)  repo="$CANON_REPO"; [[ "$branch" =~ ^auto-intake/evidence-[0-9a-f]{12}$ ]] ;;
     viridisos) repo="$OS_REPO";    [[ "$branch" =~ ^auto-intake/os-refresh-[0-9a-f]{7,40}$ ]] ;;
     site)      repo="$SITE_REPO";  [[ "$branch" =~ ^auto-intake/site-(canon-v[0-9]{4}\.[0-9]{2}\.[0-9]{2})$ ]] && tag="${BASH_REMATCH[1]}" ;;
   esac || { alert "$kind change has an unusable branch name; skipped"; return; }
@@ -476,6 +503,7 @@ publish_one() {
   case "$kind" in
     canon) if [ -n "$fid" ]; then title="Auto-intake: ${branch#auto-intake/} → $fid"; msg="auto-intake: ${branch#auto-intake/} enters as $fid"
            else title="Auto-intake: ${branch#auto-intake/} not entered"; msg="auto-intake: record ${branch#auto-intake/} as not entered"; fi ;;
+    evidence) title="Auto-intake: test evidence follows the research record"; msg="auto-intake: refresh node evidence from the certified index" ;;
     viridisos) title="Auto-intake: refresh kernels from canon"; msg="runtime: refresh auto-intake kernels from canon" ;;
     site) title="Auto-intake: take canon bundle $tag"; msg="canon: take bundle $tag" ;;
   esac
@@ -501,7 +529,7 @@ phase_publish() {
   : "${AI_OUT:?}"
   [ -d "$AI_OUT" ] || { log "nothing to publish"; return 0; }
   if [ -n "$(find "$AI_OUT" -type l -print -quit)" ]; then alert "the build output holds a symlink; nothing published"; return 0; fi
-  for kind in canon viridisos site; do
+  for kind in canon evidence viridisos site; do
     if [ -d "$AI_OUT/$kind" ]; then publish_one "$kind"; fi
   done
   return 0

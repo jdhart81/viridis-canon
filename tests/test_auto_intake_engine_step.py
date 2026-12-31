@@ -21,6 +21,8 @@ Invariants checked:
      run names its failing suites in the alert and shows their output in the step log
   AI-14 a night on which the drafter is given a candidate and leaves nothing (no package and no
      decline) is an ALERT naming the statement; a failed draft is reported once, not twice
+  N2 os/evidence.json follows the certified index through its own one-file PR; a change with any
+     other path is refused
 """
 import datetime
 import os
@@ -668,6 +670,40 @@ class Draft(Base):  # AI-14 (2026-12-16: P10.InventoryPartition drafted nothing 
         self.assertTrue((self.tmp / "out" / "canon" / "patch").read_text())
 
 
+class Evidence(Base):  # N2: a night's test result reaches the nodes
+    STUB = """import pathlib, sys
+a = sys.argv
+want = pathlib.Path(a[a.index("--index") + 1]).read_text()
+out = pathlib.Path("os/evidence.json")
+if a[2] == "check":
+    sys.exit(0 if out.read_text() == want else 1)
+out.write_text(want)
+"""
+
+    def build(self, have, want):
+        _, canon = self.origin("jdhart81/viridis-canon", {
+            "canon_core/__init__.py": "", "canon_core/__main__.py": self.STUB, "canon_core/nodes.py": "",
+            "os/evidence.json": have})
+        research = self.tmp / "research"
+        (research / "index").mkdir(parents=True)
+        (research / "index" / "certified.json").write_text(want)
+        (self.tmp / "in").mkdir()
+        (self.tmp / "in" / "open-heads").write_text("")
+        out = self.run_step("build", "E", CANON=str(canon), RESEARCH=str(research),
+                            AI_IN=str(self.tmp / "in"), AI_OUT=str(self.tmp / "out"))
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertEqual(self.alert_text(), "", out.stdout)
+        return self.tmp / "out" / "evidence"
+
+    def test_new_evidence_is_prepared_on_its_own_branch(self):
+        change = self.build("old\n", "new\n")
+        self.assertRegex((change / "branch").read_text(), r"^auto-intake/evidence-[0-9a-f]{12}\n$")
+        self.assertIn("+new", (change / "patch").read_text())
+
+    def test_current_evidence_is_left_alone(self):
+        self.assertFalse(self.build("same\n", "same\n").exists())
+
+
 class Publish(Base):
     """The publish phase applies only patches inside the change's allowed paths (AI-9)."""
     CANON_FILES = {"os/research_statements.json": "{}\n", "os/core.json": "{}\n", "README.md": "x\n",
@@ -803,6 +839,24 @@ class Publish(Base):
         self.publish()
         self.assertNotIn("pr-created", self.log.read_text())
         self.assertIn("refused the viridisos change", self.alert_text())
+
+    def evidence_change(self, mutate):
+        self.change("evidence", "jdhart81/viridis-canon", dict(self.CANON_FILES, **{"os/evidence.json": "{}\n"}),
+                    mutate, "auto-intake/evidence-0123456789ab")
+        self.publish()
+
+    def test_evidence_refresh_is_published(self):
+        self.evidence_change(lambda c: self.write(c, "os/evidence.json", '{"a": 1}\n'))
+        self.assertIn("title: Auto-intake: test evidence follows the research record", self.log.read_text())
+        self.assertEqual(self.alert_text(), "")
+
+    def test_evidence_refresh_may_touch_only_its_file(self):
+        def mutate(c):
+            self.write(c, "os/evidence.json", '{"a": 1}\n')
+            self.write(c, "os/core.json", '{"a": 1}\n')
+        self.evidence_change(mutate)
+        self.assertNotIn("pr-created", self.log.read_text())
+        self.assertIn("touches more than os/evidence.json", self.alert_text())
 
     def test_site_may_touch_only_the_bundle(self):
         self.change("site", "jdhart81/viridis-conservation-app", {"os-bundle/pin": "a\n", "package.json": "{}\n"},

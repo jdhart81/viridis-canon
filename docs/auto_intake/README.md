@@ -27,6 +27,8 @@ viridis-engine nightly (one job)            jdhart81/viridis-research
   viridis-conservation-app (viridisconservation.com)
    10 site        once that release carries its DIGEST: the app's scripts/sync-canon-bundle.sh moves the pinned
                   bundle on branch auto-intake/site-<tag>; PR; merge when the app's checks pass
+  evidence        os/evidence.json follows the certified index on its own one-file PR (docs/nodes/README.md), so a test
+                  published tonight reaches the nodes it bears on
   owner note      python3 -m canon_core auto-intake note --since <last run>   (folded into the kernel-flag email)
 ```
 

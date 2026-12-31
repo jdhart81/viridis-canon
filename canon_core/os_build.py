@@ -10,6 +10,7 @@ Build steps (any failure aborts; nothing is written on failure):
 3. run every published example through its runner and require an exact match;
 4. replay the recorded parity fixtures (``os/parity/*.json``) — WS-20 I2;
 5. emit the bundle: ``functions.json``, ``reference.json`` (every catalog record),
+   ``nodes.json`` (every research result as a node, with its test evidence),
    ``runners/``, ``run.py``, ``SHA256SUMS`` and ``DIGEST``;
 6. execute the written bundle's own ``run.py --self-test`` in a clean process.
 
@@ -448,6 +449,10 @@ def build_os(
     (staging / "runners").mkdir(parents=True)
     (staging / "functions.json").write_text(_dump(functions_doc), encoding="utf-8")
     (staging / "reference.json").write_text(_dump(reference_doc), encoding="utf-8")
+    if (root / "os" / "evidence.json").is_file():
+        from .nodes import register
+
+        (staging / "nodes.json").write_text(_dump(register(root)), encoding="utf-8")
     lib = root / "os" / "lib"
     shutil.copyfile(lib / "run.py", staging / "run.py")
     shutil.copyfile(lib / "viridis_fn.py", staging / "runners" / "viridis_fn.py")

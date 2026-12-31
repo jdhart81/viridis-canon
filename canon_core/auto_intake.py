@@ -27,6 +27,10 @@ AI-6 Go-live is one switch. ``go_live`` in os/auto_intake.json (owner decision
      2026-11-17) mirrors os/core.json authority.automatic_kernel_activation. With it
      off nothing is written to os/core.json or os/admissions.json. ``rollback`` takes
      a kernel out of service in one step and keeps it out.
+AI-15 Services first. ``candidates`` is ordered by the service a result supports
+     (os/service_links.json: ``first``, then sold, next, watch, then the rest), then by
+     proof date, oldest first, then by ID. The order never makes a statement eligible,
+     never lifts a hold and never drops a candidate. Without the file the order is by ID.
 AI-7 Every decision is a ledger entry (statement, run, reason); ``plan`` reports
      every skip with its reason, reproducibly from the two repositories.
 I3   Premise hold. A statement whose premise review in the certified index marks any
@@ -64,6 +68,8 @@ CORE_PATH = "os/core.json"
 ADMISSIONS_PATH = "os/admissions.json"
 FAMILIES_PATH = "os/families.json"
 INTAKE_PATH = "os/research_intake.json"
+SERVICE_LINKS_PATH = "os/service_links.json"
+SERVICE_ORDER = ("sold", "next", "watch")
 LEDGER_STANDARD = "VOS-RESEARCH-STATEMENT-LEDGER-1"
 CLASSES_ENTER = ("A", "B")
 CLASSES_DECLINE = ("C", "RECERT")
@@ -300,6 +306,28 @@ def eligibility(index: dict, statement: str, research_root: Path | None = None) 
     return problems
 
 
+def service_rank(links: dict, statement: str, proof_date: str | None) -> tuple:
+    """AI-15: where a candidate stands in line. Smaller is sooner."""
+    first = links.get("first") or []
+    if statement in first:
+        return (0, first.index(statement), "", statement)
+    status = ((links.get("projects") or {}).get(statement.split(".")[0]) or {}).get("status")
+    tier = SERVICE_ORDER.index(status) if status in SERVICE_ORDER else len(SERVICE_ORDER)
+    return (1, tier, proof_date or "9999", statement)
+
+
+def load_service_links(root: Path) -> dict | None:
+    return _read(root, SERVICE_LINKS_PATH) if (root / SERVICE_LINKS_PATH).is_file() else None
+
+
+def in_service_order(root: Path, index: dict, candidates: list[str]) -> list[str]:
+    links = load_service_links(root)
+    if links is None:
+        return candidates
+    return sorted(candidates, key=lambda s: service_rank(
+        links, s, ((index["statements"][s].get("proof") or {}).get("date"))))
+
+
 def plan(root: Path, index: dict, research_root: Path | None = None) -> dict:
     """Every PROVEN statement and TESTED claim with a decision and a reason (AI-1, AI-2, AI-7)."""
     policy = load_policy(root)
@@ -346,7 +374,7 @@ def plan(root: Path, index: dict, research_root: Path | None = None) -> dict:
         "enabled": bool(policy.get("enabled")),
         "go_live": bool(policy.get("go_live")),
         "max_new_kernels_per_run": policy.get("max_new_kernels_per_run", 1),
-        "candidates": [r["statement"] for r in rows if r["decision"] == "CANDIDATE"],
+        "candidates": in_service_order(root, index, [r["statement"] for r in rows if r["decision"] == "CANDIDATE"]),
         "held": held,
         "held_after_entry": held_after_entry,
         "rows": rows,

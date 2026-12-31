@@ -594,6 +594,43 @@ class PremiseHoldTests(unittest.TestCase):  # I3
             self.assertEqual(out.returncode, code, out.stdout + out.stderr)
 
 
+class ServiceOrderTests(unittest.TestCase):  # AI-15
+    LINKS = {"first": ["P9.Named"], "projects": {"P9": {"status": "sold"}, "P3": {"status": "sold"},
+                                                 "P17": {"status": "next"}, "P8": {"status": "watch"}}}
+
+    def order(self, dated):
+        return sorted(dated, key=lambda s: AI.service_rank(self.LINKS, s, dated[s]))
+
+    def test_named_then_sold_next_watch_then_the_rest(self):
+        dated = {"P2.Abstract": "2026-01-01", "P8.Yield": "2026-01-01", "P17.Genes": "2026-01-01",
+                 "P3.Loop": "2026-02-01", "P9.Named": "2026-03-01"}
+        self.assertEqual(self.order(dated), ["P9.Named", "P3.Loop", "P17.Genes", "P8.Yield", "P2.Abstract"])
+
+    def test_oldest_proof_first_inside_a_group_and_undated_last(self):
+        self.assertEqual(self.order({"P3.A": None, "P3.B": "2026-02-02", "P9.C": "2026-02-01"}),
+                         ["P9.C", "P3.B", "P3.A"])
+
+    def test_order_adds_and_drops_nothing_and_no_file_keeps_the_given_order(self):
+        index = {"statements": {s: {"proof": {"date": "2026-01-01"}} for s in ("P2.A", "P9.Named", "P40.New")}}
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.assertEqual(AI.in_service_order(root, index, ["P2.A", "P9.Named", "P40.New"]), ["P2.A", "P9.Named", "P40.New"])
+            (root / "os").mkdir()
+            (root / AI.SERVICE_LINKS_PATH).write_text(json.dumps(self.LINKS), encoding="utf-8")
+            got = AI.in_service_order(root, index, ["P2.A", "P40.New", "P9.Named"])
+        self.assertEqual(got[0], "P9.Named")
+        self.assertEqual(sorted(got), ["P2.A", "P40.New", "P9.Named"])
+
+    def test_the_repository_file_uses_known_statuses(self):
+        links = AI.load_service_links(ROOT)
+        self.assertTrue(links["first"])
+        for project, entry in links["projects"].items():
+            self.assertRegex(project, r"^P\d+$")
+            self.assertIn(entry["status"], AI.SERVICE_ORDER)
+            if entry["status"] == "sold":
+                self.assertTrue(entry["service"], project)
+
+
 class RepositoryStateTests(unittest.TestCase):
     """The checked-in policy, ledger and live list agree, and every auto kernel still conforms."""
 

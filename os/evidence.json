@@ -1,0 +1,933 @@
+{
+  "schema": "viridis-os-evidence-1",
+  "source": "jdhart81/viridis-research index/certified.json",
+  "statements": {
+    "P1.BitQuad": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.23886028",
+      "lean_path": "lean/ViridisStatements/P1/BitQuad.lean",
+      "proof_sha256": "328a9a292c6c09accf3439cb81f2fce20d97efa7ee1eeb8a9acc9d72e6d3c77f",
+      "run_dir": "runs/2026-10-28_P1",
+      "statement_sha256": "cd3cdeba48f67f9545fb6945c87037893aa98b018922d3d0b7220cc389c98e23",
+      "status": "FORMALLY_PROVED"
+    },
+    "P1.Bridge": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24281796",
+      "lean_path": "lean/ViridisStatements/P1/Bridge.lean",
+      "proof_sha256": "ae3490865be63f9fc80518f96e5e9c0aa618e951d6fd7f3689e963144385a2af",
+      "run_dir": "runs/2026-11-10_P1",
+      "statement_sha256": "66038622a8193e494604720c398024984bc7346b3101cf7a36e65276cda6171d",
+      "status": "FORMALLY_PROVED"
+    },
+    "P1.Insertion": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24281787",
+      "lean_path": "lean/ViridisStatements/P1/Insertion.lean",
+      "proof_sha256": "e31434107d76a387f2bd47d3752511581084d3195b2563373ad279fbc907d670",
+      "run_dir": "runs/2026-11-09_P1",
+      "statement_sha256": "800bd9b9fec5033192b40a9d02dae8abf5c15195b3e2b6f2a1c438a7ab08c734",
+      "status": "FORMALLY_PROVED"
+    },
+    "P10.FactorInterval": {
+      "assumptions": [
+        {
+          "evidence": "CONTRADICTED",
+          "id": "M-LinearEmissionFactor",
+          "kind": "modelling",
+          "tests": [
+            "2026-12-21_P12.C2"
+          ],
+          "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+        }
+      ],
+      "contradicted": true,
+      "doi": "10.5281/zenodo.25473821",
+      "lean_path": "lean/ViridisStatements/P10/FactorInterval.lean",
+      "proof_sha256": "fbfd24b39587edbdeeaa7b97e4858262a8e86c18a3f789eec1291ba9000bb99f",
+      "run_dir": "runs/2026-12-17_P10",
+      "statement_sha256": "d09edc1507879127f5a35f359dc1c146995bbe50a884336ae33996b22b26c9a5",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P10.InventoryPartition": {
+      "assumptions": [
+        {
+          "evidence": "CONTRADICTED",
+          "id": "M-LinearEmissionFactor",
+          "kind": "modelling",
+          "tests": [
+            "2026-12-21_P12.C2"
+          ],
+          "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+        }
+      ],
+      "contradicted": true,
+      "doi": "10.5281/zenodo.25178581",
+      "lean_path": "lean/ViridisStatements/P10/InventoryPartition.lean",
+      "proof_sha256": "be3d1d0f1690c15ea539ce87ae8fc3c28b83860bf107ed44e49e0a9da333e2c9",
+      "run_dir": "runs/2026-12-08_P10",
+      "statement_sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P11.BudykoFu": {
+      "assumptions": [
+        {
+          "evidence": "SUPPORTED",
+          "id": "E-FuCurve",
+          "kind": "empirical",
+          "tests": [
+            "2026-12-25_P2.C2"
+          ],
+          "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record."
+        },
+        {
+          "evidence": "SUPPORTED",
+          "id": "M-ClosedCatchment",
+          "kind": "physical",
+          "tests": [
+            "2026-12-23_P13.C3"
+          ],
+          "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25473952",
+      "lean_path": "lean/ViridisStatements/P11/BudykoFu.lean",
+      "proof_sha256": "f616a1d2ca3389f870e449d3c233057c5ff8d6dfd573d03785bd34a273377b4e",
+      "run_dir": "runs/2026-12-20_P11",
+      "statement_sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P11.WaterBalance": {
+      "assumptions": [
+        {
+          "evidence": "SUPPORTED",
+          "id": "M-ClosedCatchment",
+          "kind": "physical",
+          "tests": [
+            "2026-12-23_P13.C3"
+          ],
+          "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25178646",
+      "lean_path": "lean/ViridisStatements/P11/WaterBalance.lean",
+      "proof_sha256": "6ee1497366be4e4ee0da4595530ee852972bcc6e0f7c855faedd935a167e75ce",
+      "run_dir": "runs/2026-12-11_P11",
+      "statement_sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P12.PoolStoichiometry": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-PoolFixedCN",
+          "kind": "modelling",
+          "tests": [],
+          "text": "Each ecosystem pool (wood, foliage, litter, soil) holds carbon at a C:N ratio that does not change when nitrogen is added to or removed from it, so nitrogen gained by a pool adds carbon at that pool's existing ratio."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25719001",
+      "lean_path": "lean/ViridisStatements/P12/PoolStoichiometry.lean",
+      "proof_sha256": "739b9596d600bf6d238f6a0297ebc9eaa35ee1c85780c9df0e1b0df681940a51",
+      "run_dir": "runs/2026-12-21_P12",
+      "statement_sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P12.StoichiometricCeiling": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-FixedCN",
+          "kind": "empirical",
+          "tests": [],
+          "text": "New biomass in a stand is built at a carbon-to-nitrogen ratio r that does not change when the stand's nitrogen supply changes."
+        },
+        {
+          "evidence": "UNTESTED",
+          "id": "M-LiebigMin",
+          "kind": "modelling",
+          "tests": [],
+          "text": "A stand's carbon gain equals the minimum of r times available nitrogen and a carbon potential set by the other limits, so it rises one-for-one (times r) with nitrogen until a sharp kink and is flat beyond it, with no co-limitation."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25178675",
+      "lean_path": "lean/ViridisStatements/P12/StoichiometricCeiling.lean",
+      "proof_sha256": "f1c20b7fbeb6e8bff9497066051bc6a037d747f50373299251158fcbe385ba0d",
+      "run_dir": "runs/2026-12-12_P12",
+      "statement_sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P13.CommonsDilemma": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-LinearPooledReturn",
+          "kind": "modelling",
+          "tests": [],
+          "text": "A co-op member's material return is their endowment minus their contribution plus an equal share r/n of the pooled contributions, multiplied by a constant r, with no diminishing returns or threshold in the pool."
+        },
+        {
+          "evidence": "UNTESTED",
+          "id": "M-MPCRBelowOne",
+          "kind": "empirical",
+          "tests": [],
+          "text": "In real shared-land or carbon co-ops, the private return to a member from one unit contributed (r/n) is below one, while the group return r exceeds one."
+        },
+        {
+          "evidence": "UNTESTED",
+          "id": "M-OneShotSelfInterest",
+          "kind": "modelling",
+          "tests": [],
+          "text": "Members choose contributions once, to maximise their own material payoff, without repeated interaction, communication, norms or sanctions changing their incentives."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25473671",
+      "lean_path": "lean/ViridisStatements/P13/CommonsDilemma.lean",
+      "proof_sha256": "f8b87a0b6cbcef9cb9d889116d9ea36092109170b99fd3f29e4c3755b75d33d3",
+      "run_dir": "runs/2026-12-14_P13",
+      "statement_sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P13.ProportionalShare": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-CommensurableContributions",
+          "kind": "modelling",
+          "tests": [],
+          "text": "Each member's input to a community co-op and the co-op's earned value can be measured in one common unit, so that 'value at least total contributions' means the co-op returned at least what members put in."
+        },
+        {
+          "evidence": "UNTESTED",
+          "id": "M-ContributionCapturesInput",
+          "kind": "modelling",
+          "tests": [],
+          "text": "The recorded contribution c_i of each co-op member counts all that member's relevant inputs (land, labour, forgone use), so that paying in proportion to c_i pays in proportion to what was actually put in."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25719039",
+      "lean_path": "lean/ViridisStatements/P13/ProportionalShare.lean",
+      "proof_sha256": "14d1236188ad80c42792ac2aaf6c71dde6ad8253475dc87c2998fb938eeb75b8",
+      "run_dir": "runs/2026-12-23_P13",
+      "statement_sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P17.HarmonicNe": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-HarmonicMeanNe",
+          "kind": "modelling",
+          "tests": [],
+          "text": "Over a period of fluctuating size, the stand loses heterozygosity at the rate of a constant Wright-Fisher population whose effective size is the harmonic mean of its per-generation effective sizes."
+        }
+      ],
+      "contradicted": false,
+      "doi": null,
+      "lean_path": "lean/ViridisStatements/P17/HarmonicNe.lean",
+      "proof_sha256": "1fbc5dee41d73439f09dec2ca4d0b7493554469fce7b35d91a347f6a260deba0",
+      "run_dir": "runs/2026-12-30_P17",
+      "statement_sha256": "0e2d41c6a0a768c7583736d750a4f1668bb134de5a8720ddcbd7a61b49fdf0cc",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P17.HeterozygosityDecay": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-WrightFisherDrift",
+          "kind": "modelling",
+          "tests": [],
+          "text": "In the stand, expected heterozygosity falls each generation by exactly the factor 1 - 1/(2 N_t) for its effective size N_t, with no mutation, migration or selection and with discrete, non-overlapping generations."
+        }
+      ],
+      "contradicted": false,
+      "doi": null,
+      "lean_path": "lean/ViridisStatements/P17/HeterozygosityDecay.lean",
+      "proof_sha256": "fa92322bd5acbf6366cc471843158735c007426de9f502ce9b76bf478f03e982",
+      "run_dir": "runs/2026-12-29_P17",
+      "statement_sha256": "f3bbb3f9e869c94c17358b282a51a40f8cd950b54431cb3f025a1e17022b85d2",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P2.Afforestation": {
+      "assumptions": [
+        {
+          "evidence": "SUPPORTED",
+          "id": "M-Nucleation",
+          "kind": "modelling",
+          "tests": [
+            "2026-11-26_P6.C2",
+            "2026-12-13_P2.C2",
+            "2026-12-26_P2.C2"
+          ],
+          "text": "A planted cluster of n trees on degraded land has establishment free energy G = -dmu*n + a*sigma*n^(2/3) with constant positive dmu, a and sigma (classical nucleation), so clusters below the critical size n* = (2*a*sigma/(3*dmu))^3 shrink and clusters above it grow."
+        },
+        {
+          "evidence": "UNTESTED",
+          "id": "M-SeedYield",
+          "kind": "modelling",
+          "tests": [],
+          "text": "Established canopy per seed equals C/n*, with the canopy per established nucleus C constant over the range of drive and edge hostility compared."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.23886036",
+      "lean_path": "lean/ViridisStatements/P2/Afforestation.lean",
+      "proof_sha256": "a179401aa4d0e0de8a14944fe4356287cdd2295f2d71d3fcd87a8093091ca48c",
+      "run_dir": "runs/2026-11-01_P2",
+      "statement_sha256": "2fc1cbb05d7780f266f9da9c00941ca1b7d8ebc703a11a25fc9bb23237a59436",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P2.CarbonContinuity": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-TwoPoolLinear",
+          "kind": "modelling",
+          "tests": [],
+          "text": "Across repeated disturbance-recovery cycles, living and durable carbon follow the linear map L' = a*L + r*D, D' = p*L + d*D with coefficients that are the same in every cycle, a and d in [0,1) and r, p positive."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.23899738",
+      "lean_path": "lean/ViridisStatements/P2/CarbonContinuity.lean",
+      "proof_sha256": "bfced37f622d1ab9921f2fe7bf02ffa7c88dbdeb1e53d3a250df0ff8f0f94f44",
+      "run_dir": "runs/2026-10-29_P2",
+      "statement_sha256": "a5a6e8c63205b865da0df0c302f1926b48d1874ce1310053da6c1ae3104ffded",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P2.DecisionInformationCapacity": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "P-LandauerLearning",
+          "kind": "physical",
+          "tests": [],
+          "text": "A real decision process acquiring predictive information at rate I (in the module's units) at temperature T dissipates power of at least I*kB*T*ln 2."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25213629",
+      "lean_path": "lean/ViridisStatements/P2/DecisionInformationCapacity.lean",
+      "proof_sha256": "b0f104a35e4db33a4f8be56f2375d4c498ea8d63613577f529004f99e3ff16d4",
+      "run_dir": "runs/2026-12-13_P2",
+      "statement_sha256": "6cacf42553cfce79999becc6a7a15f64ef9171da65aada4a5385f7e18336e377",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P2.EcologicalAllocation": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-QuadraticRetrofitBenefit",
+          "kind": "modelling",
+          "tests": [],
+          "text": "A site's net benefit from retrofit effort share x in [0,1] is b x - (q/2) x^2 - lambda c x with constant b, c and q > 0, so that marginal benefit falls linearly in effort over the whole range."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25728904",
+      "lean_path": "lean/ViridisStatements/P2/EcologicalAllocation.lean",
+      "proof_sha256": "4055341aeb5ca8cb157a1f206d0876a8bc93d65bdd8b2249ec29b4ffc24534c8",
+      "run_dir": "runs/2026-12-26_P2",
+      "statement_sha256": "5b15c80d9c55e5081876692c2c1d4479549c94a375a41043888ff9b2daacf69f",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P2.Harmonization": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-QuadraticStewards",
+          "kind": "modelling",
+          "tests": [],
+          "text": "Each steward's local cost is (a_i/2)*(x_i - b_i)^2 with a_i positive, and each steward answers a broadcast price by minimising that cost plus price times effort."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24095907",
+      "lean_path": "lean/ViridisStatements/P2/Harmonization.lean",
+      "proof_sha256": "1bcfdf8580578e7aec5c34f539fe0f3994119c63e78fbf5285aa44ff270df3b1",
+      "run_dir": "runs/2026-11-02_P2",
+      "statement_sha256": "48934ecb301f858b8332eea15194ff42a119fd7c1c7a7402089467a4994b3dd7",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P2.MultiRingAlignment": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25719020",
+      "lean_path": "lean/ViridisStatements/P2/MultiRingAlignment.lean",
+      "proof_sha256": "724f2139ca7f729f6572862539d6ff1c19722479531d97ce883f3168f00efaa3",
+      "run_dir": "runs/2026-12-22_P2",
+      "statement_sha256": "0ab79c574cc5e07fc5e5050c4b772ee33d7b5c1c8df77f7e8b37f287c35e0458",
+      "status": "FORMALLY_PROVED"
+    },
+    "P2.Restoration": {
+      "assumptions": [
+        {
+          "evidence": "SUPPORTED",
+          "id": "M-Nucleation",
+          "kind": "modelling",
+          "tests": [
+            "2026-11-26_P6.C2",
+            "2026-12-13_P2.C2",
+            "2026-12-26_P2.C2"
+          ],
+          "text": "A planted cluster of n trees on degraded land has establishment free energy G = -dmu*n + a*sigma*n^(2/3) with constant positive dmu, a and sigma (classical nucleation), so clusters below the critical size n* = (2*a*sigma/(3*dmu))^3 shrink and clusters above it grow."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.23899745",
+      "lean_path": "lean/ViridisStatements/P2/Restoration.lean",
+      "proof_sha256": "59286948a6b807ac2f16da6bc2558780d11987b2b01adde147a06d61e2eba4b1",
+      "run_dir": "runs/2026-10-31_P2",
+      "statement_sha256": "fd40b113c06beaed7940b2bf84d931a8b9179dcabaf3c2d27f7300dc27ccff18",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P2.SymbioticSurplus": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25719117",
+      "lean_path": "lean/ViridisStatements/P2/SymbioticSurplus.lean",
+      "proof_sha256": "00e01ee7b7c4e2343184271988d95a022c8444550f05ef340c9d95d7840113e7",
+      "run_dir": "runs/2026-12-25_P2",
+      "statement_sha256": "a0ecdf707b32a7ec608a7d454b51f84bfeaf02c3f722847f5cefcb136dd1dda1",
+      "status": "FORMALLY_PROVED"
+    },
+    "P2.Tempo": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-HasteNeglect",
+          "kind": "modelling",
+          "tests": [],
+          "text": "The cost per unit time of monitoring a site at interval t is h/t + n*t with constant positive haste cost h and neglect cost n."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24456138",
+      "lean_path": "lean/ViridisStatements/P2/Tempo.lean",
+      "proof_sha256": "6502b5145eab78bd47248b85ca1283470cb7c57968a6f523a1f504f05db93f1b",
+      "run_dir": "runs/2026-11-21_P2",
+      "statement_sha256": "a966ef3b1e3bb10cb9336686d71ec5c8b85c442fc1a21e6d3c2a13c7b6622179",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P27.BitBudget": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-EnergyFloorPerBit",
+          "kind": "physical",
+          "tests": [],
+          "text": "Every bit erasure the computing system performs dissipates at least eps of energy, so erasing n bits with energy E satisfies n*eps <= E."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25473701",
+      "lean_path": "lean/ViridisStatements/P27/BitBudget.lean",
+      "proof_sha256": "1a73cf8d831e2f69f7f9781b9c99277b9244f7137160aebba88601faff224212",
+      "run_dir": "runs/2026-12-15_P27",
+      "statement_sha256": "1573000790b8f535bc36eaa280d9fce5d5ada57f7c402c2c9e128f8fb9e3952e",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P27.NetRegenerative": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-ConstantCarbonIntensity",
+          "kind": "modelling",
+          "tests": [],
+          "text": "The emissions of a compute budget equal c times its energy use for a single carbon intensity c that does not depend on how much energy is used or when it is used."
+        },
+        {
+          "evidence": "UNTESTED",
+          "id": "M-LinearRemovalRate",
+          "kind": "modelling",
+          "tests": [],
+          "text": "Each unit of regenerative investment removes the same amount rho of CO2, so removals equal rho times the amount invested at every scale of investment."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25719072",
+      "lean_path": "lean/ViridisStatements/P27/NetRegenerative.lean",
+      "proof_sha256": "541d7837a271f8e15a8da341582273f09deb8a26310dddad833c8f8f503cc258",
+      "run_dir": "runs/2026-12-24_P27",
+      "statement_sha256": "c8c1a36c959e69d5981358bbb028ddc40398eb86b0e26c22d29fdf1fc6bbae60",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P29.KindSeparatedCover": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-ClassBasinEquivalence",
+          "kind": "modelling",
+          "tests": [],
+          "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25213634",
+      "lean_path": "lean/ViridisStatements/P29/KindSeparatedCover.lean",
+      "proof_sha256": "0b0605d9e2af22e3de3bd2d959d8cd6e7d1bbc4414a93db95a5ecf8ed5f5f0b4",
+      "run_dir": "runs/2026-12-13_P29a49127917069",
+      "statement_sha256": "2dff91bf019c1ad8d596a21ea23049571fcb37b5dc03e2ce62551e85ff733082",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P29.LikeForLikeCover": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-ClassBasinEquivalence",
+          "kind": "modelling",
+          "tests": [],
+          "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25213583",
+      "lean_path": "lean/ViridisStatements/P29/LikeForLikeCover.lean",
+      "proof_sha256": "9a3e4fd509b943a2690d65a8769340a256e03f6ffb083b012ccace445fd048fe",
+      "run_dir": "runs/2026-12-12_P29a49020690968",
+      "statement_sha256": "317d16f099d59ab318702fe9ea87caafe2203f4a4140fad28cade375e1193178",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P29.RedundancyBounds": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-MaxSimilarityNovelty",
+          "kind": "modelling",
+          "tests": [],
+          "text": "The distinct ecological value a patch adds to those before it equals its weight times one minus its largest pairwise similarity to any single earlier patch, so joint overlap with several earlier patches does not reduce it further."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25728908",
+      "lean_path": "lean/ViridisStatements/P29/RedundancyBounds.lean",
+      "proof_sha256": "e092b3466b6d7df872e320a066717af3b7bf8b4abf32a6b7d190b6cdf29619ef",
+      "run_dir": "runs/2026-12-27_P29",
+      "statement_sha256": "39bea81a607e2d9c1e79969be57711790895b5caa86705db3d344d13a8cf0e65",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P29.StandingRatchet": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25178715",
+      "lean_path": "lean/ViridisStatements/P29/StandingRatchet.lean",
+      "proof_sha256": "4d659c54901ae69c0c387653d6c14ab22e2ab8ac33ecba5130b46d3b73af9be4",
+      "run_dir": "runs/2026-12-12_P29a49020653945",
+      "statement_sha256": "22fa411f3e75fc1118704cbbbbb6e65f6b54a016617cff300bff652e983a7c5b",
+      "status": "FORMALLY_PROVED"
+    },
+    "P3.CascadedRecovery": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24456101",
+      "lean_path": "lean/ViridisStatements/P3/CascadedRecovery.lean",
+      "proof_sha256": "eaafbaaa17a780833c6d955cae570ece4c6676fd241accb2bf52bac6773b8f1c",
+      "run_dir": "runs/2026-11-16_P3",
+      "statement_sha256": "a4e3f3c269b81a1d5dacde1535f0112654d5d4c5203e9a01a444bc4edcfbb115",
+      "status": "FORMALLY_PROVED"
+    },
+    "P3.CyclicSymbiosis": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24456121",
+      "lean_path": "lean/ViridisStatements/P3/CyclicSymbiosis.lean",
+      "proof_sha256": "1ca1065a18f2125164357eee756b3c48626dd7188a58baf22606466da8f57903",
+      "run_dir": "runs/2026-11-18_P3",
+      "statement_sha256": "a6825700fb4c21d12ba330c739d321dd105da3b21c394338cda11ef5a67667c4",
+      "status": "FORMALLY_PROVED"
+    },
+    "P3.LoopMassBalance": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24281827",
+      "lean_path": "lean/ViridisStatements/P3/LoopMassBalance.lean",
+      "proof_sha256": "0e110da9753e71462f1f2613eef5f7aa9e7fd1c6d8b368034fcc5210283a69b3",
+      "run_dir": "runs/2026-11-15_P3",
+      "statement_sha256": "f00634594133f7edfb49f21bf30203d259cc8dfa7e62a40326bff1da1ea31ac7",
+      "status": "FORMALLY_PROVED"
+    },
+    "P3.RecoveryWorkFloor": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24456116",
+      "lean_path": "lean/ViridisStatements/P3/RecoveryWorkFloor.lean",
+      "proof_sha256": "cc32f316cea84d47a13a8a80ca3d48534befd045436a9bebb97a74d626ee438d",
+      "run_dir": "runs/2026-11-17_P3",
+      "statement_sha256": "5f5a53efa57459cfd1bd276db7c9ceb96886c8d3f54a66b87b907311f7a7252c",
+      "status": "FORMALLY_PROVED"
+    },
+    "P5.CompensationUnderCeiling": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24456129",
+      "lean_path": "lean/ViridisStatements/P5/CompensationUnderCeiling.lean",
+      "proof_sha256": "f45607f8fb00d673f1f735412818e940a4c1b4490aa50b0c54d9c3190055d764",
+      "run_dir": "runs/2026-11-19_P5",
+      "statement_sha256": "ff09ca9eb882869dcbff84346866ae7b501114797ce2a5f97865260552ab763b",
+      "status": "FORMALLY_PROVED"
+    },
+    "P5.UnrestrictedBoundFalse": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24281822",
+      "lean_path": "lean/ViridisStatements/P5/UnrestrictedBoundFalse.lean",
+      "proof_sha256": "3f0110cc26b85d009881440a831c81d1ba092cd48135db5ca43685c1e855ba24",
+      "run_dir": "runs/2026-11-14_P5",
+      "statement_sha256": "3b83eb37905660e3db1cc68c54e476f4ac5c450b245cec4675195f9cc2e0a95d",
+      "status": "FORMALLY_PROVED"
+    },
+    "P6.MinimalNetwork": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24728924",
+      "lean_path": "lean/ViridisStatements/P6/MinimalNetwork.lean",
+      "proof_sha256": "0abae9d216e36ed19f17cff01e65eabaa23aa06ff299b21b171e7b2d5a2ee5e9",
+      "run_dir": "runs/2026-11-24_P6",
+      "statement_sha256": "972f34a0c90aca5f0fe9574e5710692567582c77383ef8cc9ebf3c5fa5d7564b",
+      "status": "FORMALLY_PROVED"
+    },
+    "P6.SerialParallel": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-IndependentLinks",
+          "kind": "modelling",
+          "tests": [],
+          "text": "An animal's success in crossing each link of a corridor route is independent of its success on the other links, so route success probability equals the product of per-link crossing probabilities."
+        },
+        {
+          "evidence": "UNTESTED",
+          "id": "M-IndependentRoutes",
+          "kind": "modelling",
+          "tests": [
+            "2026-12-04_P2.C1"
+          ],
+          "text": "Alternative corridor routes between two patches fail independently (no shared links or common disturbance), so the probability that at least one succeeds equals 1 minus the product of their failure probabilities."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24729040",
+      "lean_path": "lean/ViridisStatements/P6/SerialParallel.lean",
+      "proof_sha256": "c128f57f223e46b90007f8511f12a767b18d2e180006f77c691c884b7bf07504",
+      "run_dir": "runs/2026-11-26_P6",
+      "statement_sha256": "a882c97873aba9a8589b820eb1d894b9ba79489c067a1a05bce8c070b76889e3",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P6.SingleFailureRobust": {
+      "assumptions": [],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.24728931",
+      "lean_path": "lean/ViridisStatements/P6/SingleFailureRobust.lean",
+      "proof_sha256": "4ffe72496f95787324cae2be8112af875fccd9a610f20e56ff88f6fd40c185f3",
+      "run_dir": "runs/2026-11-25_P6",
+      "statement_sha256": "f7c925574028357c3a83fa7e362b3bc76effd0c355f54bcd57c298bf8bd82c81",
+      "status": "FORMALLY_PROVED"
+    },
+    "P7.HabitatThreshold": {
+      "assumptions": [
+        {
+          "evidence": "CONTRADICTED",
+          "id": "M-LevinsMeanField",
+          "kind": "modelling",
+          "tests": [
+            "2026-12-09_P9.C2"
+          ],
+          "text": "The fraction of occupied patches changes at rate c*p*(h-p) - e*p, with constant positive colonisation rate c and extinction rate e that do not depend on occupancy, patch identity or position (identical patches and mean-field, global dispersal)."
+        },
+        {
+          "evidence": "UNTESTED",
+          "id": "M-RandomHabitatLoss",
+          "kind": "modelling",
+          "tests": [],
+          "text": "Habitat destruction acts only by making a fraction 1-h of patches permanently unsuitable, placed at random, and leaves c and e on the remaining patches unchanged."
+        }
+      ],
+      "contradicted": true,
+      "doi": "10.5281/zenodo.24729061",
+      "lean_path": "lean/ViridisStatements/P7/HabitatThreshold.lean",
+      "proof_sha256": "f58d3802d99da8c744c2199495c6fa513b6f9e50d800bed27ad44e2d8fb5d55f",
+      "run_dir": "runs/2026-11-28_P7",
+      "statement_sha256": "378845bc63602cb8290b25faa64b3dbff5b76cabcc6e2f33706a1551f6b431e8",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P7.SpeciesArea": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "E-PowerLawSAR",
+          "kind": "empirical",
+          "tests": [
+            "2026-12-19_P8.C2"
+          ],
+          "text": "Species number in the region scales with area as S = k*A^z with a single exponent z satisfying 0 < z <= 1 over the whole range of areas considered."
+        },
+        {
+          "evidence": "UNTESTED",
+          "id": "M-BackwardSAR",
+          "kind": "modelling",
+          "tests": [],
+          "text": "After habitat loss leaves a fraction a of the area, the number of species that persist in the remnant equals S(a*A) from the same species-area curve, regardless of the configuration of the remnant, of which species occupied it, and of time since loss."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25473765",
+      "lean_path": "lean/ViridisStatements/P7/SpeciesArea.lean",
+      "proof_sha256": "c5f5665007025b5cfac329cda58acdd5fe02411cf0886087915fc16264b0f109",
+      "run_dir": "runs/2026-12-16_P7",
+      "statement_sha256": "44799264a48c075dddf84a4bbbffef00af85cfda5afdcdb5dce7c3225b3090f8",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P8.LandEquivalentRatio": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-ProportionalSoleYield",
+          "kind": "modelling",
+          "tests": [],
+          "text": "A sole crop grown on area a yields a times its per-unit-area sole yield M, with M measured on trial plots and unchanged at the scale of the land being compared (no scale, edge or density effects)."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25178622",
+      "lean_path": "lean/ViridisStatements/P8/LandEquivalentRatio.lean",
+      "proof_sha256": "18e76c4ab275b8a0ca3a65a1fb2fe943388dbc5743aac93bbdfaa221660c9e59",
+      "run_dir": "runs/2026-12-10_P8",
+      "statement_sha256": "62a6153a54e63ce460ff237a7c49f7727553c43d01e09885be13cfa1d8d67083",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P8.LightBudget": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-UniformBeerLambertLayers",
+          "kind": "modelling",
+          "tests": [],
+          "text": "Light in a tree-crop stand passes through a horizontally uniform tree layer wholly above a horizontally uniform crop layer, each transmitting exp(-k L) of the light reaching its top with a fixed extinction coefficient k, so that measured crop-level interception equals exp(-k_t L_t)(1 - exp(-k_c L_c))."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25473889",
+      "lean_path": "lean/ViridisStatements/P8/LightBudget.lean",
+      "proof_sha256": "00bc6e2dd1a77035e088bea68c150b3f65f6852eb441bb7ec9f120a552dd9862",
+      "run_dir": "runs/2026-12-19_P8",
+      "statement_sha256": "10b950fa3a1f37911c8c298775e2c5174f54e82f283c6ba2ca1f0d181a0b6b75",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P9.EquivalentSoilMass": {
+      "assumptions": [
+        {
+          "evidence": "UNTESTED",
+          "id": "M-UniformProfile",
+          "kind": "modelling",
+          "tests": [],
+          "text": "Over the sampled depth the soil's carbon concentration and bulk density are constant with depth, so the stock to depth d is c*rho*d and the equivalent-mass stock after a density change is c1*rho0*d."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25473869",
+      "lean_path": "lean/ViridisStatements/P9/EquivalentSoilMass.lean",
+      "proof_sha256": "82ccf61c017a5d6fd34c72077ce6647a854cb8088eea2cae077a97ce51c87d8c",
+      "run_dir": "runs/2026-12-18_P9",
+      "statement_sha256": "ab8bcc32bfd755f8c33b907a8892191f2213994523c305f9c45ad20de366fa58",
+      "status": "CONDITIONALLY_PROVED"
+    },
+    "P9.SoilTurnover": {
+      "assumptions": [
+        {
+          "evidence": "SUPPORTED",
+          "id": "M-ConstantInputRate",
+          "kind": "modelling",
+          "tests": [
+            "2026-12-11_P11.C2"
+          ],
+          "text": "The yearly carbon input I and the turnover fraction k of a site stay constant over the years the model is applied to, so the stock approaches I/k geometrically."
+        },
+        {
+          "evidence": "UNTESTED",
+          "id": "M-OnePoolFirstOrder",
+          "kind": "modelling",
+          "tests": [],
+          "text": "The soil organic carbon stock of a site behaves as a single well-mixed pool losing each year a fixed fraction k of its stock, so that its yearly change is I - kC."
+        }
+      ],
+      "contradicted": false,
+      "doi": "10.5281/zenodo.25178596",
+      "lean_path": "lean/ViridisStatements/P9/SoilTurnover.lean",
+      "proof_sha256": "9110331fa9d070c2115d630eb2625dcf3b59501400522284f454f7686963b7d0",
+      "run_dir": "runs/2026-12-09_P9",
+      "statement_sha256": "5c1866574106f51028a343f9a7e8ea4cfd544faa933417c17ba66dd86cf7ac0d",
+      "status": "CONDITIONALLY_PROVED"
+    }
+  },
+  "tests": {
+    "2026-11-12_P4.C1": {
+      "assumptions": [],
+      "claim": "Running the frozen registered P1C v1.4 script (code/run_test.py, unchanged, via code/rerun_p1c.py) on the registered input files gives, for the registered primary test (H2, definition B, model M2R): n = 11,314 ignitions, beta = 0.0531 (0.05313557) log10 final fire size per log10 compartment area, max(two-way, year-clustered) SE = 0.0120, registered interval beta +/- 2.53 x max SE = [0.0228, 0.0835], decision SUPPORTED under the frozen rule (SUPPORTED iff beta - C2 x max SE > 0), and pre-specified reading REPLICATED. The script's input check against the registered FREEZE.json passed (inputs_ver",
+      "date": "2026-11-12",
+      "doi": "10.5281/zenodo.24281803",
+      "outcome": "REPRODUCED",
+      "plan": null,
+      "registered_before_the_data": false,
+      "run_dir": "runs/2026-11-12_P4"
+    },
+    "2026-11-26_P6.C2": {
+      "assumptions": [
+        "M-Nucleation"
+      ],
+      "claim": "Run of the registered plan P6-NucleationIslandSize on the Zenodo 4731126 file tree_recruits-2007-2013.csv: the frozen analysis returns NOT_ESTIMABLE (0 island sites found). The frozen code reads a column named 'Treat' while the file's column is 'Trt', so no rows are classified; the verdict is uninformative about M-Nucleation.",
+      "date": "2026-11-26",
+      "doi": "10.5281/zenodo.24729040",
+      "outcome": "INCONCLUSIVE",
+      "plan": "P6-NucleationIslandSize",
+      "registered_before_the_data": true,
+      "run_dir": "runs/2026-11-26_P6"
+    },
+    "2026-12-04_P2.C1": {
+      "assumptions": [
+        "M-IndependentRoutes"
+      ],
+      "claim": "Registered plan P12-IndependentRoutesUnderpasses (tests premise M-IndependentRoutes), run unchanged on the 20 Goldingay et al. (2022) underpass detection-history files (Zenodo 6622285): 32 eligible underpass pairs, BH-significant dependence in 15.6% of pairs, n-weighted mean phi 0.133; the frozen decision rule returns NOT_SUPPORTED (neither SUPPORTED nor CONTRADICTED). Three files were skipped by the frozen parser.",
+      "date": "2026-12-04",
+      "doi": null,
+      "outcome": "INCONCLUSIVE",
+      "plan": "P12-IndependentRoutesUnderpasses",
+      "registered_before_the_data": true,
+      "run_dir": "runs/2026-12-04_P2"
+    },
+    "2026-12-09_P9.C2": {
+      "assumptions": [
+        "M-LevinsMeanField"
+      ],
+      "claim": "Running the frozen analysis of preregistered plan P10-LevinsHydrillaDistance on the Hydrilla rock-pool data (Zenodo 11403781, All_Data.csv) gives verdict CONTRADICTED: within survey rounds, the odds that an empty pool is colonised by its next survey fall with distance to the nearest occupied pool (slope -1.35 per log10(1+distance m), 95% CI [-1.82, -0.88], odds ratio 0.26 per tenfold distance, LRT p = 1.1e-8; 3283 informative trials, 177 colonisations, 25 rounds). This bears against the global-dispersal clause of premise M-LevinsMeanField in this system.",
+      "date": "2026-12-09",
+      "doi": "10.5281/zenodo.25178596",
+      "outcome": "CONTRADICTED",
+      "plan": "P10-LevinsHydrillaDistance",
+      "registered_before_the_data": true,
+      "run_dir": "runs/2026-12-09_P9"
+    },
+    "2026-12-11_P11.C2": {
+      "assumptions": [
+        "M-ConstantInputRate"
+      ],
+      "claim": "The pre-registered analysis P8-SOCConstantInput, run unchanged on SOC_content_data.csv (Zenodo 15609417; Longs Tours trial, Belgium, 1959-2021), returns SUPPORTED for premise M-ConstantInputRate: in all 4 constant-management treatments (RE, RR, RR+CC, CM), a one-shift steady-state model is not strongly preferred over a single geometric approach (dBIC = -3.93, -3.93, -4.33, 0.46; none above 10, all at most 2).",
+      "date": "2026-12-11",
+      "doi": "10.5281/zenodo.25178646",
+      "outcome": "SUPPORTED",
+      "plan": "P8-SOCConstantInput",
+      "registered_before_the_data": true,
+      "run_dir": "runs/2026-12-11_P11"
+    },
+    "2026-12-12_P29a49010241305.C1": {
+      "assumptions": [],
+      "claim": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file, returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation.",
+      "date": "2026-12-12",
+      "doi": null,
+      "outcome": "REPRODUCED",
+      "plan": null,
+      "registered_before_the_data": false,
+      "run_dir": "runs/2026-12-12_P29a49010241305"
+    },
+    "2026-12-12_P29a49020653945.C2": {
+      "assumptions": [],
+      "claim": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file (sha256 b35a35bb...d861f), returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation.",
+      "date": "2026-12-12",
+      "doi": "10.5281/zenodo.25178715",
+      "outcome": "REPRODUCED",
+      "plan": null,
+      "registered_before_the_data": false,
+      "run_dir": "runs/2026-12-12_P29a49020653945"
+    },
+    "2026-12-12_P29a49020690968.C2": {
+      "assumptions": [],
+      "claim": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file, returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation.",
+      "date": "2026-12-12",
+      "doi": "10.5281/zenodo.25213583",
+      "outcome": "REPRODUCED",
+      "plan": null,
+      "registered_before_the_data": false,
+      "run_dir": "runs/2026-12-12_P29a49020690968"
+    },
+    "2026-12-13_P2.C2": {
+      "assumptions": [
+        "M-Nucleation"
+      ],
+      "claim": "The registered P12-NucleationIslandSize analysis, run unchanged on the registered Zenodo file tree_recruits-2007-2013.csv, returns NOT_ESTIMABLE: the file's treatment column is headed 'Trt' and the frozen parser requires 'Treat', so no header row is found. This verdict says nothing about the nucleation premise.",
+      "date": "2026-12-13",
+      "doi": "10.5281/zenodo.25213629",
+      "outcome": "INCONCLUSIVE",
+      "plan": "P12-NucleationIslandSize",
+      "registered_before_the_data": true,
+      "run_dir": "runs/2026-12-13_P2"
+    },
+    "2026-12-19_P8.C2": {
+      "assumptions": [
+        "E-PowerLawSAR"
+      ],
+      "claim": "The preregistered analysis P9-CaribbeanHerpSAR (premise E-PowerLawSAR), run unchanged on the registered Zenodo files, returns the verdict NOT_ESTIMABLE with reason 'no usable clade rows': bank names are title case in the bank file and lower case in the richness file, so the exact-string join of the frozen code matches no rows. The run bears neither for nor against the premise.",
+      "date": "2026-12-19",
+      "doi": "10.5281/zenodo.25473889",
+      "outcome": "INCONCLUSIVE",
+      "plan": "P9-CaribbeanHerpSAR",
+      "registered_before_the_data": true,
+      "run_dir": "runs/2026-12-19_P8"
+    },
+    "2026-12-21_P12.C2": {
+      "assumptions": [
+        "M-LinearEmissionFactor"
+      ],
+      "claim": "Pre-registered plan P11-LinearEmissionFactorCEMS, run unchanged on EPA CAMPD daily data for Indiana 2020 (Zenodo 10.5281/zenodo.15047648): 54 eligible fossil units, median elasticity of daily CO2 with respect to gross load 0.899 (IQR 0.799-0.934), 48% of units within 0.10 of 1; |median - 1| = 0.101 > 0.10, so the plan's verdict is CONTRADICTED (narrowly) for premise M-LinearEmissionFactor in this activity class, state and year.",
+      "date": "2026-12-21",
+      "doi": "10.5281/zenodo.25719001",
+      "outcome": "CONTRADICTED",
+      "plan": "P11-LinearEmissionFactorCEMS",
+      "registered_before_the_data": true,
+      "run_dir": "runs/2026-12-21_P12"
+    },
+    "2026-12-23_P13.C3": {
+      "assumptions": [
+        "M-ClosedCatchment"
+      ],
+      "claim": "Preregistered plan P2-ClosedCatchmentCAMELS (tests M-ClosedCatchment), run unchanged on the CAMELS attribute files from Zenodo record 15529996: of 670 valid catchments, 6 (5 import, 1 export) violate long-term closure beyond the 10% tolerance (share 0.009); the script's verdict is SUPPORTED. This bears on near-natural US catchments and the long-term consequence of the premise only.",
+      "date": "2026-12-23",
+      "doi": "10.5281/zenodo.25719039",
+      "outcome": "SUPPORTED",
+      "plan": "P2-ClosedCatchmentCAMELS",
+      "registered_before_the_data": true,
+      "run_dir": "runs/2026-12-23_P13"
+    },
+    "2026-12-25_P2.C2": {
+      "assumptions": [
+        "E-FuCurve"
+      ],
+      "claim": "The preregistered test P27-FuCurveCAMELS of premise E-FuCurve, run unchanged on the CAMELS (US) attribute tables, returns SUPPORTED: 6 of 670 catchments (0.9%) violate the Budyko limits by more than 0.05; for 89.6% of 655 fitted catchments the observed precipitation elasticity of streamflow is within 50% of the fixed-w Fu prediction; Spearman correlation 0.595.",
+      "date": "2026-12-25",
+      "doi": "10.5281/zenodo.25719117",
+      "outcome": "SUPPORTED",
+      "plan": "P27-FuCurveCAMELS",
+      "registered_before_the_data": true,
+      "run_dir": "runs/2026-12-25_P2"
+    },
+    "2026-12-26_P2.C2": {
+      "assumptions": [
+        "M-Nucleation"
+      ],
+      "claim": "The preregistered test P12-NucleationIslandSize2 of premise M-Nucleation, run unchanged on the Zahawi et al. Coto Brus recruit file (Zenodo 4731126), returns SUPPORTED: over 13 sites with both small and large planted islands, the median within-site difference in per-capita log growth of live recruits (2007 to 2013, large minus small) is 0.84, one-sided exact Wilcoxon p = 0.021 (opposite direction p = 0.98).",
+      "date": "2026-12-26",
+      "doi": "10.5281/zenodo.25728904",
+      "outcome": "SUPPORTED",
+      "plan": "P12-NucleationIslandSize2",
+      "registered_before_the_data": true,
+      "run_dir": "runs/2026-12-26_P2"
+    }
+  }
+}

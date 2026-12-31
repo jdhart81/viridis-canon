@@ -603,7 +603,8 @@ def _save_entry(root: Path, entry: dict) -> None:
     _write(root, LEDGER_PATH, ledger)
 
 
-def decide(root: Path, index: dict, statement: str, klass: str, reason: str, now: str | None = None) -> dict:
+def decide(root: Path, index: dict, statement: str, klass: str, reason: str, now: str | None = None,
+           recertifies: str | None = None) -> dict:
     """Record a statement that does not enter (class C or RECERT) so it is never re-screened (AI-2, AI-7)."""
     if klass not in CLASSES_DECLINE:
         raise IntakeError([f"decide records C or RECERT only, not {klass!r}"])
@@ -614,7 +615,11 @@ def decide(root: Path, index: dict, statement: str, klass: str, reason: str, now
     rec = (index.get("statements") or {}).get(statement)
     if rec is None:
         raise IntakeError([f"{statement} is not in the certified index"])
+    if recertifies and (klass != "RECERT" or recertifies not in _manifests(root)):
+        raise IntakeError([f"--function names the existing kernel a RECERT re-proves; {recertifies!r} is not one"])
     entry = _entry(statement, rec, {"class": klass, "reason": reason}, "DECLINED", now or _today())
+    if recertifies:
+        entry["recertifies"] = recertifies  # joins its assumptions and tests to that node (canon_core/nodes.py)
     _save_entry(root, entry)
     return entry
 
@@ -897,7 +902,7 @@ def run_cli(args) -> int:
             print(json.dumps(apply(root, index, args.package, args.research_root), indent=2))
             return 0
         if args.action == "decide":
-            print(json.dumps(decide(root, index, args.statement, args.klass, args.reason), indent=2))
+            print(json.dumps(decide(root, index, args.statement, args.klass, args.reason, recertifies=args.function), indent=2))
             return 0
     except IntakeError as error:
         for e in error.errors:

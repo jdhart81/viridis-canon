@@ -8,11 +8,12 @@ CANDIDATE statement from jdhart81/viridis-research. Read its sealed Lean stateme
 
 ```
 python3 -m canon_core auto-intake decide --index <certified.json> --statement <id> \
-  --class C|RECERT --reason "<one sentence>"
+  --class C|RECERT --reason "<one sentence>" [--function <existing kernel id>]
 ```
 
 - **C**: proven but no buyer decision: a lemma rung, a refutation, pure infrastructure.
-- **RECERT**: it re-proves the backing of a kernel that is already live. Never enter it as new.
+- **RECERT**: it re-proves the backing of a kernel that is already live. Never enter it as new. Name that kernel
+  with `--function`, so its assumptions and tests reach the node (docs/nodes/README.md).
 
 ## 2. It is a service: draft `research/<function-id>/`
 

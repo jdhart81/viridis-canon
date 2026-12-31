@@ -51,6 +51,10 @@ def _parser() -> argparse.ArgumentParser:
     from .auto_intake import add_parser as _add_auto_intake
 
     _add_auto_intake(sub)
+
+    from .nodes import add_parser as _add_nodes
+
+    _add_nodes(sub)
     return parser
 
 
@@ -125,6 +129,11 @@ def main(argv: list[str] | None = None) -> int:
         if not errors:
             print(f"functions valid: {len(manifests)} manifests")
         return 1 if errors else 0
+
+    if args.command == "nodes":
+        from .nodes import run_cli as _run_nodes
+
+        return _run_nodes(args)
 
     if args.command == "auto-intake":
         from .auto_intake import run_cli

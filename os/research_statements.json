@@ -366,6 +366,26 @@
       "rollback": null
     },
     {
+      "statement": "P2.EcologicalAllocation",
+      "class": "RECERT",
+      "status": "DECLINED",
+      "function_id": null,
+      "strengthens": null,
+      "service": null,
+      "buyer_decision": null,
+      "proven": null,
+      "assumed": null,
+      "reason": "Re-proves the five TRWFN canon theorems (clippedAllocation_nonnegative, clippedAllocation_le_one, interior_stationarity, embodied_burden_lowers_benefit, retrofit_allocation_nonvacuous) that already back the live thermodynamic-economic-allocation kernel.",
+      "run_dir": "runs/2026-12-26_P2",
+      "doi": "10.5281/zenodo.25728904",
+      "statement_sha256": "5b15c80d9c55e5081876692c2c1d4479549c94a375a41043888ff9b2daacf69f",
+      "decided_at": "2026-12-31T01:31:38Z",
+      "decided_by": "auto-intake",
+      "live_at": null,
+      "rolled_back_at": null,
+      "rollback": null
+    },
+    {
       "statement": "P2.Harmonization",
       "class": "RECERT",
       "status": "DECLINED",

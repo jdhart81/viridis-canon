@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "Which research supports a service Viridis sells, plans or watches. The nightly intake drafts those results first. It sets the order only: every gate and every hold is unchanged, and research with no service still enters, last. Source of the statuses: viridis-conservation-app scripts/research-verticals.json. Owner direction: Justin Hart, 2026-12-30.",
+  "first": ["P9.EquivalentSoilMass"],
+  "projects": {
+    "P1": {"status": "sold", "service": "corridor-maps"},
+    "P3": {"status": "sold", "service": "material-recovery"},
+    "P4": {"status": "sold", "service": "fire-maps"},
+    "P6": {"status": "sold", "service": "corridor-maps"},
+    "P9": {"status": "sold", "service": "soil-checks"},
+    "P10": {"status": "sold", "service": "emissions-statements"},
+    "P11": {"status": "sold", "service": "water-screens"},
+    "P17": {"status": "watch", "service": "seed-supply"},
+    "P8": {"status": "watch", "service": "land-plans"},
+    "P12": {"status": "watch", "service": null},
+    "P13": {"status": "watch", "service": null},
+    "P20": {"status": "watch", "service": "landscape-design"},
+    "P27": {"status": "watch", "service": null},
+    "P29": {"status": "watch", "service": null},
+    "P7": {"status": "watch", "service": null}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "statement": "P9.EquivalentSoilMass",
+  "function_id": "equivalent-soil-mass-overstatement",
+  "class": "A",
+  "family": "continuity-monitoring",
+  "service": "Soil checks: comparing soil carbon stocks between a baseline and a later survey",
+  "strengthens": null,
+  "buyer_decision": "Whether a soil carbon gain or loss reported by comparing two surveys to the same fixed depth is partly produced by the soil becoming denser or looser between them, and by how much, before the change is relied on.",
+  "proven": "With fixed-depth stock c * rho * d and equivalent-mass stock c * rho0 * d, the fixed-depth change exceeds the equivalent-mass change by exactly c1 * d * (rho1 - rho0) for all real values; when c1 > 0 and d > 0 this excess is positive exactly when bulk density rose, zero exactly when it is unchanged, and negative when it fell.",
+  "assumed": "Over the sampled depth the soil's carbon concentration and bulk density are constant with depth (a uniform profile), so the stock to depth d is c * rho * d and the equivalent-mass stock after a density change is c1 * rho0 * d. This premise is untested, and the concentrations, densities and depth supplied are taken as the real ones. It is not a correction for measured, layered cores.",
+  "reason": "A new callable kernel for the soil-checks service: no live kernel covers the fixed-depth versus equivalent-soil-mass comparison of soil carbon stocks (class A)."
+}

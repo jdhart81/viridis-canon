@@ -183,6 +183,13 @@
       "warrant_verdict": "ADMITTED",
       "evidence": "Research statement P13.ProportionalShare PROVEN in jdhart81/viridis-research runs/2026-12-23_P13 (statement sha256 1e3b491bbbef, DOI 10.5281/zenodo.25719039); auto-intake gates, conformance tests, canon tests and the OS build passed.",
       "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function proportional-benefit-share"
+    },
+    {
+      "id": "equivalent-soil-mass-overstatement",
+      "tier": "admitted",
+      "warrant_verdict": "ADMITTED",
+      "evidence": "Research statement P9.EquivalentSoilMass PROVEN in jdhart81/viridis-research runs/2026-12-18_P9 (statement sha256 ab8bcc32bfd7, DOI 10.5281/zenodo.25473869); auto-intake gates, conformance tests, canon tests and the OS build passed.",
+      "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function equivalent-soil-mass-overstatement"
     }
   ]
 }

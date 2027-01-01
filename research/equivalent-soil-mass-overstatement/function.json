@@ -1,0 +1,282 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "equivalent-soil-mass-overstatement",
+  "kind": "decision_kernel",
+  "name": "Equivalent soil mass: how much a fixed-depth soil carbon comparison overstates the change",
+  "version": "0.1.0",
+  "summary": "For a uniform soil profile surveyed twice, computes the fixed-depth carbon stocks and change, the equivalent-soil-mass stock and change over the baseline soil mass, and the exact amount, c1 * d * (rho1 - rho0), by which the fixed-depth comparison overstates (density rose) or understates (density fell) the change.",
+  "decision_family": "continuity-monitoring",
+  "line": "Soil carbon checks",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.25473869",
+  "lean": {
+    "module": "ViridisStatements.P9.EquivalentSoilMass",
+    "sources": [
+      {
+        "path": "research/equivalent-soil-mass-overstatement/lean/Statement.lean.txt",
+        "sha256": "ab8bcc32bfd755f8c33b907a8892191f2213994523c305f9c45ad20de366fa58"
+      },
+      {
+        "path": "research/equivalent-soil-mass-overstatement/lean/Proof.lean.txt",
+        "sha256": "82ccf61c017a5d6fd34c72077ce6647a854cb8088eea2cae077a97ce51c87d8c"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-12-18_P9 P9.EquivalentSoilMass (statement ab8bcc32bfd7, candidate 82ccf61c017a)"
+  },
+  "inputs": [
+    {
+      "name": "carbon_baseline",
+      "required": true,
+      "type": "number",
+      "unit": "percent (g C per 100 g soil)",
+      "help": "Soil carbon concentration c0 at the baseline survey, taken as constant over the sampled depth."
+    },
+    {
+      "name": "carbon_later",
+      "required": true,
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "unit": "percent (g C per 100 g soil)",
+      "help": "Soil carbon concentration c1 at the later survey, taken as constant over the sampled depth; must be above 0."
+    },
+    {
+      "name": "bulk_density_baseline",
+      "required": true,
+      "type": "number",
+      "unit": "g soil per cm3",
+      "help": "Bulk density rho0 at the baseline survey, taken as constant over the sampled depth."
+    },
+    {
+      "name": "bulk_density_later",
+      "required": true,
+      "type": "number",
+      "unit": "g soil per cm3",
+      "help": "Bulk density rho1 at the later survey, taken as constant over the sampled depth."
+    },
+    {
+      "name": "depth",
+      "required": true,
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "unit": "cm",
+      "help": "Sampling depth d used at both surveys; must be above 0. With percent, g/cm3 and cm, every stock output is in Mg C per ha."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "fixed_depth_stock_baseline",
+      "unit": "Mg C per ha"
+    },
+    {
+      "name": "fixed_depth_stock_later",
+      "unit": "Mg C per ha"
+    },
+    {
+      "name": "fixed_depth_change",
+      "unit": "Mg C per ha"
+    },
+    {
+      "name": "equivalent_mass_stock_later",
+      "unit": "Mg C per ha"
+    },
+    {
+      "name": "equivalent_mass_change",
+      "unit": "Mg C per ha"
+    },
+    {
+      "name": "overstatement",
+      "unit": "Mg C per ha"
+    },
+    {
+      "name": "overstatement_sign",
+      "unit": "-1 understates, 0 exact, 1 overstates"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "positive_later_concentration",
+      "statement": "The later carbon concentration is positive (0 < c1).",
+      "check": "carbon_later > 0"
+    },
+    {
+      "id": "positive_depth",
+      "statement": "The sampling depth is positive (0 < d).",
+      "check": "depth > 0"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "carbon_baseline": 2,
+      "carbon_later": 2,
+      "bulk_density_baseline": 1.2,
+      "bulk_density_later": 1.5,
+      "depth": 30
+    },
+    "expected_outputs": {
+      "fixed_depth_stock_baseline": 72.0,
+      "fixed_depth_stock_later": 90.0,
+      "fixed_depth_change": 18.0,
+      "equivalent_mass_stock_later": 72.0,
+      "equivalent_mass_change": 0.0,
+      "overstatement": 18.0,
+      "overstatement_sign": 1
+    }
+  },
+  "scope": "One soil profile surveyed twice to the same depth, with carbon concentration and bulk density each constant over that depth at each survey, compared at fixed depth and at the baseline soil mass.",
+  "boundary": "Exact arithmetic of the uniform-profile model only. It does not establish that any real profile is uniform with depth, which is assumed and untested; it is not an equivalent-soil-mass correction for measured, layered cores, which needs cumulative soil mass and concentration by layer; it does not establish any real concentration, bulk density or stock, sampling or laboratory error, or whether a change is real carbon sequestration; it is not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P9.EquivalentSoilMass",
+    "research_run": "runs/2026-12-18_P9",
+    "statement_sha256": "ab8bcc32bfd755f8c33b907a8892191f2213994523c305f9c45ad20de366fa58",
+    "candidate_sha256": "82ccf61c017a5d6fd34c72077ce6647a854cb8088eea2cae077a97ce51c87d8c",
+    "statement_text": "With stockFD c rho d = c * rho * d, stockESM c rho0 d = c * rho0 * d and overstatement c0 c1 rho0 rho1 d = (stockFD c1 rho1 d - stockFD c0 rho0 d) - (stockESM c1 rho0 d - stockESM c0 rho0 d): (1) for all real c0, c1, rho0, rho1, d, that difference equals c1 * d * (rho1 - rho0); (2) for all real c0, c1, rho0, rho1, d with 0 < c1 and 0 < d, 0 < overstatement iff rho0 < rho1, and overstatement = 0 iff rho1 = rho0; (3) for all real c0, c1, rho0, rho1, d with 0 < c1, 0 < d and rho1 < rho0, overstatement < 0.",
+    "statement_conformance": [
+      {
+        "part": "definition",
+        "statement": "fixed-depth stocks are c0 * rho0 * d and c1 * rho1 * d; the equivalent-mass stock at the later survey is c1 * rho0 * d and at baseline c0 * rho0 * d; each change is later minus baseline",
+        "check": "approx_eq(fixed_depth_stock_baseline, carbon_baseline * bulk_density_baseline * depth) and approx_eq(fixed_depth_stock_later, carbon_later * bulk_density_later * depth) and approx_eq(equivalent_mass_stock_later, carbon_later * bulk_density_baseline * depth) and approx_eq(fixed_depth_change, fixed_depth_stock_later - fixed_depth_stock_baseline, abs(fixed_depth_stock_later) + abs(fixed_depth_stock_baseline)) and approx_eq(equivalent_mass_change, equivalent_mass_stock_later - fixed_depth_stock_baseline, abs(equivalent_mass_stock_later) + abs(fixed_depth_stock_baseline))"
+      },
+      {
+        "part": "1",
+        "statement": "the fixed-depth change minus the equivalent-mass change is exactly c1 * d * (rho1 - rho0)",
+        "check": "approx_eq(overstatement, fixed_depth_change - equivalent_mass_change, abs(fixed_depth_change) + abs(equivalent_mass_change)) and approx_eq(overstatement, carbon_later * depth * (bulk_density_later - bulk_density_baseline), abs(fixed_depth_stock_later) + abs(equivalent_mass_stock_later))"
+      },
+      {
+        "part": "2",
+        "statement": "with 0 < c1 and 0 < d, the overstatement is positive iff rho0 < rho1, and zero iff rho1 = rho0",
+        "check": "(overstatement > 0) == (bulk_density_baseline < bulk_density_later) and (overstatement_sign == 1) == (bulk_density_baseline < bulk_density_later) and (overstatement == 0) == (bulk_density_later == bulk_density_baseline) and (overstatement_sign == 0) == (bulk_density_later == bulk_density_baseline)"
+      },
+      {
+        "part": "3",
+        "statement": "with 0 < c1, 0 < d and rho1 < rho0, the overstatement is negative (the fixed-depth comparison understates the change)",
+        "check": "(overstatement < 0 and overstatement_sign == -1) if bulk_density_later < bulk_density_baseline else True"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "carbon_baseline": 2,
+        "carbon_later": 2,
+        "bulk_density_baseline": 1.5,
+        "bulk_density_later": 1.2,
+        "depth": 30
+      },
+      {
+        "carbon_baseline": 2,
+        "carbon_later": 2,
+        "bulk_density_baseline": 12,
+        "bulk_density_later": 15,
+        "depth": 30
+      },
+      {
+        "carbon_baseline": 1.8,
+        "carbon_later": 2.1,
+        "bulk_density_baseline": 1.3,
+        "bulk_density_later": 1.3,
+        "depth": 30
+      },
+      {
+        "carbon_baseline": 1.8,
+        "carbon_later": 2.1,
+        "bulk_density_baseline": 1.3,
+        "bulk_density_later": 1.38,
+        "depth": 30
+      },
+      {
+        "carbon_baseline": 2.5,
+        "carbon_later": 2.2,
+        "bulk_density_baseline": 1.1,
+        "bulk_density_later": 1.25,
+        "depth": 15
+      },
+      {
+        "carbon_baseline": 1.2,
+        "carbon_later": 1.2,
+        "bulk_density_baseline": 1.45,
+        "bulk_density_later": 1.4,
+        "depth": 100
+      },
+      {
+        "carbon_baseline": 0,
+        "carbon_later": 0.35,
+        "bulk_density_baseline": 0.9,
+        "bulk_density_later": 1.05,
+        "depth": 10
+      }
+    ],
+    "negative_controls": [
+      {
+        "carbon_baseline": 2,
+        "carbon_later": 0,
+        "bulk_density_baseline": 1.2,
+        "bulk_density_later": 1.5,
+        "depth": 30
+      },
+      {
+        "carbon_baseline": 2,
+        "carbon_later": -1,
+        "bulk_density_baseline": 1.2,
+        "bulk_density_later": 1.5,
+        "depth": 30
+      },
+      {
+        "carbon_baseline": 2,
+        "carbon_later": 2,
+        "bulk_density_baseline": 1.2,
+        "bulk_density_later": 1.5,
+        "depth": 0
+      },
+      {
+        "carbon_baseline": 2,
+        "carbon_later": 2,
+        "bulk_density_baseline": 1.2,
+        "bulk_density_later": 1.5,
+        "depth": -30
+      },
+      {
+        "carbon_baseline": 2,
+        "carbon_later": "2",
+        "bulk_density_baseline": 1.2,
+        "bulk_density_later": 1.5,
+        "depth": 30
+      },
+      {
+        "carbon_baseline": 2,
+        "carbon_later": 2,
+        "bulk_density_baseline": 1.2,
+        "bulk_density_later": true,
+        "depth": 30
+      },
+      {
+        "carbon_baseline": 2,
+        "carbon_later": 2,
+        "bulk_density_baseline": 1.2,
+        "bulk_density_later": 1.5
+      }
+    ],
+    "strengthens": null,
+    "lean_witnesses": "c0 = c1 = 2, rho0 = 6/5, rho1 = 3/2, d = 30: fixed-depth stocks 72 and 90, a gain of 18 with zero equivalent-mass change, overstatement 18 = 2 * 30 * (3/10); the reverse change (rho0 = 3/2 to rho1 = 6/5) gives -18 (part 3); the integer mirror with densities in tenths (12 to 15) gives 180; the control c1 = 0 gives 0 although density rose, and is refused.",
+    "epistemic": {
+      "status": "CONDITIONALLY_PROVED",
+      "premises": [
+        {
+          "id": "M-UniformProfile",
+          "kind": "modelling",
+          "text": "Over the sampled depth the soil's carbon concentration and bulk density are constant with depth, so the stock to depth d is c*rho*d and the equivalent-mass stock after a density change is c1*rho0*d."
+        }
+      ],
+      "promote": false
+    }
+  }
+}

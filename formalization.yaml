@@ -14,7 +14,7 @@
 schema: "viridis-formalization/1"
 toolchain: "leanprover/lean4:v4.28.0"
 mathlib_rev: "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-result_count: 61
+result_count: 62
 results:
   - id: "afforestation"
     title: "Afforestation — seeding efficiency and the 8× edge-hostility lever"
@@ -383,6 +383,27 @@ results:
     verification:
       provider: "CANON_CI_SPINE_BUILD"
       receipt: null
+      certificate: null
+      depth: null
+      claim_inventory: null
+  - id: "equivalent-soil-mass-overstatement"
+    title: "Equivalent soil mass: how much a fixed-depth soil carbon comparison overstates the change"
+    summary: "For a uniform soil profile surveyed twice, computes the fixed-depth carbon stocks and change, the equivalent-soil-mass stock and change over the baseline soil mass, and the exact amount, c1 * d * (rho1 - rho0), by which the fixed-depth comparison overstates (density rose) or understates (density fell) the change."
+    kind: "decision_kernel"
+    tier: "admitted"
+    state: "READY"
+    paper: "https://doi.org/10.5281/zenodo.25473869"
+    manifest: "research/equivalent-soil-mass-overstatement/function.json"
+    empirical_validation: "NOT_VALIDATED"
+    lean:
+      module: "ViridisStatements.P9.EquivalentSoilMass"
+      theorems: ["main"]
+      sources:
+        - {path: "research/equivalent-soil-mass-overstatement/lean/Statement.lean.txt", sha256: "ab8bcc32bfd755f8c33b907a8892191f2213994523c305f9c45ad20de366fa58"}
+        - {path: "research/equivalent-soil-mass-overstatement/lean/Proof.lean.txt", sha256: "82ccf61c017a5d6fd34c72077ce6647a854cb8088eea2cae077a97ce51c87d8c"}
+    verification:
+      provider: "VIRIDIS_ENGINE_LEAN"
+      receipt: "jdhart81/viridis-research runs/2026-12-18_P9 P9.EquivalentSoilMass (statement ab8bcc32bfd7, candidate 82ccf61c017a)"
       certificate: null
       depth: null
       claim_inventory: null

@@ -109,6 +109,20 @@ class Snapshot(unittest.TestCase):
         test = snapshot(index())["tests"]["2026-01-02_P1.C1"]
         self.assertEqual((test["assumptions"], test["claim"], test["registered_before_the_data"]), (["M-A"], "words", True))
 
+    def test_a_review_still_under_way_reads_not_reviewed(self):
+        """From 2 January 2027: this word stopped the nightly refresh two nights running."""
+        data = index()
+        data["epistemic"]["statements"]["P1.X"]["premises"] = "UNCLASSIFIED"
+        rec = snapshot(data)["statements"]["P1.X"]
+        self.assertIsNone(rec["assumptions"])
+        self.assertEqual(label([rec]), "NOT_REVIEWED")
+
+    def test_any_other_word_for_premises_stops_the_refresh(self):
+        data = index()
+        data["epistemic"]["statements"]["P1.X"]["premises"] = "NONE"
+        with self.assertRaises(NodeError):
+            snapshot(data)
+
     def test_an_unknown_outcome_stops_the_refresh(self):
         bad = copy.deepcopy(index())
         bad["epistemic"]["tested_claims"][0]["empirical"] = "GREAT"

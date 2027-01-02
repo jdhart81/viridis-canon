@@ -21,6 +21,7 @@ Invariants (tests/test_os_nodes.py)
       supported label says how many other tests were unclear.
   N4  A label never validates a kernel. ``empirical_validation`` is not read, written or implied here: a supported
       assumption held in the data it was tested on, and nowhere else is claimed.
+      An assumption review still under way reads NOT_REVIEWED, never "no open assumptions".
   N5  A held or waiting statement is listed with its reason and is never a node.
 """
 
@@ -50,6 +51,7 @@ LABELS = {
     "UNTESTED": "Its assumptions have not had a clear test on real data.",
     "NOT_REVIEWED": "Its assumptions are not in the research record's review.",
 }
+PENDING = "UNCLASSIFIED"  # the index writes this word, not a list, until a statement's second premise review agrees
 BOUNDARY = ("A node's calculation is checked. A label about its assumptions covers the data they were tested on and "
             "is not field validation of the kernel.")
 
@@ -76,6 +78,10 @@ def snapshot(index: dict) -> dict:
         rec, review = index["statements"][sid], epistemic["statements"].get(sid) or {}
         proof = rec["proof"]
         premises = review.get("premises")
+        if premises == PENDING:
+            premises = None
+        if premises is not None and not isinstance(premises, list):
+            raise NodeError(f"{sid}: unknown premises value {premises!r}")
         statements[sid] = {
             "status": review.get("status"),
             "doi": proof.get("doi"),

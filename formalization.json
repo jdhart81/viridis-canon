@@ -2,7 +2,7 @@
  "schema": "viridis-formalization/1",
  "toolchain": "leanprover/lean4:v4.28.0",
  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
- "result_count": 62,
+ "result_count": 63,
  "results": [
   {
    "id": "afforestation",
@@ -1703,6 +1703,40 @@
     "certificate": "certificates/Run-125",
     "depth": "substantial",
     "claim_inventory": "certificates/Run-125/SEALED_CLAIM_INVENTORY.json"
+   }
+  },
+  {
+   "id": "soil-turnover-steady-state",
+   "title": "Soil turnover: steady-state soil carbon stock and its yearly approach in a one-pool model",
+   "summary": "For a one-pool soil carbon model with constant yearly input I and turnover fraction k, computes the steady-state stock I / k, the stock after n years from a given starting stock and the year after, the gap to the steady state at the start and after n years, and the factor (1 - k)^n by which that gap has shrunk.",
+   "kind": "decision_kernel",
+   "tier": "admitted",
+   "state": "READY",
+   "paper": "https://doi.org/10.5281/zenodo.25178596",
+   "manifest": "research/soil-turnover-steady-state/function.json",
+   "empirical_validation": "NOT_VALIDATED",
+   "lean": {
+    "module": "ViridisStatements.P9.SoilTurnover",
+    "theorems": [
+     "main"
+    ],
+    "sources": [
+     {
+      "path": "research/soil-turnover-steady-state/lean/Statement.lean.txt",
+      "sha256": "5c1866574106f51028a343f9a7e8ea4cfd544faa933417c17ba66dd86cf7ac0d"
+     },
+     {
+      "path": "research/soil-turnover-steady-state/lean/Proof.lean.txt",
+      "sha256": "9110331fa9d070c2115d630eb2625dcf3b59501400522284f454f7686963b7d0"
+     }
+    ]
+   },
+   "verification": {
+    "provider": "VIRIDIS_ENGINE_LEAN",
+    "receipt": "jdhart81/viridis-research runs/2026-12-09_P9 P9.SoilTurnover (statement 5c1866574106, candidate 9110331fa9d0)",
+    "certificate": null,
+    "depth": null,
+    "claim_inventory": null
    }
   },
   {

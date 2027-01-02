@@ -1,0 +1,12 @@
+{
+  "statement": "P9.SoilTurnover",
+  "function_id": "soil-turnover-steady-state",
+  "class": "A",
+  "family": "continuity-monitoring",
+  "service": "Soil checks: comparing soil carbon stocks between a baseline and a later survey",
+  "strengthens": null,
+  "buyer_decision": "What soil carbon stock a site is heading towards under a steady yearly carbon input and turnover rate, how far it still is from that level after a given number of years, and whether a projected yearly gain can keep going or must slow as the stock nears that level, before such a projection is relied on.",
+  "proven": "For the yearly step C' = C + I - k * C with 0 < k <= 1 and 0 <= I: I / k is a fixed point; the gap to it after n years is exactly (1 - k)^n times the starting gap; the gap never grows, and a stock starting at or below I / k rises every year without passing it; I / k rises strictly with I and, for I > 0, falls strictly with k.",
+  "assumed": "The site's soil carbon behaves as a single well-mixed pool losing a fixed fraction k of its stock each year (untested), and the yearly input I and turnover fraction k stay constant over the years used (supported by one pre-registered test on one long-term trial, not shown in general). The input, rate and starting stock supplied are taken as the real ones. It is not a multi-pool or continuous-time model.",
+  "reason": "A new callable kernel for the soil-checks service: no live kernel covers the steady state and yearly approach of a one-pool soil carbon stock (class A)."
+}

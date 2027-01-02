@@ -1,0 +1,306 @@
+{
+  "$schema": "https://jdhart81.github.io/viridis-canon/schemas/function-v1.json",
+  "schema_version": 1,
+  "id": "soil-turnover-steady-state",
+  "kind": "decision_kernel",
+  "name": "Soil turnover: steady-state soil carbon stock and its yearly approach in a one-pool model",
+  "version": "0.1.0",
+  "summary": "For a one-pool soil carbon model with constant yearly input I and turnover fraction k, computes the steady-state stock I / k, the stock after n years from a given starting stock and the year after, the gap to the steady state at the start and after n years, and the factor (1 - k)^n by which that gap has shrunk.",
+  "decision_family": "continuity-monitoring",
+  "line": "Soil carbon checks",
+  "tier": "admitted",
+  "state": "READY",
+  "reconciliation": null,
+  "blocked": null,
+  "doi": "10.5281/zenodo.25178596",
+  "lean": {
+    "module": "ViridisStatements.P9.SoilTurnover",
+    "sources": [
+      {
+        "path": "research/soil-turnover-steady-state/lean/Statement.lean.txt",
+        "sha256": "5c1866574106f51028a343f9a7e8ea4cfd544faa933417c17ba66dd86cf7ac0d"
+      },
+      {
+        "path": "research/soil-turnover-steady-state/lean/Proof.lean.txt",
+        "sha256": "9110331fa9d070c2115d630eb2625dcf3b59501400522284f454f7686963b7d0"
+      }
+    ],
+    "theorems": [
+      "main"
+    ],
+    "verification_provider": "VIRIDIS_ENGINE_LEAN",
+    "verification_receipt_id": "jdhart81/viridis-research runs/2026-12-09_P9 P9.SoilTurnover (statement 5c1866574106, candidate 9110331fa9d0)"
+  },
+  "inputs": [
+    {
+      "name": "turnover_rate",
+      "required": true,
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "unit": "fraction of the stock per year",
+      "help": "Turnover fraction k: the share of the soil carbon stock decomposed each year, taken as constant; must be above 0 and at most 1."
+    },
+    {
+      "name": "carbon_input",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "unit": "Mg C per ha per year",
+      "help": "Yearly carbon input I to the soil (litter, roots, amendments), taken as constant; must be 0 or more. The stock outputs are in the same carbon-per-area unit as the input and the starting stock."
+    },
+    {
+      "name": "initial_stock",
+      "required": true,
+      "type": "number",
+      "unit": "Mg C per ha",
+      "help": "Soil carbon stock C at the start (year 0), in the same carbon-per-area unit as the yearly input."
+    },
+    {
+      "name": "years",
+      "required": true,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "years",
+      "help": "Number n of whole years of the yearly step to apply, from 0 to 1000."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "steady_state",
+      "unit": "Mg C per ha"
+    },
+    {
+      "name": "stock_after",
+      "unit": "Mg C per ha"
+    },
+    {
+      "name": "stock_next_year",
+      "unit": "Mg C per ha"
+    },
+    {
+      "name": "initial_gap",
+      "unit": "Mg C per ha"
+    },
+    {
+      "name": "gap_after",
+      "unit": "Mg C per ha"
+    },
+    {
+      "name": "gap_factor",
+      "unit": "fraction"
+    },
+    {
+      "name": "at_or_below_steady_state"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "positive_turnover",
+      "statement": "The turnover fraction is positive (0 < k).",
+      "check": "turnover_rate > 0"
+    },
+    {
+      "id": "turnover_at_most_one",
+      "statement": "The turnover fraction is at most one (k <= 1): no more than the whole stock decomposes in a year.",
+      "check": "turnover_rate <= 1"
+    },
+    {
+      "id": "nonnegative_input",
+      "statement": "The yearly carbon input is nonnegative (0 <= I).",
+      "check": "carbon_input >= 0"
+    },
+    {
+      "id": "whole_years",
+      "statement": "The number of years is a natural number (n in N).",
+      "check": "years >= 0"
+    }
+  ],
+  "example": {
+    "inputs": {
+      "turnover_rate": 0.5,
+      "carbon_input": 1,
+      "initial_stock": 0,
+      "years": 2
+    },
+    "expected_outputs": {
+      "steady_state": 2.0,
+      "stock_after": 1.5,
+      "stock_next_year": 1.75,
+      "initial_gap": -2.0,
+      "gap_after": -0.5,
+      "gap_factor": 0.25,
+      "at_or_below_steady_state": true
+    }
+  },
+  "scope": "One site whose soil carbon is treated as a single well-mixed pool, stepped once a year by C' = C + I - k * C with a constant yearly input I and a constant turnover fraction k.",
+  "boundary": "Exact arithmetic of the yearly one-pool, first-order model only. It does not establish that any real soil behaves as one well-mixed pool (this premise is untested), that input and turnover stay constant over the years used (a premise with one supporting test on one long-term trial, not a general result), or any real input, turnover rate, stock or steady state; it is not a multi-pool or continuous-time model, does not cover changing climate, management or land use, and does not establish that any change is real carbon sequestration, additional or permanent; it is not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+  "empirical_validation": "NOT_VALIDATED",
+  "runner": "runner.py",
+  "provenance": {
+    "authored_by": "auto-intake",
+    "research_repository": "jdhart81/viridis-research",
+    "research_statement": "P9.SoilTurnover",
+    "research_run": "runs/2026-12-09_P9",
+    "statement_sha256": "5c1866574106f51028a343f9a7e8ea4cfd544faa933417c17ba66dd86cf7ac0d",
+    "candidate_sha256": "9110331fa9d070c2115d630eb2625dcf3b59501400522284f454f7686963b7d0",
+    "statement_text": "With step k I C = C + I - k * C, stock k I n C the n-fold iterate of step k I from C, and steady k I = I / k, for all real k, I with 0 < k, k <= 1 and 0 <= I: (1) step k I (steady k I) = steady k I; (2) for every natural n and real C, stock k I n C - steady k I = (1 - k)^n * (C - steady k I); (3) for every n and C, |stock k I n C - steady k I| <= |C - steady k I|, and if C <= steady k I then stock k I n C <= stock k I (n + 1) C <= steady k I; (4) for every I' > I, steady k I < steady k I', and for every k' > k with 0 < I, steady k' I < steady k I.",
+    "statement_conformance": [
+      {
+        "part": "definition",
+        "statement": "the steady state is I / k; the initial gap is C - I / k; the gap after n years is the stock after n years minus the steady state; the stock the year after is one step of C + I - k * C from the stock after n years; the gap factor is (1 - k)^n",
+        "check": "approx_eq(steady_state, carbon_input / turnover_rate) and approx_eq(initial_gap, initial_stock - steady_state, abs(initial_stock) + abs(steady_state)) and approx_eq(gap_after, stock_after - steady_state, abs(stock_after) + abs(steady_state)) and approx_eq(stock_next_year, stock_after + carbon_input - turnover_rate * stock_after, abs(stock_after) + carbon_input) and approx_eq(gap_factor, pow(1 - turnover_rate, years)) and at_or_below_steady_state == (initial_gap <= 0)"
+      },
+      {
+        "part": "1",
+        "statement": "the steady state I / k is a fixed point of the yearly step",
+        "check": "approx_eq(steady_state + carbon_input - turnover_rate * steady_state, steady_state, abs(steady_state) + carbon_input)"
+      },
+      {
+        "part": "2",
+        "statement": "the gap to the steady state after n years is (1 - k)^n times the initial gap",
+        "check": "approx_eq(gap_after, pow(1 - turnover_rate, years) * (initial_stock - steady_state), abs(initial_stock) + abs(steady_state)) and approx_eq(gap_after, gap_factor * initial_gap, abs(initial_stock) + abs(steady_state))"
+      },
+      {
+        "part": "3",
+        "statement": "the gap never grows, and a starting stock at or below the steady state gives stock after n years <= stock the year after <= steady state",
+        "check": "approx_le(abs(gap_after), abs(initial_gap), abs(initial_stock) + abs(steady_state)) and ((approx_le(stock_after, stock_next_year, abs(initial_stock) + abs(steady_state)) and approx_le(stock_next_year, steady_state, abs(initial_stock) + abs(steady_state))) if at_or_below_steady_state else True)"
+      },
+      {
+        "part": "4",
+        "statement": "the steady state rises strictly with the input, and for positive input falls strictly with the turnover rate",
+        "check": "steady_state < (2 * carbon_input + 1) / turnover_rate and ((carbon_input / (turnover_rate + 1) < steady_state and carbon_input / (2 * turnover_rate) < steady_state) if carbon_input > 0 else True)"
+      }
+    ],
+    "conformance_cases": [
+      {
+        "turnover_rate": 0.5,
+        "carbon_input": 1,
+        "initial_stock": 0,
+        "years": 0
+      },
+      {
+        "turnover_rate": 0.5,
+        "carbon_input": 1,
+        "initial_stock": 0,
+        "years": 1
+      },
+      {
+        "turnover_rate": 0.5,
+        "carbon_input": 1,
+        "initial_stock": 0,
+        "years": 2
+      },
+      {
+        "turnover_rate": 0.5,
+        "carbon_input": 1,
+        "initial_stock": 2,
+        "years": 5
+      },
+      {
+        "turnover_rate": 1,
+        "carbon_input": 0,
+        "initial_stock": 7,
+        "years": 3
+      },
+      {
+        "turnover_rate": 0.5,
+        "carbon_input": 0,
+        "initial_stock": 4,
+        "years": 2
+      },
+      {
+        "turnover_rate": 0.02,
+        "carbon_input": 2.5,
+        "initial_stock": 40,
+        "years": 30
+      },
+      {
+        "turnover_rate": 0.05,
+        "carbon_input": 3,
+        "initial_stock": 80,
+        "years": 10
+      },
+      {
+        "turnover_rate": 0.03,
+        "carbon_input": 1.8,
+        "initial_stock": 55.4,
+        "years": 100
+      }
+    ],
+    "negative_controls": [
+      {
+        "turnover_rate": 2,
+        "carbon_input": 1,
+        "initial_stock": 0,
+        "years": 2
+      },
+      {
+        "turnover_rate": 0,
+        "carbon_input": 1,
+        "initial_stock": 0,
+        "years": 2
+      },
+      {
+        "turnover_rate": -0.1,
+        "carbon_input": 1,
+        "initial_stock": 0,
+        "years": 2
+      },
+      {
+        "turnover_rate": 0.5,
+        "carbon_input": -1,
+        "initial_stock": 0,
+        "years": 2
+      },
+      {
+        "turnover_rate": 0.5,
+        "carbon_input": 1,
+        "initial_stock": 0,
+        "years": -1
+      },
+      {
+        "turnover_rate": 0.5,
+        "carbon_input": 1,
+        "initial_stock": 0,
+        "years": 1.5
+      },
+      {
+        "turnover_rate": "0.5",
+        "carbon_input": 1,
+        "initial_stock": 0,
+        "years": 2
+      },
+      {
+        "turnover_rate": 0.5,
+        "carbon_input": true,
+        "initial_stock": 0,
+        "years": 2
+      },
+      {
+        "turnover_rate": 0.5,
+        "carbon_input": 1,
+        "initial_stock": 0
+      }
+    ],
+    "strengthens": null,
+    "lean_witnesses": "k = 1/2, I = 1: steady state 2; from C = 0 the stocks after one and two years are 1 and 3/2, rising and staying at most 2, with gap 1 - 2 = (1/2) * (0 - 2) after one year; the control k = 2 (steady state 1/2, stocks 1 then 0, overshoot and fall) is refused; the control I = 0 gives steady state 0 at every rate, so part 4's strict fall needs 0 < I.",
+    "epistemic": {
+      "status": "CONDITIONALLY_PROVED",
+      "premises": [
+        {
+          "id": "M-ConstantInputRate",
+          "kind": "modelling",
+          "text": "The yearly carbon input I and the turnover fraction k of a site stay constant over the years the model is applied to, so the stock approaches I/k geometrically."
+        },
+        {
+          "id": "M-OnePoolFirstOrder",
+          "kind": "modelling",
+          "text": "The soil organic carbon stock of a site behaves as a single well-mixed pool losing each year a fixed fraction k of its stock, so that its yearly change is I - kC."
+        }
+      ],
+      "promote": false
+    }
+  }
+}

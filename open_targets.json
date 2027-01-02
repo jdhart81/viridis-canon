@@ -1,5 +1,5 @@
 {
-  "bench_version": "0.36.0",
+  "bench_version": "0.37.0",
   "closed": [
     {
       "closed_by": [
@@ -8768,16 +8768,16 @@
   ],
   "counts": {
     "default": {
-      "open": 24,
-      "total": 357
+      "open": 25,
+      "total": 358
     },
     "extracted": {
       "open": 12,
       "total": 108
     }
   },
-  "dataset_commit": "9bf49c7a4474116e7861b63819719c369e91ad3a",
-  "generated_at": "2027-01-01T06:53:35Z",
+  "dataset_commit": "391d7a36aedd18708e768388b561ed101b4850f9",
+  "generated_at": "2027-01-02T06:11:31Z",
   "open": [
     {
       "attempted_by": [
@@ -9011,6 +9011,14 @@
       "first_release": "0.31.0",
       "target": "Candidate.main",
       "task_id": "ELB-E-P2-SymbioticSurplus"
+    },
+    {
+      "attempted_by": [],
+      "config": "default",
+      "depth": "elementary",
+      "first_release": "0.37.0",
+      "target": "Candidate.main",
+      "task_id": "ELB-E-P20-BestSingleParcel"
     },
     {
       "attempted_by": [],

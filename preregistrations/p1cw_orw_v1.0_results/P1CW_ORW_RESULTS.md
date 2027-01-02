@@ -8,7 +8,7 @@ Not peer reviewed. Observational.
 
 - Fires in larger compartments did end larger: about **10% per tenfold compartment** (ordinary 95% interval 5% to 16%), close to Washington's 13%.
 - **It narrowly missed the registered bar.** One roadless compartment holds 14% of these fires, so the plan demanded much stronger evidence here than in Washington: 3.80 standard errors. The result was 3.75.
-- The link was weaker in stronger wind, the direction Matt Betts predicted. This test had too little power to count, by a rule fixed in advance, and its interval just includes zero.
+- The link was weaker in stronger wind, the direction the plan predicted. This test had too little power to count, by a rule fixed in advance, and its interval just includes zero.
 - So the result neither confirms the Washington finding in Oregon nor contradicts it.
 
 ## Registered results

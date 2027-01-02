@@ -190,6 +190,13 @@
       "warrant_verdict": "ADMITTED",
       "evidence": "Research statement P9.EquivalentSoilMass PROVEN in jdhart81/viridis-research runs/2026-12-18_P9 (statement sha256 ab8bcc32bfd7, DOI 10.5281/zenodo.25473869); auto-intake gates, conformance tests, canon tests and the OS build passed.",
       "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function equivalent-soil-mass-overstatement"
+    },
+    {
+      "id": "soil-turnover-steady-state",
+      "tier": "admitted",
+      "warrant_verdict": "ADMITTED",
+      "evidence": "Research statement P9.SoilTurnover PROVEN in jdhart81/viridis-research runs/2026-12-09_P9 (statement sha256 5c1866574106, DOI 10.5281/zenodo.25178596); auto-intake gates, conformance tests, canon tests and the OS build passed.",
+      "human_gate": "Standing owner decision 2026-11-17 (os/auto_intake.json go_live): new kernels go live automatically after their checks pass. Roll back: python3 -m canon_core auto-intake rollback --function soil-turnover-steady-state"
     }
   ]
 }

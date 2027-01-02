@@ -769,6 +769,42 @@
         ],
         "promote": false
       }
+    },
+    {
+      "statement": "P9.SoilTurnover",
+      "class": "A",
+      "status": "LIVE",
+      "function_id": "soil-turnover-steady-state",
+      "strengthens": null,
+      "service": "Soil checks: comparing soil carbon stocks between a baseline and a later survey",
+      "buyer_decision": "What soil carbon stock a site is heading towards under a steady yearly carbon input and turnover rate, how far it still is from that level after a given number of years, and whether a projected yearly gain can keep going or must slow as the stock nears that level, before such a projection is relied on.",
+      "proven": "For the yearly step C' = C + I - k * C with 0 < k <= 1 and 0 <= I: I / k is a fixed point; the gap to it after n years is exactly (1 - k)^n times the starting gap; the gap never grows, and a stock starting at or below I / k rises every year without passing it; I / k rises strictly with I and, for I > 0, falls strictly with k.",
+      "assumed": "The site's soil carbon behaves as a single well-mixed pool losing a fixed fraction k of its stock each year (untested), and the yearly input I and turnover fraction k stay constant over the years used (supported by one pre-registered test on one long-term trial, not shown in general). The input, rate and starting stock supplied are taken as the real ones. It is not a multi-pool or continuous-time model.",
+      "reason": "A new callable kernel for the soil-checks service: no live kernel covers the steady state and yearly approach of a one-pool soil carbon stock (class A).",
+      "run_dir": "runs/2026-12-09_P9",
+      "doi": "10.5281/zenodo.25178596",
+      "statement_sha256": "5c1866574106f51028a343f9a7e8ea4cfd544faa933417c17ba66dd86cf7ac0d",
+      "decided_at": "2027-01-02T02:52:47Z",
+      "decided_by": "auto-intake",
+      "live_at": "2027-01-02T02:52:50Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function soil-turnover-steady-state",
+      "epistemic": {
+        "status": "CONDITIONALLY_PROVED",
+        "premises": [
+          {
+            "id": "M-ConstantInputRate",
+            "kind": "modelling",
+            "text": "The yearly carbon input I and the turnover fraction k of a site stay constant over the years the model is applied to, so the stock approaches I/k geometrically."
+          },
+          {
+            "id": "M-OnePoolFirstOrder",
+            "kind": "modelling",
+            "text": "The soil organic carbon stock of a site behaves as a single well-mixed pool losing each year a fixed fraction k of its stock, so that its yearly change is I - kC."
+          }
+        ],
+        "promote": false
+      }
     }
   ]
 }
